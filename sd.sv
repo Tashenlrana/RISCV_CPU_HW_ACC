@@ -1,29 +1,54 @@
-// ?? Range-limiting random values ???????????????????????????????
+module tb_adder_random;
 
-reg [7:0]  addr;
-reg [2:0]  opcode;
-reg [31:0] data;
-reg        burst_len;
+reg[3:0] a;
+reg[3:0] b;
+reg cin;
+wire [3:0] sum;
+wire cout;
 
-// Address must be 0..15 — use modulo to constrain
-addr = $urandom % 16;         // result is 0..15
+adder dut (
+    .a(a),
+    .b(b),
+    .cin(cin),
+    .sum(sum),
+    .cout(cout)
+);
 
-// Opcode must be 0..7 — modulo 8
-opcode = $urandom % 8;        // result is 0..7
+reg clk=0;
+initial clk = 0;
+always #(5ns) clk = ~clk;
+//Loop counter and expected values
+integer i;
+reg [4:0] expected;
 
-// Full 8-bit data — assign directly, truncation handles it
-data = $urandom;              // lower 8 bits used on assignment to [7:0]
+initial begin
+    a=0;
+    b=0;
+    cin=0;
 
-// Burst length from a fixed set {1, 2, 4, 8}
-// Pick a random index 0..3 and look up the table
-begin : burst_sel
-    reg [1:0] idx;
-    reg [3:0] burst_table [0:3];
-    burst_table[0] = 4'd1;
-    burst_table[1] = 4'd2;
-    burst_table[2] = 4'd4;
-    burst_table[3] = 4'd8;
-    idx       = $urandom % 4;
-    burst_len = burst_table[idx];
-    //hhggv
-end
+    //wait 2 clock cycles before applying stiumuls
+    @(posedge clk);
+    @(posedge clk);
+
+    //Run 1000 random test cases
+    for(i=0;i<1000;i=i+1) begin
+        //Generate random values for all 3 inputs
+        //TRuncation to [3:0] and [0:0] happens automatically
+        //on assigment -only lower bits are kept
+        a = $urandom;//random 4 bit opearand A
+        b = $urandom;//random 4 bit opearand B
+        cin = $urandom;//random 1 bit carry in
+
+        //Wait 1 clock edge for the combinational output to settle
+        @(posedge clk);
+        //Compute the expected results independently
+        expected = a + b + cin;
+        //Compare DUT output against expected value
+        if ({cout,sum}!==expected) begin
+            $error("Test %0d FAIL: a=%0d b=%0d cin=%0d | expected=%0d got=%0d",i,a,b,cin,expected, {cout,sum});
+        end
+    end
+    $display("Random test completed:1000 cases run");
+    $finish;
+end 
+endmodule    
