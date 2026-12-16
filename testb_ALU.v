@@ -1,7 +1,7 @@
 // Practice testbench for E01: The ALU, Part 1: Add, Subtract and Logic
 // This is the visible test. Simulate it with your design to see each check; edit it to add your own.
 // When you submit, the hidden tests run as well, and your edits here do not change the grading.
-module tb_E01_practice;
+module testb_ALU;
     integer errors = 0, checks = 0;
 
     task automatic result(input bit ok, input string what);
@@ -15,7 +15,7 @@ module tb_E01_practice;
 
     logic [3:0]  op;
     logic [31:0] a, b, y;
-    cvr32_alu dut (.op(op), .a(a), .b(b), .y(y));
+    ALU dut (.op(op), .a(a), .b(b), .y(y));
 
     initial begin
         op = 4'd0; a = 32'h00000005; b = 32'h00000007; #1;
