@@ -1,6 +1,4 @@
-// E01: The ALU, Part 1: Add, Subtract and Logic
-// Write cvr32_alu, the integer ALU. The specification is in the exercise statement (and the
-// article it links); the hidden tests use exactly this module name and these ports, so keep them.
+// The ALU with all 10 operations.
 module ALU (
     input  logic [3:0]  op,      // operation code, see the table in the statement
     input  logic [31:0] a,       // first operand
@@ -27,8 +25,5 @@ module ALU (
             default: y=32'd0;
           endcase
     end
-
-
-
 
 endmodule

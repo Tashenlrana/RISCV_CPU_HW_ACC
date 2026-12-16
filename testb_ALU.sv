@@ -1,6 +1,4 @@
-// Practice testbench for E01: The ALU, Part 1: Add, Subtract and Logic
-// This is the visible test. Simulate it with your design to see each check; edit it to add your own.
-// When you submit, the hidden tests run as well, and your edits here do not change the grading.
+//ALU testbench
 module testb_ALU;
     integer errors = 0, checks = 0;
 
