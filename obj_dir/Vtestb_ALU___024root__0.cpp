@@ -94,7 +94,7 @@ bool Vtestb_ALU___024root___eval_inact(Vtestb_ALU___024root* vlSelf) {
     // Body
     __VinactExecute = vlSelfRef.__Vnontrivs.__VdlySched.awaitingZeroDelay();
     if (__VinactExecute) {
-        VL_FATAL_MT("testb_ALU.v", 4, "", "ZERODLY: Design Verilated with '--no-sched-zero-delay', but #0 delay executed at runtime");
+        VL_FATAL_MT("testb_ALU.sv", 2, "", "ZERODLY: Design Verilated with '--no-sched-zero-delay', but #0 delay executed at runtime");
     }
     return (__VinactExecute);
 }
@@ -178,8 +178,8 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
     vlSelfRef.testb_ALU__DOT__b = 7U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
-                                                     "testb_ALU.v", 
-                                                     21);
+                                                     "testb_ALU.sv", 
+                                                     19);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_testb_ALU__DOT__result__what_1
                   ,"ADD  a=0x%08x b=0x%08x: y=0x%08x, want 0x0000000c",3
@@ -202,8 +202,8 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
     vlSelfRef.testb_ALU__DOT__b = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
-                                                     "testb_ALU.v", 
-                                                     23);
+                                                     "testb_ALU.sv", 
+                                                     21);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_testb_ALU__DOT__result__what_3
                   ,"ADD  a=0x%08x b=0x%08x: y=0x%08x, want 0x80000000",3
@@ -226,8 +226,8 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
     vlSelfRef.testb_ALU__DOT__b = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
-                                                     "testb_ALU.v", 
-                                                     25);
+                                                     "testb_ALU.sv", 
+                                                     23);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_testb_ALU__DOT__result__what_5
                   ,"ADD  a=0x%08x b=0x%08x: y=0x%08x, want 0x00000000",3
@@ -249,8 +249,8 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
     vlSelfRef.testb_ALU__DOT__b = 7U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
-                                                     "testb_ALU.v", 
-                                                     27);
+                                                     "testb_ALU.sv", 
+                                                     25);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_testb_ALU__DOT__result__what_7
                   ,"SUB  a=0x%08x b=0x%08x: y=0x%08x, want 0xfffffffe",3
@@ -273,8 +273,8 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
     vlSelfRef.testb_ALU__DOT__b = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
-                                                     "testb_ALU.v", 
-                                                     29);
+                                                     "testb_ALU.sv", 
+                                                     27);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_testb_ALU__DOT__result__what_9
                   ,"SUB  a=0x%08x b=0x%08x: y=0x%08x, want 0xffffffff",3
@@ -297,8 +297,8 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
     vlSelfRef.testb_ALU__DOT__b = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
-                                                     "testb_ALU.v", 
-                                                     31);
+                                                     "testb_ALU.sv", 
+                                                     29);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_testb_ALU__DOT__result__what_11
                   ,"SUB  a=0x%08x b=0x%08x: y=0x%08x, want 0x7fffffff",3
@@ -321,8 +321,8 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
     vlSelfRef.testb_ALU__DOT__b = 0xffffffffU;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
-                                                     "testb_ALU.v", 
-                                                     33);
+                                                     "testb_ALU.sv", 
+                                                     31);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_testb_ALU__DOT__result__what_13
                   ,"XOR  a=0x%08x b=0x%08x: y=0x%08x, want 0xedcba987",3
@@ -345,8 +345,8 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
     vlSelfRef.testb_ALU__DOT__b = 0x0ff00ff0U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
-                                                     "testb_ALU.v", 
-                                                     35);
+                                                     "testb_ALU.sv", 
+                                                     33);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_testb_ALU__DOT__result__what_15
                   ,"XOR  a=0x%08x b=0x%08x: y=0x%08x, want 0xff00ff00",3
@@ -369,8 +369,8 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
     vlSelfRef.testb_ALU__DOT__b = 5U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
-                                                     "testb_ALU.v", 
-                                                     37);
+                                                     "testb_ALU.sv", 
+                                                     35);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_testb_ALU__DOT__result__what_17
                   ,"OR   a=0x%08x b=0x%08x: y=0x%08x, want 0x1234567d",3
@@ -393,8 +393,8 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
     vlSelfRef.testb_ALU__DOT__b = 0x0000000fU;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
-                                                     "testb_ALU.v", 
-                                                     39);
+                                                     "testb_ALU.sv", 
+                                                     37);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_testb_ALU__DOT__result__what_19
                   ,"OR   a=0x%08x b=0x%08x: y=0x%08x, want 0xf000000f",3
@@ -417,8 +417,8 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
     vlSelfRef.testb_ALU__DOT__b = 0x000000ffU;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
-                                                     "testb_ALU.v", 
-                                                     41);
+                                                     "testb_ALU.sv", 
+                                                     39);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_testb_ALU__DOT__result__what_21
                   ,"AND  a=0x%08x b=0x%08x: y=0x%08x, want 0x00000078",3
@@ -441,8 +441,8 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
     vlSelfRef.testb_ALU__DOT__b = 0x80000001U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
-                                                     "testb_ALU.v", 
-                                                     43);
+                                                     "testb_ALU.sv", 
+                                                     41);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_testb_ALU__DOT__result__what_23
                   ,"AND  a=0x%08x b=0x%08x: y=0x%08x, want 0x80000001",3
@@ -467,7 +467,7 @@ VlCoroutine Vtestb_ALU___024root___eval_initial__TOP__Vtiming__0(Vtestb_ALU___02
                      , '~',32,vlSelfRef.testb_ALU__DOT__errors
                      , '~',32,vlSelfRef.testb_ALU__DOT__checks);
     }
-    VL_FINISH_MT("testb_ALU.v", 47, "");
+    VL_FINISH_MT("testb_ALU.sv", 45, "");
     vlSelfRef.__VtraceActivity[2U] = 1U;
     co_return;
 }
