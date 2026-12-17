@@ -30,6 +30,7 @@ Vregfile_tb__Syms::Vregfile_tb__Syms(VerilatedContext* contextp, Vregfile_tb* mo
 }
 
 void Vregfile_tb__Syms__dtor(Vregfile_tb__Syms* vlSymsp) {
+    if (vlSymsp->__Vm_dumping) vlSymsp->_traceDumpClose();
     // Tear down scopes
     // Tear down sub module instances
     // Tear down top module instance
@@ -38,4 +39,26 @@ void Vregfile_tb__Syms__dtor(Vregfile_tb__Syms* vlSymsp) {
 
 Vregfile_tb__Syms::~Vregfile_tb__Syms() {
     Vregfile_tb__Syms__dtor(this);
+}
+
+void Vregfile_tb__Syms::_traceDump() {
+    const VerilatedLockGuard lock{__Vm_dumperMutex};
+    __Vm_dumperp->dump(VL_TIME_Q());
+}
+
+void Vregfile_tb__Syms::_traceDumpOpen() {
+    const VerilatedLockGuard lock{__Vm_dumperMutex};
+    if (VL_UNLIKELY(!__Vm_dumperp)) {
+        __Vm_dumperp = new VerilatedVcdC();
+        __Vm_modelp->trace(__Vm_dumperp, 0, 0);
+        const std::string dumpfile = _vm_contextp__->dumpfileCheck();
+        __Vm_dumperp->open(dumpfile.c_str());
+        __Vm_dumping = true;
+    }
+}
+
+void Vregfile_tb__Syms::_traceDumpClose() {
+    const VerilatedLockGuard lock{__Vm_dumperMutex};
+    __Vm_dumping = false;
+    VL_DO_CLEAR(delete __Vm_dumperp, __Vm_dumperp = nullptr);
 }

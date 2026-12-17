@@ -237,6 +237,8 @@ VlCoroutine Vregfile_tb___024root___eval_initial__TOP__Vtiming__0(Vregfile_tb___
     ::CData/*0:0*/ __Vtask_regfile_tb__DOT__result__ok_12;
     __Vtask_regfile_tb__DOT__result__ok_12 = 0;
     // Body
+    vlSymsp->_vm_contextp__->dumpfile("regfile_tb.vcd"s);
+    vlSymsp->_traceDumpOpen();
     vlSelfRef.regfile_tb__DOT__we = 1U;
     vlSelfRef.regfile_tb__DOT__wa = 1U;
     vlSelfRef.regfile_tb__DOT__wd = 0x11111111U;
@@ -272,7 +274,7 @@ VlCoroutine Vregfile_tb___024root___eval_initial__TOP__Vtiming__0(Vregfile_tb___
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
                                                      "regfile_tb.sv", 
-                                                     28);
+                                                     31);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_regfile_tb__DOT__result__what_1
                   ,"read x1 on port 1: 0x%08x, want 0x11111111",1
@@ -322,7 +324,7 @@ VlCoroutine Vregfile_tb___024root___eval_initial__TOP__Vtiming__0(Vregfile_tb___
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
                                                      "regfile_tb.sv", 
-                                                     33);
+                                                     36);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_regfile_tb__DOT__result__what_5
                   ,"x0 after writing 0xdeadbeef: 0x%08x, want 0",1
@@ -355,7 +357,7 @@ VlCoroutine Vregfile_tb___024root___eval_initial__TOP__Vtiming__0(Vregfile_tb___
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
                                                      "regfile_tb.sv", 
-                                                     37);
+                                                     40);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_regfile_tb__DOT__result__what_7
                   ,"x1 after an edge with we = 0: 0x%08x, want 0x11111111",1
@@ -378,7 +380,7 @@ VlCoroutine Vregfile_tb___024root___eval_initial__TOP__Vtiming__0(Vregfile_tb___
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
                                                      "regfile_tb.sv", 
-                                                     40);
+                                                     43);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_regfile_tb__DOT__result__what_9
                   ,"x2 read during its write: 0x%08x, want the old 0x22222222",1
@@ -410,7 +412,7 @@ VlCoroutine Vregfile_tb___024root___eval_initial__TOP__Vtiming__0(Vregfile_tb___
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
                                                      "regfile_tb.sv", 
-                                                     42);
+                                                     45);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_regfile_tb__DOT__result__what_11
                   ,"x2 after the edge: 0x%08x, want 0x33333333",1
@@ -431,7 +433,7 @@ VlCoroutine Vregfile_tb___024root___eval_initial__TOP__Vtiming__0(Vregfile_tb___
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
                                                      "regfile_tb.sv", 
-                                                     45);
+                                                     48);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_regfile_tb__DOT__result__what_13
                   ,"ports swapped: rd1=0x%08x rd2=0x%08x, want 0x33333333 0x11111111",2
@@ -451,13 +453,14 @@ VlCoroutine Vregfile_tb___024root___eval_initial__TOP__Vtiming__0(Vregfile_tb___
         VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_regfile_tb__DOT__result__what_13));
     }
     if ((0U == vlSelfRef.regfile_tb__DOT__errors)) {
-        VL_WRITEF_NX("E03: PASS (%0d checks)\n",1, '~',32,vlSelfRef.regfile_tb__DOT__checks);
+        VL_WRITEF_NX("Regfile: PASS (%0d checks)\n",1
+                     , '~',32,vlSelfRef.regfile_tb__DOT__checks);
     } else {
-        VL_WRITEF_NX("E03: FAIL (%0d of %0d checks failed)\n",2
+        VL_WRITEF_NX("Regfile: FAIL (%0d of %0d checks failed)\n",2
                      , '~',32,vlSelfRef.regfile_tb__DOT__errors
                      , '~',32,vlSelfRef.regfile_tb__DOT__checks);
     }
-    VL_FINISH_MT("regfile_tb.sv", 49, "");
+    VL_FINISH_MT("regfile_tb.sv", 52, "");
     vlSelfRef.__VtraceActivity[2U] = 1U;
     co_return;
 }
