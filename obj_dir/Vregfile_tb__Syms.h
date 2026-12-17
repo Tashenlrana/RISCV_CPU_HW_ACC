@@ -1,0 +1,46 @@
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Symbol table internal header
+//
+// Internal details; most calling programs do not need this header,
+// unless using verilator public meta comments.
+
+#ifndef VERILATED_VREGFILE_TB__SYMS_H_
+#define VERILATED_VREGFILE_TB__SYMS_H_  // guard
+
+#include "verilated.h"
+
+// INCLUDE MODEL CLASS
+
+#include "Vregfile_tb.h"
+
+// INCLUDE MODULE CLASSES
+#include "Vregfile_tb___024root.h"
+
+// SYMS CLASS (contains all model state)
+class alignas(VL_CACHE_LINE_BYTES) Vregfile_tb__Syms final : public VerilatedSyms {
+  public:
+    // INTERNAL STATE
+    Vregfile_tb* const __Vm_modelp;
+    const bool __Vm_isRoot;
+    std::string __Vm_topNames[2];
+    bool __Vm_activity = false;  ///< Used by trace routines to determine change occurred
+    uint32_t __Vm_baseCode = 0;  ///< Used by trace routines when tracing multiple models
+    VlDeleter __Vm_deleter;
+    bool& __Vm_didInit;
+
+    // MODULE INSTANCE STATE
+    union {
+        struct {
+            Vregfile_tb___024root          TOP;
+        } vlInst;
+    };
+
+    // CONSTRUCTORS
+    Vregfile_tb__Syms(VerilatedContext* contextp, Vregfile_tb* modelp, const char* namep, bool isRoot);
+    ~Vregfile_tb__Syms();
+
+    // METHODS
+    const char* name() const { return vlInst.TOP.vlNamep; }
+};
+
+#endif  // guard
