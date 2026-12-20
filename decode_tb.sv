@@ -24,7 +24,8 @@ module decode_tb;
 
     // ALU codes: ADD 0, SUB 1, SLL 2, SLT 3, SLTU 4, XOR 5, SRL 6, SRA 7, OR 8, AND 9
     initial begin
-        instr = 32'h0b428293; #1;   // addi t0, t0, 180
+        $dumpfile("decode_tb.vcd"); //For gtkwaveforms
+        $dumpvars(0, decode_tb);        instr = 32'h0b428293; #1;   // addi t0, t0, 180
         result(rs1 == 5 && rs2 == 20 && rd == 5 && funct3 == 0, $sformatf("addi t0, t0, 180: rs1=%0d rs2=%0d rd=%0d funct3=%0d, want 5 20 5 0", rs1, rs2, rd, funct3));
         result(alu_op == 0, $sformatf("addi t0, t0, 180: alu_op=%0d, want 0", alu_op));
         result(a_sel == 0, $sformatf("addi t0, t0, 180: a_sel=%0d, want 0", a_sel));
