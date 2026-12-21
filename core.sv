@@ -1,0 +1,441 @@
+//----------program counter------------
+module pc #(
+    parameter logic [31:0] RESET_PC = 32'h0000_0000
+) (
+    input  logic        clk,
+    input  logic        rst_n,      // active-low reset
+    input  logic        redirect,   // 1: go to target next, 0: go to PC + 4
+    input  logic [31:0] target,
+    output logic [31:0] pc
+);
+
+
+logic [31:0] pcplus4;
+assign pcplus4 = pc + 32'h0000_0004;
+
+
+always_ff@(posedge clk or negedge rst_n) begin
+    if(!rst_n) begin
+        pc <=RESET_PC;
+    end
+    else begin 
+         pc <= (redirect==1)? target:pcplus4;
+    end
+    
+end
+/*
+The reset is active-low because that is the convention of most chips.
+The lab's template (the "_n" in the name marks it).
+It is asynchronous for a practical reason: the core's outputs are defined from the moment reset is applied, 
+Even before the clock runs. 
+In systemVerilog, an asynchronous reset is a clocked block that is also triggered by the falling edge of the reset, with the reset branch first
+*/
+
+endmodule
+
+//-------------REgfile----------------
+module regfile (
+    input  logic        clk,
+    input  logic [4:0]  ra1,     // read address 1 (rs1)
+    input  logic [4:0]  ra2,     // read address 2 (rs2)
+    output logic [31:0] rd1,     // value of register ra1
+    output logic [31:0] rd2,     // value of register ra2
+    input  logic        we,      // write enable
+    input  logic [4:0]  wa,      // write address (rd)
+    input  logic [31:0] wd       // write data
+);
+
+
+logic [31:0] regs[31:1]; 
+
+     always_ff @(posedge clk) begin
+        if (we && wa != 5'h00) begin
+            regs[wa] <= wd;
+        end
+    end
+    assign rd1 = (ra1 == 5'd0) ? 32'd0 : regs[ra1];
+    assign rd2 = (ra2 == 5'd0) ? 32'd0 : regs[ra2];
+
+
+
+endmodule
+
+//---------Immediate--------------
+
+module immediate (
+    input  logic [31:0] instr,   // the instruction
+    output logic [31:0] imm      // its immediate, sign-extended to 32 bits
+);
+//Opcode packed array
+logic [6:0] opcode;
+assign opcode = instr[6:0]; // the opcode is in bits 0-6 of the instruction
+
+always_comb begin
+    case(opcode)
+        // instr[31] is the sign bit hence it should be replicated to the left to sign-extend the immediate value.
+        //COMPUTATION OF 32 bits of immediate value for each instruction type based on the RISC-V specification
+        // I-type
+        7'b0000011: imm = {{20{instr[31]}}, instr[31:20]}; // load
+        7'b0010011: imm = {{20{instr[31]}}, instr[31:20]}; // addi, slti, sltiu, xori, ori, andi
+        7'b1100111: imm = {{20{instr[31]}}, instr[31:20]}; // jalr
+
+        // S-type
+        7'b0100011: imm = {{20{instr[31]}}, instr[31:25], instr[11:7]}; // store
+
+        // B-type
+        7'b1100011: imm = {{19{instr[31]}}, instr[31], instr[7], instr[30:25], instr[11:8], 1'b0}; // branch
+        //U-type instructions are defined as "upper immediate": the 20 bits are the upper 20 bits of a 32-bit value, and the lower 12 bits are zero
+
+        // U-type
+        7'b0110111: imm = {instr[31:12], 12'b0}; // lui
+        7'b0010111: imm = {instr[31:12], 12'b0}; // auipc
+
+        // J-type
+        7'b1101111: imm = {{11{instr[31]}}, instr[31], instr[19:12], instr[20], instr[30:21], 1'b0}; // jal
+
+        default: imm = 32'h0; // undefined instruction type
+
+
+    endcase
+end
+
+endmodule
+
+
+//----------------Decode--------------
+
+module decode (
+    input  logic [31:0] instr,
+    output logic [4:0]  rs1,
+    output logic [4:0]  rs2,
+    output logic [4:0]  rd,
+    output logic [2:0]  funct3,     // load/store size or branch condition
+    output logic [3:0]  alu_op,     // ALU operation code (cd ..the same codes as ALU.sv)
+    output logic [1:0]  a_sel,      // ALU operand A: 0 = rs1, 1 = PC, 2 = zero
+    output logic        b_imm,      // ALU operand B: 1 = immediate, 0 = rs2
+    output logic        reg_write,
+    output logic [1:0]  wb_sel,     // value written to rd: 0 = ALU, 1 = load data, 2 = PC + 4
+    output logic        mem_read,
+    output logic        mem_write,
+    output logic        is_branch,
+    output logic        is_jal,
+    output logic        is_jalr
+);
+
+logic unused_ok;
+assign unused_ok = &{1'b0, instr[31], instr[29:25]};
+
+// ALU codes. Same as ALU.sv
+localparam logic [3:0] ALU_ADD = 4'd0,
+                       ALU_SUB = 4'd1,
+                       ALU_SLL = 4'd2,
+                       ALU_SLT = 4'd3,
+                       ALU_SLTU =4'd4,
+                       ALU_XOR = 4'd5,
+                       ALU_SRL= 4'd6,
+                       ALU_SRA = 4'd7,
+                       ALU_OR  = 4'd8,
+                       ALU_AND = 4'd9;
+
+//OPcodes
+localparam logic [6:0]   OP_LUI = 7'b0110111,
+                         OP_AUIPC = 7'b0010111,
+                         OP_JAL = 7'b1101111,
+                         OP_JALR = 7'b1100111,
+                         OP_BRANCH = 7'b1100011,
+                         OP_LOAD   = 7'b0000011,
+                         OP_STORE  = 7'b0100011,
+                         OP_IMM    = 7'b0010011,
+                         OP_REG    = 7'b0110011;
+
+
+logic [6:0] opcode;
+logic [3:0] funct3_alu; //funct3 decoded once, shared by op and op-imm
+
+//Register fields
+
+assign opcode = instr[6:0];
+assign rs1    = instr[19:15];
+assign rs2    = instr[24:20];
+assign rd     = instr[11:7];
+assign funct3 = instr[14:12];
+
+
+
+
+//DEcoding process. DEcode funct3 to ALU code once.
+//DEcoder only selects alu operation 
+always_comb begin
+    case(funct3)
+        3'b000: funct3_alu = ALU_ADD;
+        3'b001: funct3_alu = ALU_SLL;
+        3'b010: funct3_alu = ALU_SLT;
+        3'b011: funct3_alu = ALU_SLTU;
+        3'b100: funct3_alu = ALU_XOR;
+        3'b101: funct3_alu = (instr[30]== 1)? ALU_SRA: ALU_SRL;
+        3'b110: funct3_alu = ALU_OR;
+        3'b111: funct3_alu = ALU_AND;
+        default: funct3_alu = ALU_ADD;
+    endcase
+    end 
+   
+always_comb begin
+    //safe default values. Should define before branches otherwise non defined values in each case will make latch
+    is_branch = 1'b0;
+    is_jal = 1'b0;
+    is_jalr = 1'b0;
+    alu_op = ALU_ADD; // Default ALU operation. SHould be a constant. not a runtime signal like 4'd0
+    a_sel = 2'd0; // Default ALU operand A
+    b_imm = 1'b0; // Default ALU operand B
+    reg_write = 1'b0;
+    wb_sel = 2'd0;
+    mem_read = 1'b0;
+    mem_write = 1'b0;
+        
+case(opcode) //Never uses instr[6:0] because that is a runtime signal but in module level requires (like here combinational module) requires constant
+    OP_BRANCH: begin //For readability better to use OP_BRANCH than binary value
+        // Branch instruction
+         is_branch = 1'b1;
+         alu_op = ALU_SUB; // ALU_SUB is the more natural choice for a branch compare, and it makes later waveform debugging easier to read
+    end
+
+    OP_JAL: begin
+        // JAL instruction
+         is_jal = 1'b1;
+         reg_write =1'b1;
+         wb_sel =2'd2;       
+    end
+
+    OP_JALR: begin
+        // JALR instruction
+         is_jalr = 1'b1;
+         b_imm = 1'b1; // immediate
+         reg_write = 1'b1;
+         wb_sel = 2'd2;
+    end
+
+    OP_LUI: begin
+        //lui
+         alu_op =ALU_ADD; //Redundant lines
+         a_sel = 2'd2;
+         b_imm = 1'b1;
+         reg_write = 1'b1;
+         wb_sel = 2'd0; //Not necessary to write because already default branch has set them.Redundant lines
+    end
+
+    OP_AUIPC: begin
+        //auipc
+        //REdundant alu_op value and wb_sel value are ommited . Because already defined in safe values
+         a_sel = 2'd1;
+         b_imm = 1'b1;
+         reg_write = 1'b1;
+    end
+
+    OP_LOAD: begin
+        //loads
+         mem_read = 1'b1;
+         b_imm= 1'b1;
+         reg_write = 1'b1;
+         wb_sel = 2'd1;
+    end
+
+     OP_STORE: begin
+        //stores
+         mem_write = 1'b1;
+         b_imm= 1'b1;
+      
+    end
+
+      OP_IMM : begin
+        //Op-immediate
+
+         alu_op = funct3_alu;
+         b_imm = 1'b1;
+         reg_write = 1'b1;
+    end
+
+      OP_REG: begin
+        //Op
+         alu_op = (instr[14:12] == 3'b000 && instr[30]) ? ALU_SUB: funct3_alu; 
+         reg_write = 1'b1;
+                                                                 
+    end
+
+    default:  ;//fence ,system, unknowm
+endcase
+
+end
+
+endmodule
+
+//---------ALU-----------
+
+
+// The ALU with all 10 operations.
+module ALU (
+    input  logic [3:0]  op,      // operation code, see the table in the statement
+    input  logic [31:0] a,       // first operand
+    input  logic [31:0] b,       // second operand
+    output logic [31:0] y        // result
+);
+
+    // ALU operation codes (from the specification)
+    localparam logic [3:0] ALU_ADD = 4'd0, ALU_SUB = 4'd1, ALU_SLL = 4'd2, ALU_SLT = 4'd3, ALU_SLTU = 4'd4,
+                           ALU_XOR = 4'd5, ALU_SRL = 4'd6, ALU_SRA = 4'd7, ALU_OR  = 4'd8, ALU_AND  = 4'd9;
+
+    always@(op,a,b) begin
+        case(op)
+            ALU_ADD: y = a + b;
+            ALU_SUB: y = a - b;
+            ALU_SLL: y = a << b[4:0];
+            ALU_SLT: y = ($signed(a) < $signed(b)) ? 32'd1 : 32'd0;
+            ALU_SLTU: y = (a < b) ? 32'd1 : 32'd0;
+            ALU_XOR: y = a ^ b;
+            ALU_SRL: y = a >> b[4:0];
+            ALU_SRA: y = $signed(a) >>> b[4:0];
+            ALU_OR : y = a | b;
+            ALU_AND: y = a & b;
+            default: y=32'd0;
+          endcase
+    end
+
+endmodule
+
+
+
+
+
+
+// ---------------- core ----------------
+module core (
+    input  logic        clk,
+    input  logic        rst_n,
+
+    output logic [31:0] imem_addr,
+    input  logic [31:0] imem_rdata,
+    input  logic        imem_ready,
+
+    output logic [31:0] dmem_addr,
+    output logic [31:0] dmem_wdata,
+    output logic [3:0]  dmem_wstrb,
+    output logic        dmem_we,
+    output logic        dmem_re,
+    input  logic [31:0] dmem_rdata,
+    input  logic        dmem_ready
+);
+    // decode outputs
+    logic [4:0] rs1,rs2,rd;
+    logic [2:0]  funct3;     // load/store size or branch condition
+    logic [3:0]  alu_op;     // ALU operation code (cd ..the same codes as ALU.sv)
+    logic [1:0]  a_sel, wb_sel;
+    logic        b_imm, reg_write, mem_read, mem_write;
+    logic        is_branch, is_jal, is_jalr;
+
+
+    // datapath
+    logic [31:0] imm, rd1, rd2, alu_a, alu_b, alu_y;
+
+    // 1) fetch: pc drives imem_addr, no branches yet. Hence redirect(1'b0)
+    pc u_pc (
+        .clk(clk), 
+        .rst_n(rst_n),
+        .redirect(1'b0), 
+        .target(32'd0),
+        .pc(imem_addr) //PC sends current  instruction address to instruction memeory 
+    );
+//take the instruction from imem_rdata
+    // 2) decode
+    decode u_decode (
+        .instr(imem_rdata),//Decode receives and reads the instruction from instruction memory
+        .rs1(rs1), 
+        .rs2(rs2), 
+        .rd(rd), 
+        .funct3(funct3),
+        .alu_op(alu_op), 
+        .a_sel(a_sel), 
+        .b_imm(b_imm),
+        .reg_write(reg_write), 
+        .wb_sel(wb_sel),
+        .mem_read(mem_read), 
+        .mem_write(mem_write),
+        .is_branch(is_branch), 
+        .is_jal(is_jal), 
+        .is_jalr(is_jalr)
+    );
+
+    immediate u_imm (
+        .instr(imem_rdata), 
+        .imm(imm));
+
+    regfile u_rf (
+        .clk(clk),
+        .ra1(rs1), //.ra1(rs1) and .ra2(rs2) are the read addresses.                    
+        .ra2(rs2),  //The register file returns rd1 and rd2 in the same cycle, because the read is combinational.
+        .rd1(rd1), 
+        .rd2(rd2),
+        .we(reg_write), //.we(reg_write), .wa(rd) and .wd(alu_y) are the write port. 
+        .wa(rd),  //If reg_write is 1, then alu_y is stored in register rd at the rising clock edge.
+        .wd(alu_y) // The tests watch exactly these signals, which is why the instance must be named u_rf
+    );
+/*
+rd is the destination register number, a 5-bit field. 
+rd1 and rd2 are the values read from registers, 32 bits each. They look alike but are unrelated.
+*/
+
+    ALU u_alu (
+        .op(alu_op), 
+        .a(alu_a), 
+        .b(alu_b), 
+        .y(alu_y)
+        );
+/*
+
+ input  logic [31:0] a,       first operand
+input  logic [31:0] b,       second operand
+
+
+*/
+
+    // 3) operand select and ALU. Mux for a_sel. THese are select signals for operands a and b to ALU
+    always_comb begin
+        case (a_sel)
+            2'd0:    alu_a = rd1;
+            2'd1:    alu_a = imem_addr;
+            default: alu_a = 32'd0;
+        endcase
+        alu_b = b_imm ? imm : rd2;
+    end
+
+
+/*
+
+A side: a_sel 0 gives rd1 (normal instructions), 1 gives the PC (imem_addr, for auipc), 
+ anything else gives 0 (for lui, so the result is 0 + imm).
+B side: b_imm ? imm : rd2 chooses the immediate for addi, lui and similar, and rd2 for register-register instructions like add
+
+op, a and b go in, and y comes out as alu_y.
+ For sub x4, x1, x2, decode sets alu_op = SUB, a_sel = 0 and b_imm = 0. 
+That gives alu_y = rd1 - rd2, which then goes to the write port of x4.
+The ALU instance is written before the mux that drives its inputs. 
+That order is fine in SystemVerilog, because alu_a and alu_b are just signals.
+
+
+*/
+    // data memory idle for now
+    assign dmem_addr  = 32'd0;
+    assign dmem_wdata = 32'd0;
+    assign dmem_wstrb = 4'd0;
+    assign dmem_we    = 1'b0;
+    assign dmem_re    = 1'b0;
+
+/*
+this step has no loads or stores. dmem_we = 0 means no write ever happens to memory. 
+In a later step these become real, with dmem_addr = alu_y as the address and dmem_wdata from rd2.
+
+
+*/
+
+    logic unused_ok;
+    assign unused_ok = &{1'b0, imem_ready, dmem_rdata, dmem_ready, funct3,
+                         wb_sel, mem_read, mem_write, is_branch, is_jal, is_jalr};
+endmodule

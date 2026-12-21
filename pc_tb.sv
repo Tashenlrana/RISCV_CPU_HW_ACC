@@ -12,8 +12,8 @@ module pc_tb;
 
  logic clk= 1'b0, rst_n = 1'b0, redirect = 1'b0;
  logic [31:0] target = 32'd0, pc, pc80;
- p_counter dut (.clk(clk), .rst_n(rst_n), .redirect(redirect), .target(target), .pc(pc));
- p_counter #(.RESET_PC(32'h0000_0080)) dut80 (.clk(clk), .rst_n(rst_n), .redirect(redirect), .target(target), .pc(pc80));
+ pc dut (.clk(clk), .rst_n(rst_n), .redirect(redirect), .target(target), .pc(pc));
+ pc #(.RESET_PC(32'h0000_0080)) dut80 (.clk(clk), .rst_n(rst_n), .redirect(redirect), .target(target), .pc(pc80));
 
 task automatic edge_;
 #5 clk = 1'b1; #5 clk=1'b0;

@@ -22,6 +22,11 @@ module decode_tb;
                       .mem_read(mem_read), .mem_write(mem_write),
                       .is_branch(is_branch), .is_jal(is_jal), .is_jalr(is_jalr));
 
+
+
+
+
+
     // ALU codes: ADD 0, SUB 1, SLL 2, SLT 3, SLTU 4, XOR 5, SRL 6, SRA 7, OR 8, AND 9
     initial begin
         $dumpfile("decode_tb.vcd"); //For gtkwaveforms

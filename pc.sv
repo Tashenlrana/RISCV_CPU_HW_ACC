@@ -1,4 +1,4 @@
-module p_counter #(
+module pc #(
     parameter logic [31:0] RESET_PC = 32'h0000_0000
 ) (
     input  logic        clk,
