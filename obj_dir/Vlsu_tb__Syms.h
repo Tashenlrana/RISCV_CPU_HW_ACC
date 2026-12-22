@@ -1,0 +1,44 @@
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Symbol table internal header
+//
+// Internal details; most calling programs do not need this header,
+// unless using verilator public meta comments.
+
+#ifndef VERILATED_VLSU_TB__SYMS_H_
+#define VERILATED_VLSU_TB__SYMS_H_  // guard
+
+#include "verilated.h"
+
+// INCLUDE MODEL CLASS
+
+#include "Vlsu_tb.h"
+
+// INCLUDE MODULE CLASSES
+#include "Vlsu_tb___024root.h"
+
+// SYMS CLASS (contains all model state)
+class alignas(VL_CACHE_LINE_BYTES) Vlsu_tb__Syms final : public VerilatedSyms {
+  public:
+    // INTERNAL STATE
+    Vlsu_tb* const __Vm_modelp;
+    const bool __Vm_isRoot;
+    std::string __Vm_topNames[2];
+    VlDeleter __Vm_deleter;
+    bool& __Vm_didInit;
+
+    // MODULE INSTANCE STATE
+    union {
+        struct {
+            Vlsu_tb___024root              TOP;
+        } vlInst;
+    };
+
+    // CONSTRUCTORS
+    Vlsu_tb__Syms(VerilatedContext* contextp, Vlsu_tb* modelp, const char* namep, bool isRoot);
+    ~Vlsu_tb__Syms();
+
+    // METHODS
+    const char* name() const { return vlInst.TOP.vlNamep; }
+};
+
+#endif  // guard
