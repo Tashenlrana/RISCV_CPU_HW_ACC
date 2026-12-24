@@ -369,6 +369,37 @@ assign unused_ok = &{1'b0, shifted[31:16]};
 
 endmodule
 
+//-------------BRANCH-----------------
+
+module branch (
+    input  logic [2:0]  funct3,    // which condition
+    input  logic [31:0] a,         // rs1
+    input  logic [31:0] b,         // rs2
+    output logic        take       // 1 when the condition holds
+);
+
+
+
+
+localparam  logic  [2:0]  BEQ = 3'b000, BNE=3'b001, BLT=3'b100, BGE=3'b101, BLTU=3'b110, BGEU=3'b111;
+
+
+always@(funct3,a,b) begin
+    case(funct3)
+    BEQ:  take  = (a==b);
+    BNE:  take  = (a!=b);
+    BLT:  take  = ($signed(a)<$signed(b));
+    BGE:  take  = ($signed(a)>=$signed(b));
+    BLTU: take  = (a<b);
+    BGEU: take  = (a>=b);
+    default: take= 1'b0;
+    endcase
+
+end
+
+
+endmodule
+
 
 
 
@@ -467,6 +498,13 @@ rd1 and rd2 are the values read from registers, 32 bits each. They look alike bu
         .wdata(dmem_wdata),        // store data placed in its byte lanes. Outputs to memory for a store. check ss
         .mem_rdata(dmem_rdata),    // the whole memory word read/returned.
         .load_data(load_data)     // The value to write into rd
+    );
+
+    branch u_branch(
+        .funct3(funct3),    // which condition
+        .a(rs1),         // rs1
+        .b(rs2),         // rs2
+        .take(take)  
     );    
 
 
@@ -503,10 +541,14 @@ The same adder that does addi does the address calculation. For lw x3, 8(x1), th
  always_comb begin
         case (wb_sel)
             2'd1:    rf_wdata = load_data;
-            2'd2:    rf_wdata = imem_addr + 32'd4; //PC + 4 (not used yet, ready for jal/jalr)
+            2'd2:    rf_wdata = imem_addr + 32'd4; //PC + 4 (ready for jal/jalr)
             default: rf_wdata = alu_y; //default will be ALU result for write back value
         endcase
     end
+
+
+
+    
 
 //Stores write no register: decode already sets reg_write = 0 for stores.
 
