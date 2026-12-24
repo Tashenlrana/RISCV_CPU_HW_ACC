@@ -304,142 +304,7 @@ endmodule
 
 
 
-
-
-// ---------------- core ----------------
-module core (
-    input  logic        clk,
-    input  logic        rst_n,
-
-    output logic [31:0] imem_addr,
-    input  logic [31:0] imem_rdata,
-    input  logic        imem_ready,
-
-    output logic [31:0] dmem_addr,
-    output logic [31:0] dmem_wdata,
-    output logic [3:0]  dmem_wstrb,
-    output logic        dmem_we,
-    output logic        dmem_re,
-    input  logic [31:0] dmem_rdata,
-    input  logic        dmem_ready
-);
-    // decode outputs
-    logic [4:0] rs1,rs2,rd;
-    logic [2:0]  funct3;     // load/store size or branch condition
-    logic [3:0]  alu_op;     // ALU operation code (cd ..the same codes as ALU.sv)
-    logic [1:0]  a_sel, wb_sel;
-    logic        b_imm, reg_write, mem_read, mem_write;
-    logic        is_branch, is_jal, is_jalr;
-
-
-    // datapath
-    logic [31:0] imm, rd1, rd2, alu_a, alu_b, alu_y;
-
-    // 1) fetch: pc drives imem_addr, no branches yet. Hence redirect(1'b0)
-    pc u_pc (
-        .clk(clk), 
-        .rst_n(rst_n),
-        .redirect(1'b0), 
-        .target(32'd0),
-        .pc(imem_addr) //PC sends current  instruction address to instruction memeory 
-    );
-//take the instruction from imem_rdata
-    // 2) decode
-    decode u_decode (
-        .instr(imem_rdata),//Decode receives and reads the instruction from instruction memory
-        .rs1(rs1), 
-        .rs2(rs2), 
-        .rd(rd), 
-        .funct3(funct3),
-        .alu_op(alu_op), 
-        .a_sel(a_sel), 
-        .b_imm(b_imm),
-        .reg_write(reg_write), 
-        .wb_sel(wb_sel),
-        .mem_read(mem_read), 
-        .mem_write(mem_write),
-        .is_branch(is_branch), 
-        .is_jal(is_jal), 
-        .is_jalr(is_jalr)
-    );
-
-    immediate u_imm (
-        .instr(imem_rdata), 
-        .imm(imm));
-
-    regfile u_rf (
-        .clk(clk),
-        .ra1(rs1), //.ra1(rs1) and .ra2(rs2) are the read addresses.                    
-        .ra2(rs2),  //The register file returns rd1 and rd2 in the same cycle, because the read is combinational.
-        .rd1(rd1), 
-        .rd2(rd2),
-        .we(reg_write), //.we(reg_write), .wa(rd) and .wd(alu_y) are the write port. 
-        .wa(rd),  //If reg_write is 1, then alu_y is stored in register rd at the rising clock edge.
-        .wd(alu_y) // The tests watch exactly these signals, which is why the instance must be named u_rf
-    );
-/*
-rd is the destination register number, a 5-bit field. 
-rd1 and rd2 are the values read from registers, 32 bits each. They look alike but are unrelated.
-*/
-
-    ALU u_alu (
-        .op(alu_op), 
-        .a(alu_a), 
-        .b(alu_b), 
-        .y(alu_y)
-        );
-/*
-
- input  logic [31:0] a,       first operand
-input  logic [31:0] b,       second operand
-
-
-*/
-
-    // 3) operand select and ALU. Mux for a_sel. THese are select signals for operands a and b to ALU
-    always_comb begin
-        case (a_sel)
-            2'd0:    alu_a = rd1;
-            2'd1:    alu_a = imem_addr;
-            default: alu_a = 32'd0;
-        endcase
-        alu_b = b_imm ? imm : rd2;
-    end
-
-
-/*
-
-A side: a_sel 0 gives rd1 (normal instructions), 1 gives the PC (imem_addr, for auipc), 
- anything else gives 0 (for lui, so the result is 0 + imm).
-B side: b_imm ? imm : rd2 chooses the immediate for addi, lui and similar, and rd2 for register-register instructions like add
-
-op, a and b go in, and y comes out as alu_y.
- For sub x4, x1, x2, decode sets alu_op = SUB, a_sel = 0 and b_imm = 0. 
-That gives alu_y = rd1 - rd2, which then goes to the write port of x4.
-The ALU instance is written before the mux that drives its inputs. 
-That order is fine in SystemVerilog, because alu_a and alu_b are just signals.
-
-
-*/
-    // data memory idle for now
-    assign dmem_addr  = 32'd0;
-    assign dmem_wdata = 32'd0;
-    assign dmem_wstrb = 4'd0;
-    assign dmem_we    = 1'b0;
-    assign dmem_re    = 1'b0;
-
-/*
-this step has no loads or stores. dmem_we = 0 means no write ever happens to memory. 
-In a later step these become real, with dmem_addr = alu_y as the address and dmem_wdata from rd2.
-
-
-*/
-
-    logic unused_ok;
-    assign unused_ok = &{1'b0, imem_ready, dmem_rdata, dmem_ready, funct3,
-                         wb_sel, mem_read, mem_write, is_branch, is_jal, is_jalr};
-endmodule
-
+//---------------Load store unit-----------------
 
 module lsu (
     input  logic [2:0]  funct3,       // size and sign: 000 b, 001 h, 010 w, 100 bu, 101 hu
@@ -505,3 +370,180 @@ assign unused_ok = &{1'b0, shifted[31:16]};
 endmodule
 
 
+
+
+// ---------------- core ----------------
+module core (
+    input  logic        clk,
+    input  logic        rst_n,
+
+    output logic [31:0] imem_addr,
+    input  logic [31:0] imem_rdata,
+    input  logic        imem_ready,
+
+    output logic [31:0] dmem_addr,
+    output logic [31:0] dmem_wdata,
+    output logic [3:0]  dmem_wstrb,
+    output logic        dmem_we,
+    output logic        dmem_re,
+    input  logic [31:0] dmem_rdata,
+    input  logic        dmem_ready
+);
+    // decode outputs
+    logic [4:0] rs1,rs2,rd;
+    logic [2:0]  funct3;     // load/store size or branch condition
+    logic [3:0]  alu_op;     // ALU operation code (cd ..the same codes as ALU.sv)
+    logic [1:0]  a_sel, wb_sel;
+    logic        b_imm, reg_write, mem_read, mem_write;
+    logic        is_branch, is_jal, is_jalr;
+
+
+    // datapath
+    logic [31:0] imm, rd1, rd2, alu_a, alu_b, alu_y;
+
+    logic [31:0] load_data, rf_wdata;
+    // 1) fetch: pc drives imem_addr, no branches yet. Hence redirect(1'b0)
+    pc u_pc (
+        .clk(clk), 
+        .rst_n(rst_n),
+        .redirect(1'b0), 
+        .target(32'd0),
+        .pc(imem_addr) //PC sends current  instruction address to instruction memeory 
+    );
+//take the instruction from imem_rdata
+    // 2) decode
+    decode u_decode (
+        .instr(imem_rdata),//Decode receives and reads the instruction from instruction memory
+        .rs1(rs1), 
+        .rs2(rs2), 
+        .rd(rd), 
+        .funct3(funct3),
+        .alu_op(alu_op), 
+        .a_sel(a_sel), 
+        .b_imm(b_imm),
+        .reg_write(reg_write), 
+        .wb_sel(wb_sel),
+        .mem_read(mem_read), 
+        .mem_write(mem_write),
+        .is_branch(is_branch), 
+        .is_jal(is_jal), 
+        .is_jalr(is_jalr)
+    );
+
+    immediate u_imm (
+        .instr(imem_rdata), 
+        .imm(imm));
+
+    regfile u_rf (
+        .clk(clk),
+        .ra1(rs1), //.ra1(rs1) and .ra2(rs2) are the read addresses.                    
+        .ra2(rs2),  //The register file returns rd1 and rd2 in the same cycle, because the read is combinational.
+        .rd1(rd1), 
+        .rd2(rd2),
+        .we(reg_write), //.we(reg_write), .wa(rd) and .wd(alu_y) are the write port. 
+        .wa(rd),  //If reg_write is 1, then alu_y is stored in register rd at the rising clock edge.
+        .wd(rf_wdata) //Write back data for registers
+    );
+    // The tests watch exactly these signals, which is why the instance must be named u_rf
+/*
+rd is the destination register number, a 5-bit field. 
+rd1 and rd2 are the values read from registers, 32 bits each. They look alike but are unrelated.
+*/
+
+    ALU u_alu (
+        .op(alu_op), 
+        .a(alu_a), 
+        .b(alu_b), 
+        .y(alu_y) //ALU result
+        );
+
+    lsu u_lsu(
+
+        .funct3(funct3),       // size and sign: 000 b, 001 h, 010 w, 100 bu, 101 hu.: the same field that selects sb/sh/sw or lb/lh/lw/lbu/lhu
+        .byte_off(alu_y[1:0]),     // address bits [1:0]. alu_y is the address rs1 + imm. Its top bits choose the memory word and its bottom two bits are the position inside that word.
+        .mem_write(mem_write),    // this instruction is a store. 1 for a store, 0 for a load
+        .store_data(rd2),   // in a store instruction, rs2 holds the value to store. That is why rd2 goes here.
+        .wstrb(dmem_wstrb),        // byte enables, all zero when not storing means during loading process.Outputs to memory for a store. check ss
+        .wdata(dmem_wdata),        // store data placed in its byte lanes. Outputs to memory for a store. check ss
+        .mem_rdata(dmem_rdata),    // the whole memory word read/returned.
+        .load_data(load_data)     // The value to write into rd
+    );    
+
+
+
+
+    // 3) operand select and ALU. Mux for a_sel. THese are select signals for operands a and b to ALU
+
+    /*
+For loads and stores decode sets a_sel = 0 and b_imm = 1, so the ALU computes rd1 + imm, which is the address
+: base register plus offset. 
+The same adder that does addi does the address calculation. For lw x3, 8(x1), that is x1 + 8
+
+    */
+    always_comb begin
+        case (a_sel)
+            2'd0:    alu_a = rd1;
+            2'd1:    alu_a = imem_addr;
+            default: alu_a = 32'd0;
+        endcase
+        alu_b = b_imm ? imm : rd2;
+    end
+ 
+
+//Data memory interfaces
+//Addresses from the ALU, size/lanes/extension from the LSU
+
+    assign dmem_addr = alu_y;// The ALU already computes rd1 + imm for loads and stores.
+    assign dmem_re = mem_read; //Loads Memory strobes
+    assign dmem_we   = mem_write; //stores Memory strobes:
+
+//dmem_re goes high for loads and dmem_we for stores, both straight from decode.
+//     write-back mux: 0 = ALU result, 1 = load data, 2 = PC + 4
+//This chooses what gets written into register rd at the clock edge:
+ always_comb begin
+        case (wb_sel)
+            2'd1:    rf_wdata = load_data;
+            2'd2:    rf_wdata = imem_addr + 32'd4; //PC + 4 (not used yet, ready for jal/jalr)
+            default: rf_wdata = alu_y; //default will be ALU result for write back value
+        endcase
+    end
+
+//Stores write no register: decode already sets reg_write = 0 for stores.
+
+/*
+
+A side: a_sel 0 gives rd1 (normal instructions), 1 gives the PC (imem_addr, for auipc), 
+ anything else gives 0 (for lui, so the result is 0 + imm).
+B side: b_imm ? imm : rd2 chooses the immediate for addi, lui and similar, and rd2 for register-register instructions like add
+
+op, a and b go in, and y comes out as alu_y.
+ For sub x4, x1, x2, decode sets alu_op = SUB, a_sel = 0 and b_imm = 0. 
+That gives alu_y = rd1 - rd2, which then goes to the write port of x4.
+The ALU instance is written before the mux that drives its inputs. 
+That order is fine in SystemVerilog, because alu_a and alu_b are just signals.
+
+
+*/
+  
+/*
+ dmem_we = 0 means no write ever happens to memory. 
+In a later step these become real, with dmem_addr = alu_y as the address and dmem_wdata from rd2.
+*/
+
+logic unused_ok;
+assign unused_ok = &{1'b0, imem_ready,  dmem_ready, is_branch, is_jal, is_jalr};
+
+endmodule
+
+/*
+one load of the testbench
+
+lb x5, 1(x1) with x1 = 0x1000 and the word at 0x1000 equal to 0x89abcdef:
+
+decode: mem_read = 1, b_imm = 1, wb_sel = 1, reg_write = 1, funct3 = 000.
+The ALU computes 0x1000 + 1 = 0x1001, so dmem_addr = 0x1001 and byte_off = 01.
+Memory returns the word 0x89abcdef in the same cycle.
+The LSU shifts right by 8 bits, takes the byte 0xcd, and sign-extends it to 0xffffffcd.
+The write-back mux selects load_data, and at the clock edge x5 = 0xffffffcd. That matches the expected er_v[5] in the testbench.
+
+*/

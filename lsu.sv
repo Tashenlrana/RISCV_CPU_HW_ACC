@@ -40,7 +40,7 @@ always_comb begin
         wdata = {2{store_data[15:0]}}; 
     end
     FUN_W: begin
-        wstrb = 4'b1111<<byte_off; //sw always uses 1111.
+        wstrb = 4'b1111; //sw always uses 1111.
         wdata = store_data;
     end
     default: ; //not a store size: no write
