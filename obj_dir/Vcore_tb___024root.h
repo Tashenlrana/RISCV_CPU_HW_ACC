@@ -20,6 +20,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vcore_tb___024root final {
     ::CData/*3:0*/ core_tb__DOT__u_core__DOT__u_lsu__DOT__wstrb;
     ::CData/*0:0*/ core_tb__DOT__u_core__DOT__u_decode__DOT__reg_write;
     ::CData/*0:0*/ core_tb__DOT__u_core__DOT__u_decode__DOT__mem_write;
+    ::CData/*0:0*/ core_tb__DOT__u_core__DOT__u_decode__DOT__is_jalr;
+    ::CData/*0:0*/ __Vdfg_Regularize_1138;
+    ::CData/*0:0*/ __Vdfg_Regularize_1149;
     ::CData/*0:0*/ __Vdly_Set__core_tb__DOT__rst_n_6;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__core_tb__DOT__clk__0;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__core_tb__DOT__rst_n__0;
@@ -33,12 +36,15 @@ class alignas(VL_CACHE_LINE_BYTES) Vcore_tb___024root final {
     ::IData/*31:0*/ core_tb__DOT__u_core__DOT__rf_wdata;
     ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_lsu__DOT__wdata;
     ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_alu__DOT__y;
+    ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_rf__DOT__rd1;
+    ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_rf__DOT__rd2;
+    ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_imm__DOT__imm;
     ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_pc__DOT__pc;
     ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_pc__DOT__pcplus4;
     ::IData/*31:0*/ __Vi;
     ::VlUnpacked<::IData/*31:0*/, 16384> core_tb__DOT__mem;
-    ::VlUnpacked<::IData/*31:0*/, 25> core_tb__DOT__er_rd;
-    ::VlUnpacked<::IData/*31:0*/, 25> core_tb__DOT__er_v;
+    ::VlUnpacked<::IData/*31:0*/, 42> core_tb__DOT__er_rd;
+    ::VlUnpacked<::IData/*31:0*/, 42> core_tb__DOT__er_v;
     ::VlUnpacked<::IData/*31:0*/, 11> core_tb__DOT__es_a;
     ::VlUnpacked<::CData/*3:0*/, 11> core_tb__DOT__es_m;
     ::VlUnpacked<::IData/*31:0*/, 11> core_tb__DOT__es_d;

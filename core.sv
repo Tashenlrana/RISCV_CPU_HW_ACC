@@ -433,12 +433,18 @@ module core (
     logic [31:0] imm, rd1, rd2, alu_a, alu_b, alu_y;
 
     logic [31:0] load_data, rf_wdata;
+    //Branch ,jumps flow
+    logic take; //Branch condition holds
+    logic redirect; // PC loads `target` instead of PC + 4
+    logic [31:0] target; // next PC when redirecting
+
+
     // 1) fetch: pc drives imem_addr, no branches yet. Hence redirect(1'b0)
     pc u_pc (
         .clk(clk), 
         .rst_n(rst_n),
-        .redirect(1'b0), 
-        .target(32'd0),
+        .redirect(redirect), 
+        .target(target),
         .pc(imem_addr) //PC sends current  instruction address to instruction memeory 
     );
 //take the instruction from imem_rdata
@@ -502,8 +508,8 @@ rd1 and rd2 are the values read from registers, 32 bits each. They look alike bu
 
     branch u_branch(
         .funct3(funct3),    // which condition
-        .a(rs1),         // rs1
-        .b(rs2),         // rs2
+        .a(rd1),         // rs1
+        .b(rd2),         // rs2
         .take(take)  
     );    
 
@@ -546,9 +552,15 @@ The same adder that does addi does the address calculation. For lw x3, 8(x1), th
         endcase
     end
 
+//Branches
+
+assign redirect = (is_branch & take) | is_jal | is_jalr;
+assign target = is_jalr ? {alu_y[31:1], 1'b0}: (imem_addr + imm);//if it is true this is jalr and target will {alu_y[31:1], 1'b0}
+//If not true then this is a jal. Then target(next pc) will be  imem_addr(pc) + imm
 
 
-    
+
+
 
 //Stores write no register: decode already sets reg_write = 0 for stores.
 
@@ -573,7 +585,7 @@ In a later step these become real, with dmem_addr = alu_y as the address and dme
 */
 
 logic unused_ok;
-assign unused_ok = &{1'b0, imem_ready,  dmem_ready, is_branch, is_jal, is_jalr};
+assign unused_ok = &{1'b0, imem_ready,  dmem_ready};
 
 endmodule
 

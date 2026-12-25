@@ -171,8 +171,6 @@ VL_ATTR_COLD void Vcore_tb___024root___stl_comb__TOP__0(Vcore_tb___024root* vlSe
     core_tb__DOT__u_core__DOT__alu_b = 0;
     ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_lsu__DOT__shifted;
     core_tb__DOT__u_core__DOT__u_lsu__DOT__shifted = 0;
-    ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_rf__DOT__rd2;
-    core_tb__DOT__u_core__DOT__u_rf__DOT__rd2 = 0;
     ::CData/*3:0*/ core_tb__DOT__u_core__DOT__u_decode__DOT__alu_op;
     core_tb__DOT__u_core__DOT__u_decode__DOT__alu_op = 0;
     ::CData/*1:0*/ core_tb__DOT__u_core__DOT__u_decode__DOT__a_sel;
@@ -181,28 +179,30 @@ VL_ATTR_COLD void Vcore_tb___024root___stl_comb__TOP__0(Vcore_tb___024root* vlSe
     core_tb__DOT__u_core__DOT__u_decode__DOT__wb_sel = 0;
     ::CData/*3:0*/ core_tb__DOT__u_core__DOT__u_decode__DOT__funct3_alu;
     core_tb__DOT__u_core__DOT__u_decode__DOT__funct3_alu = 0;
-    ::CData/*0:0*/ __Vdfg_Regularize_985;
-    __Vdfg_Regularize_985 = 0;
-    ::CData/*0:0*/ __Vdfg_Regularize_986;
-    __Vdfg_Regularize_986 = 0;
-    ::IData/*31:0*/ __Vdfg_Regularize_987;
-    __Vdfg_Regularize_987 = 0;
-    ::CData/*0:0*/ __Vdfg_Regularize_990;
-    __Vdfg_Regularize_990 = 0;
-    ::CData/*0:0*/ __Vdfg_Regularize_992;
-    __Vdfg_Regularize_992 = 0;
-    ::CData/*0:0*/ __Vdfg_Regularize_993;
-    __Vdfg_Regularize_993 = 0;
-    ::CData/*0:0*/ __Vdfg_Regularize_994;
-    __Vdfg_Regularize_994 = 0;
-    ::CData/*0:0*/ __Vdfg_Regularize_996;
-    __Vdfg_Regularize_996 = 0;
-    ::CData/*3:0*/ __Vdfg_Regularize_998;
-    __Vdfg_Regularize_998 = 0;
-    ::IData/*31:0*/ __Vdfg_Regularize_999;
-    __Vdfg_Regularize_999 = 0;
-    ::CData/*0:0*/ __Vdfg_Regularize_1000;
-    __Vdfg_Regularize_1000 = 0;
+    ::CData/*0:0*/ __Vdfg_Regularize_1139;
+    __Vdfg_Regularize_1139 = 0;
+    ::CData/*0:0*/ __Vdfg_Regularize_1141;
+    __Vdfg_Regularize_1141 = 0;
+    ::IData/*31:0*/ __Vdfg_Regularize_1142;
+    __Vdfg_Regularize_1142 = 0;
+    ::CData/*0:0*/ __Vdfg_Regularize_1146;
+    __Vdfg_Regularize_1146 = 0;
+    ::CData/*0:0*/ __Vdfg_Regularize_1148;
+    __Vdfg_Regularize_1148 = 0;
+    ::CData/*0:0*/ __Vdfg_Regularize_1150;
+    __Vdfg_Regularize_1150 = 0;
+    ::CData/*0:0*/ __Vdfg_Regularize_1152;
+    __Vdfg_Regularize_1152 = 0;
+    ::CData/*3:0*/ __Vdfg_Regularize_1154;
+    __Vdfg_Regularize_1154 = 0;
+    ::CData/*0:0*/ __Vdfg_Regularize_1155;
+    __Vdfg_Regularize_1155 = 0;
+    ::CData/*0:0*/ __Vdfg_Regularize_1156;
+    __Vdfg_Regularize_1156 = 0;
+    ::IData/*31:0*/ __Vdfg_Regularize_1157;
+    __Vdfg_Regularize_1157 = 0;
+    ::CData/*0:0*/ __Vdfg_Regularize_1158;
+    __Vdfg_Regularize_1158 = 0;
     // Body
     vlSelfRef.core_tb__DOT__u_core__DOT__u_pc__DOT__pcplus4 
         = ((::IData)(4U) + vlSelfRef.core_tb__DOT__u_core__DOT__u_pc__DOT__pc);
@@ -213,6 +213,16 @@ VL_ATTR_COLD void Vcore_tb___024root___stl_comb__TOP__0(Vcore_tb___024root* vlSe
                                             & (vlSelfRef.core_tb__DOT__u_core__DOT__u_pc__DOT__pc 
                                                >> 2U))]
                                            : 0U);
+    vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__rd1 
+        = (((0x1eU >= (0x0000001fU & ((vlSelfRef.core_tb__DOT__imem_rdata 
+                                       >> 0x0000000fU) 
+                                      - (::IData)(1U)))) 
+            & (0U != (0x0000001fU & (vlSelfRef.core_tb__DOT__imem_rdata 
+                                     >> 0x0000000fU))))
+            ? vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__regs
+           [(0x0000001fU & ((vlSelfRef.core_tb__DOT__imem_rdata 
+                             >> 0x0000000fU) - (::IData)(1U)))]
+            : 0U);
     core_tb__DOT__u_core__DOT__u_decode__DOT__funct3_alu 
         = ((0x00004000U & vlSelfRef.core_tb__DOT__imem_rdata)
             ? ((0x00002000U & vlSelfRef.core_tb__DOT__imem_rdata)
@@ -227,105 +237,135 @@ VL_ATTR_COLD void Vcore_tb___024root___stl_comb__TOP__0(Vcore_tb___024root* vlSe
                                                     (1U 
                                                      & (vlSelfRef.core_tb__DOT__imem_rdata 
                                                         >> 0x0000000cU)))))));
-    __Vdfg_Regularize_987 = ((((- (::IData)((vlSelfRef.core_tb__DOT__imem_rdata 
-                                             >> 0x0000001fU))) 
-                               << 0x0000000cU) | (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                  >> 0x00000014U)) 
-                             & (- (::IData)((3U == 
-                                             (3U & vlSelfRef.core_tb__DOT__imem_rdata)))));
-    __Vdfg_Regularize_999 = (0xfffff000U & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                            & (- (::IData)(
-                                                           (3U 
-                                                            == 
+    vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__rd2 
+        = (((0x1eU >= (0x0000001fU & ((vlSelfRef.core_tb__DOT__imem_rdata 
+                                       >> 0x00000014U) 
+                                      - (::IData)(1U)))) 
+            & (0U != (0x0000001fU & (vlSelfRef.core_tb__DOT__imem_rdata 
+                                     >> 0x00000014U))))
+            ? vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__regs
+           [(0x0000001fU & ((vlSelfRef.core_tb__DOT__imem_rdata 
+                             >> 0x00000014U) - (::IData)(1U)))]
+            : 0U);
+    __Vdfg_Regularize_1142 = ((((- (::IData)((vlSelfRef.core_tb__DOT__imem_rdata 
+                                              >> 0x0000001fU))) 
+                                << 0x0000000cU) | (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                   >> 0x00000014U)) 
+                              & (- (::IData)((3U == 
+                                              (3U & vlSelfRef.core_tb__DOT__imem_rdata)))));
+    __Vdfg_Regularize_1157 = (0xfffff000U & (vlSelfRef.core_tb__DOT__imem_rdata 
+                                             & (- (::IData)(
                                                             (3U 
-                                                             & vlSelfRef.core_tb__DOT__imem_rdata))))));
-    core_tb__DOT__u_core__DOT__u_rf__DOT__rd2 = (((0x1eU 
-                                                   >= 
-                                                   (0x0000001fU 
-                                                    & ((vlSelfRef.core_tb__DOT__imem_rdata 
-                                                        >> 0x00000014U) 
-                                                       - (::IData)(1U)))) 
-                                                  & (0U 
-                                                     != 
-                                                     (0x0000001fU 
-                                                      & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                         >> 0x00000014U))))
-                                                  ? vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__regs
-                                                 [(0x0000001fU 
-                                                   & ((vlSelfRef.core_tb__DOT__imem_rdata 
-                                                       >> 0x00000014U) 
-                                                      - (::IData)(1U)))]
-                                                  : 0U);
-    __Vdfg_Regularize_992 = (::IData)((0x00000020U 
-                                       == (0x00000030U 
-                                           & vlSelfRef.core_tb__DOT__imem_rdata)));
-    __Vdfg_Regularize_994 = (::IData)((0x00000010U 
-                                       == (0x00000018U 
-                                           & vlSelfRef.core_tb__DOT__imem_rdata)));
-    __Vdfg_Regularize_996 = (::IData)((4U == (0x0000000cU 
-                                              & vlSelfRef.core_tb__DOT__imem_rdata)));
-    __Vdfg_Regularize_1000 = (::IData)((7U == (7U & vlSelfRef.core_tb__DOT__imem_rdata)));
-    __Vdfg_Regularize_986 = (::IData)((3U == (0x0000000bU 
-                                              & vlSelfRef.core_tb__DOT__imem_rdata)));
-    __Vdfg_Regularize_998 = (0x0000000fU & (- (::IData)((::IData)(
-                                                                  ((3U 
-                                                                    == 
-                                                                    (7U 
-                                                                     & vlSelfRef.core_tb__DOT__imem_rdata)) 
-                                                                   & (::IData)(__Vdfg_Regularize_994))))));
+                                                             == 
+                                                             (3U 
+                                                              & vlSelfRef.core_tb__DOT__imem_rdata))))));
+    __Vdfg_Regularize_1148 = (::IData)((0x00000020U 
+                                        == (0x00000030U 
+                                            & vlSelfRef.core_tb__DOT__imem_rdata)));
+    __Vdfg_Regularize_1150 = (::IData)((0x00000010U 
+                                        == (0x00000018U 
+                                            & vlSelfRef.core_tb__DOT__imem_rdata)));
+    __Vdfg_Regularize_1152 = (::IData)((4U == (0x0000000cU 
+                                               & vlSelfRef.core_tb__DOT__imem_rdata)));
+    __Vdfg_Regularize_1158 = (::IData)((7U == (7U & vlSelfRef.core_tb__DOT__imem_rdata)));
+    __Vdfg_Regularize_1141 = (::IData)((1U == (5U & vlSelfRef.core_tb__DOT__imem_rdata)));
+    __Vdfg_Regularize_1139 = (::IData)((3U == (0x0000000bU 
+                                               & vlSelfRef.core_tb__DOT__imem_rdata)));
     core_tb__DOT__u_core__DOT__u_decode__DOT__a_sel 
         = (((0x00000020U & vlSelfRef.core_tb__DOT__imem_rdata)
-             ? (2U & ((- (::IData)((::IData)(__Vdfg_Regularize_994))) 
+             ? (2U & ((- (::IData)((::IData)(__Vdfg_Regularize_1150))) 
                       & (- (::IData)((7U == (7U & vlSelfRef.core_tb__DOT__imem_rdata))))))
              : (1U & ((- (::IData)(((vlSelfRef.core_tb__DOT__imem_rdata 
-                                     >> 4U) & (::IData)(__Vdfg_Regularize_996)))) 
+                                     >> 4U) & (::IData)(__Vdfg_Regularize_1152)))) 
                       & (- (::IData)((3U == (3U & vlSelfRef.core_tb__DOT__imem_rdata))))))) 
            & (- (::IData)((1U & (~ (vlSelfRef.core_tb__DOT__imem_rdata 
                                     >> 6U))))));
-    __Vdfg_Regularize_993 = (::IData)(((0x00000020U 
-                                        == (0x00000030U 
-                                            & vlSelfRef.core_tb__DOT__imem_rdata)) 
-                                       & (::IData)(__Vdfg_Regularize_1000)));
-    __Vdfg_Regularize_985 = ((~ (vlSelfRef.core_tb__DOT__imem_rdata 
-                                 >> 2U)) & (::IData)(__Vdfg_Regularize_986));
+    vlSelfRef.__Vdfg_Regularize_1149 = ((~ (vlSelfRef.core_tb__DOT__imem_rdata 
+                                            >> 4U)) 
+                                        & (::IData)(__Vdfg_Regularize_1158));
+    __Vdfg_Regularize_1156 = ((~ (vlSelfRef.core_tb__DOT__imem_rdata 
+                                  >> 3U)) & (::IData)(__Vdfg_Regularize_1158));
+    __Vdfg_Regularize_1154 = (0x0000000fU & (- (::IData)(
+                                                         ((::IData)(__Vdfg_Regularize_1141) 
+                                                          & ((vlSelfRef.core_tb__DOT__imem_rdata 
+                                                              >> 1U) 
+                                                             & (::IData)(__Vdfg_Regularize_1150))))));
+    vlSelfRef.__Vdfg_Regularize_1138 = ((~ (vlSelfRef.core_tb__DOT__imem_rdata 
+                                            >> 2U)) 
+                                        & (::IData)(__Vdfg_Regularize_1139));
     core_tb__DOT__u_core__DOT__alu_a = ((0U == (::IData)(core_tb__DOT__u_core__DOT__u_decode__DOT__a_sel))
-                                         ? (((0x1eU 
-                                              >= (0x0000001fU 
-                                                  & ((vlSelfRef.core_tb__DOT__imem_rdata 
-                                                      >> 0x0000000fU) 
-                                                     - (::IData)(1U)))) 
-                                             & (0U 
-                                                != 
-                                                (0x0000001fU 
-                                                 & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                    >> 0x0000000fU))))
-                                             ? vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__regs
-                                            [(0x0000001fU 
-                                              & ((vlSelfRef.core_tb__DOT__imem_rdata 
-                                                  >> 0x0000000fU) 
-                                                 - (::IData)(1U)))]
-                                             : 0U) : 
-                                        (vlSelfRef.core_tb__DOT__u_core__DOT__u_pc__DOT__pc 
-                                         & (- (::IData)(
-                                                        (1U 
-                                                         == (::IData)(core_tb__DOT__u_core__DOT__u_decode__DOT__a_sel))))));
+                                         ? vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__rd1
+                                         : (vlSelfRef.core_tb__DOT__u_core__DOT__u_pc__DOT__pc 
+                                            & (- (::IData)(
+                                                           (1U 
+                                                            == (::IData)(core_tb__DOT__u_core__DOT__u_decode__DOT__a_sel))))));
+    __Vdfg_Regularize_1155 = ((~ (vlSelfRef.core_tb__DOT__imem_rdata 
+                                  >> 4U)) & (::IData)(__Vdfg_Regularize_1156));
     vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__mem_write 
         = (::IData)(((0x00000020U == (0x00000070U & vlSelfRef.core_tb__DOT__imem_rdata)) 
-                     & (::IData)(__Vdfg_Regularize_985)));
-    __Vdfg_Regularize_990 = ((0x00000010U & vlSelfRef.core_tb__DOT__imem_rdata)
-                              ? (::IData)(__Vdfg_Regularize_986)
-                              : (::IData)(__Vdfg_Regularize_985));
+                     & (::IData)(vlSelfRef.__Vdfg_Regularize_1138)));
+    __Vdfg_Regularize_1146 = ((0x00000010U & vlSelfRef.core_tb__DOT__imem_rdata)
+                               ? (::IData)(__Vdfg_Regularize_1139)
+                               : (::IData)(vlSelfRef.__Vdfg_Regularize_1138));
     if ((0x00000040U & vlSelfRef.core_tb__DOT__imem_rdata)) {
         core_tb__DOT__u_core__DOT__u_decode__DOT__wb_sel 
-            = (2U & ((- (::IData)((::IData)(__Vdfg_Regularize_992))) 
+            = (2U & ((- (::IData)((::IData)(__Vdfg_Regularize_1148))) 
                      & (- (::IData)((7U == (7U & vlSelfRef.core_tb__DOT__imem_rdata))))));
+        vlSelfRef.core_tb__DOT__u_core__DOT__u_imm__DOT__imm 
+            = ((- (::IData)((1U & (~ (vlSelfRef.core_tb__DOT__imem_rdata 
+                                      >> 4U))))) & 
+               (((8U & vlSelfRef.core_tb__DOT__imem_rdata)
+                  ? (((((0x00000ffeU & ((- (::IData)(
+                                                     (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                      >> 0x0000001fU))) 
+                                        << 1U)) | (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                   >> 0x0000001fU)) 
+                       << 0x00000014U) | ((((0x000001feU 
+                                             & (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                >> 0x0000000bU)) 
+                                            | (1U & 
+                                               (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                >> 0x00000014U))) 
+                                           << 0x0000000bU) 
+                                          | (0x000007feU 
+                                             & (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                >> 0x00000014U)))) 
+                     & (- (::IData)((7U == (7U & vlSelfRef.core_tb__DOT__imem_rdata)))))
+                  : ((4U & vlSelfRef.core_tb__DOT__imem_rdata)
+                      ? __Vdfg_Regularize_1142 : ((
+                                                   ((- (::IData)(
+                                                                 (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                                  >> 0x0000001fU))) 
+                                                    << 0x0000000dU) 
+                                                   | ((((2U 
+                                                         & (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                            >> 0x0000001eU)) 
+                                                        | (1U 
+                                                           & (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                              >> 7U))) 
+                                                       << 0x0000000bU) 
+                                                      | ((0x000007e0U 
+                                                          & (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                             >> 0x00000014U)) 
+                                                         | (0x0000001eU 
+                                                            & (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                               >> 7U))))) 
+                                                  & (- (::IData)(
+                                                                 (3U 
+                                                                  == 
+                                                                  (3U 
+                                                                   & vlSelfRef.core_tb__DOT__imem_rdata))))))) 
+                & (- (::IData)((1U & (vlSelfRef.core_tb__DOT__imem_rdata 
+                                      >> 5U))))));
         core_tb__DOT__u_core__DOT__u_decode__DOT__alu_op 
-            = (1U & (- (::IData)((::IData)(((3U == 
-                                             (0x0000000fU 
-                                              & vlSelfRef.core_tb__DOT__imem_rdata)) 
-                                            & (::IData)(__Vdfg_Regularize_992))))));
+            = (1U & (- (::IData)((::IData)((((2U == 
+                                              (0x0000000aU 
+                                               & vlSelfRef.core_tb__DOT__imem_rdata)) 
+                                             & (::IData)(__Vdfg_Regularize_1148)) 
+                                            & (::IData)(__Vdfg_Regularize_1141))))));
         vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__reg_write 
-            = __Vdfg_Regularize_993;
+            = ((vlSelfRef.core_tb__DOT__imem_rdata 
+                >> 5U) & (::IData)(vlSelfRef.__Vdfg_Regularize_1149));
     } else {
         core_tb__DOT__u_core__DOT__u_decode__DOT__wb_sel 
             = (1U & ((- (::IData)((1U & (~ (0U != (0x0000000fU 
@@ -333,168 +373,90 @@ VL_ATTR_COLD void Vcore_tb___024root___stl_comb__TOP__0(Vcore_tb___024root* vlSe
                                                       >> 2U))))))) 
                      & (- (::IData)((3U == (3U & vlSelfRef.core_tb__DOT__imem_rdata))))));
         if ((0x00000020U & vlSelfRef.core_tb__DOT__imem_rdata)) {
+            vlSelfRef.core_tb__DOT__u_core__DOT__u_imm__DOT__imm 
+                = ((0x00000010U & vlSelfRef.core_tb__DOT__imem_rdata)
+                    ? ((- (::IData)((::IData)(__Vdfg_Regularize_1152))) 
+                       & __Vdfg_Regularize_1157) : 
+                   ((((- (::IData)((vlSelfRef.core_tb__DOT__imem_rdata 
+                                    >> 0x0000001fU))) 
+                      << 0x0000000cU) | ((0x00000fe0U 
+                                          & (vlSelfRef.core_tb__DOT__imem_rdata 
+                                             >> 0x00000014U)) 
+                                         | (0x0000001fU 
+                                            & (vlSelfRef.core_tb__DOT__imem_rdata 
+                                               >> 7U)))) 
+                    & (- (::IData)(((::IData)(__Vdfg_Regularize_1141) 
+                                    & (2U == (0x0000000aU 
+                                              & vlSelfRef.core_tb__DOT__imem_rdata)))))));
             core_tb__DOT__u_core__DOT__u_decode__DOT__alu_op 
                 = (((::IData)((0x40000000U == (0x40007000U 
                                                & vlSelfRef.core_tb__DOT__imem_rdata)))
                      ? 1U : (::IData)(core_tb__DOT__u_core__DOT__u_decode__DOT__funct3_alu)) 
-                   & (::IData)(__Vdfg_Regularize_998));
+                   & (::IData)(__Vdfg_Regularize_1154));
             vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__reg_write 
                 = ((vlSelfRef.core_tb__DOT__imem_rdata 
-                    >> 4U) & (::IData)(__Vdfg_Regularize_986));
+                    >> 4U) & (::IData)(__Vdfg_Regularize_1139));
         } else {
+            vlSelfRef.core_tb__DOT__u_core__DOT__u_imm__DOT__imm 
+                = ((0x00000010U & vlSelfRef.core_tb__DOT__imem_rdata)
+                    ? (((4U & vlSelfRef.core_tb__DOT__imem_rdata)
+                         ? __Vdfg_Regularize_1157 : __Vdfg_Regularize_1142) 
+                       & (- (::IData)((1U & (~ (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                >> 3U))))))
+                    : (__Vdfg_Regularize_1142 & ((- (::IData)(
+                                                              (1U 
+                                                               & (~ 
+                                                                  (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                                   >> 3U))))) 
+                                                 & (- (::IData)(
+                                                                (1U 
+                                                                 & (~ 
+                                                                    (vlSelfRef.core_tb__DOT__imem_rdata 
+                                                                     >> 2U))))))));
             core_tb__DOT__u_core__DOT__u_decode__DOT__alu_op 
                 = ((::IData)(core_tb__DOT__u_core__DOT__u_decode__DOT__funct3_alu) 
-                   & (::IData)(__Vdfg_Regularize_998));
+                   & (::IData)(__Vdfg_Regularize_1154));
             vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__reg_write 
-                = __Vdfg_Regularize_990;
+                = __Vdfg_Regularize_1146;
         }
     }
+    vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__is_jalr 
+        = (::IData)(((0x00000060U == (0x00000060U & vlSelfRef.core_tb__DOT__imem_rdata)) 
+                     & (::IData)(__Vdfg_Regularize_1155)));
     vlSelfRef.core_tb__DOT__u_core__DOT__u_lsu__DOT__wdata 
         = ((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__mem_write)
             ? ((0U == (7U & (vlSelfRef.core_tb__DOT__imem_rdata 
-                             >> 0x0000000cU))) ? ((core_tb__DOT__u_core__DOT__u_rf__DOT__rd2 
+                             >> 0x0000000cU))) ? ((vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__rd2 
                                                    << 0x00000018U) 
                                                   | ((0x00ff0000U 
-                                                      & (core_tb__DOT__u_core__DOT__u_rf__DOT__rd2 
+                                                      & (vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__rd2 
                                                          << 0x00000010U)) 
                                                      | ((0x0000ff00U 
-                                                         & (core_tb__DOT__u_core__DOT__u_rf__DOT__rd2 
+                                                         & (vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__rd2 
                                                             << 8U)) 
                                                         | (0x000000ffU 
-                                                           & core_tb__DOT__u_core__DOT__u_rf__DOT__rd2))))
+                                                           & vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__rd2))))
                 : ((1U == (7U & (vlSelfRef.core_tb__DOT__imem_rdata 
                                  >> 0x0000000cU))) ? 
-                   ((core_tb__DOT__u_core__DOT__u_rf__DOT__rd2 
+                   ((vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__rd2 
                      << 0x00000010U) | (0x0000ffffU 
-                                        & core_tb__DOT__u_core__DOT__u_rf__DOT__rd2))
-                    : core_tb__DOT__u_core__DOT__u_rf__DOT__rd2))
-            : core_tb__DOT__u_core__DOT__u_rf__DOT__rd2);
+                                        & vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__rd2))
+                    : vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__rd2))
+            : vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__rd2);
     core_tb__DOT__u_core__DOT__alu_b = (((0x00000040U 
                                           & vlSelfRef.core_tb__DOT__imem_rdata)
-                                          ? ((~ (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                 >> 3U)) 
-                                             & (::IData)(__Vdfg_Regularize_993))
+                                          ? ((vlSelfRef.core_tb__DOT__imem_rdata 
+                                              >> 5U) 
+                                             & (::IData)(__Vdfg_Regularize_1155))
                                           : ((0x00000020U 
                                               & vlSelfRef.core_tb__DOT__imem_rdata)
                                               ? ((0x00000010U 
                                                   & vlSelfRef.core_tb__DOT__imem_rdata)
-                                                  ? 
-                                                 ((~ 
-                                                   (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                    >> 3U)) 
-                                                  & (::IData)(__Vdfg_Regularize_1000))
-                                                  : (::IData)(__Vdfg_Regularize_985))
-                                              : (::IData)(__Vdfg_Regularize_990)))
-                                         ? ((0x00000040U 
-                                             & vlSelfRef.core_tb__DOT__imem_rdata)
-                                             ? ((- (::IData)(
-                                                             (1U 
-                                                              & (~ 
-                                                                 (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                  >> 4U))))) 
-                                                & (((8U 
-                                                     & vlSelfRef.core_tb__DOT__imem_rdata)
-                                                     ? 
-                                                    (((((0x00000ffeU 
-                                                         & ((- (::IData)(
-                                                                         (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                          >> 0x0000001fU))) 
-                                                            << 1U)) 
-                                                        | (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                           >> 0x0000001fU)) 
-                                                       << 0x00000014U) 
-                                                      | ((((0x000001feU 
-                                                            & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                               >> 0x0000000bU)) 
-                                                           | (1U 
-                                                              & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                 >> 0x00000014U))) 
-                                                          << 0x0000000bU) 
-                                                         | (0x000007feU 
-                                                            & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                               >> 0x00000014U)))) 
-                                                     & (- (::IData)(
-                                                                    (7U 
-                                                                     == 
-                                                                     (7U 
-                                                                      & vlSelfRef.core_tb__DOT__imem_rdata)))))
-                                                     : 
-                                                    ((4U 
-                                                      & vlSelfRef.core_tb__DOT__imem_rdata)
-                                                      ? __Vdfg_Regularize_987
-                                                      : 
-                                                     ((((- (::IData)(
-                                                                     (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                      >> 0x0000001fU))) 
-                                                        << 0x0000000dU) 
-                                                       | ((((2U 
-                                                             & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                >> 0x0000001eU)) 
-                                                            | (1U 
-                                                               & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                  >> 7U))) 
-                                                           << 0x0000000bU) 
-                                                          | ((0x000007e0U 
-                                                              & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                 >> 0x00000014U)) 
-                                                             | (0x0000001eU 
-                                                                & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                   >> 7U))))) 
-                                                      & (- (::IData)(
-                                                                     (3U 
-                                                                      == 
-                                                                      (3U 
-                                                                       & vlSelfRef.core_tb__DOT__imem_rdata))))))) 
-                                                   & (- (::IData)(
-                                                                  (1U 
-                                                                   & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                      >> 5U))))))
-                                             : ((0x00000020U 
-                                                 & vlSelfRef.core_tb__DOT__imem_rdata)
-                                                 ? 
-                                                ((0x00000010U 
-                                                  & vlSelfRef.core_tb__DOT__imem_rdata)
-                                                  ? 
-                                                 ((- (::IData)((::IData)(__Vdfg_Regularize_996))) 
-                                                  & __Vdfg_Regularize_999)
-                                                  : 
-                                                 ((((- (::IData)(
-                                                                 (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                  >> 0x0000001fU))) 
-                                                    << 0x0000000cU) 
-                                                   | ((0x00000fe0U 
-                                                       & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                          >> 0x00000014U)) 
-                                                      | (0x0000001fU 
-                                                         & (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                            >> 7U)))) 
-                                                  & (- (::IData)((::IData)(__Vdfg_Regularize_985)))))
-                                                 : 
-                                                ((0x00000010U 
-                                                  & vlSelfRef.core_tb__DOT__imem_rdata)
-                                                  ? 
-                                                 (((4U 
-                                                    & vlSelfRef.core_tb__DOT__imem_rdata)
-                                                    ? __Vdfg_Regularize_999
-                                                    : __Vdfg_Regularize_987) 
-                                                  & (- (::IData)(
-                                                                 (1U 
-                                                                  & (~ 
-                                                                     (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                      >> 3U))))))
-                                                  : 
-                                                 (__Vdfg_Regularize_987 
-                                                  & ((- (::IData)(
-                                                                  (1U 
-                                                                   & (~ 
-                                                                      (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                       >> 3U))))) 
-                                                     & (- (::IData)(
-                                                                    (1U 
-                                                                     & (~ 
-                                                                        (vlSelfRef.core_tb__DOT__imem_rdata 
-                                                                         >> 2U))))))))))
-                                         : core_tb__DOT__u_core__DOT__u_rf__DOT__rd2);
+                                                  ? (::IData)(__Vdfg_Regularize_1156)
+                                                  : (::IData)(vlSelfRef.__Vdfg_Regularize_1138))
+                                              : (::IData)(__Vdfg_Regularize_1146)))
+                                         ? vlSelfRef.core_tb__DOT__u_core__DOT__u_imm__DOT__imm
+                                         : vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__rd2);
     vlSelfRef.core_tb__DOT__u_core__DOT__u_alu__DOT__y 
         = ((8U & (::IData)(core_tb__DOT__u_core__DOT__u_decode__DOT__alu_op))
             ? ((- (::IData)((1U & (~ ((::IData)(core_tb__DOT__u_core__DOT__u_decode__DOT__alu_op) 
@@ -635,9 +597,9 @@ VL_ATTR_COLD void Vcore_tb___024root___ctor_var_reset(Vcore_tb___024root* vlSelf
     vlSelf->core_tb__DOT__mem[0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 7655047371323246938ull);
     VL_UNPACKED_FILL(vlSelf->core_tb__DOT__mem.data(), sizeof(vlSelf->core_tb__DOT__mem[0]), 16384);
     vlSelf->core_tb__DOT__er_rd[0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 4442599890895895200ull);
-    VL_UNPACKED_FILL(vlSelf->core_tb__DOT__er_rd.data(), sizeof(vlSelf->core_tb__DOT__er_rd[0]), 25);
+    VL_UNPACKED_FILL(vlSelf->core_tb__DOT__er_rd.data(), sizeof(vlSelf->core_tb__DOT__er_rd[0]), 42);
     vlSelf->core_tb__DOT__er_v[0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 18402782263316911379ull);
-    VL_UNPACKED_FILL(vlSelf->core_tb__DOT__er_v.data(), sizeof(vlSelf->core_tb__DOT__er_v[0]), 25);
+    VL_UNPACKED_FILL(vlSelf->core_tb__DOT__er_v.data(), sizeof(vlSelf->core_tb__DOT__er_v[0]), 42);
     vlSelf->core_tb__DOT__es_a[0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 1156677915038936841ull);
     VL_UNPACKED_FILL(vlSelf->core_tb__DOT__es_a.data(), sizeof(vlSelf->core_tb__DOT__es_a[0]), 11);
     vlSelf->core_tb__DOT__es_m[0] = VL_SCOPED_RAND_RESET_I(4, __VscopeHash, 10624177216880075861ull);
@@ -649,12 +611,18 @@ VL_ATTR_COLD void Vcore_tb___024root___ctor_var_reset(Vcore_tb___024root* vlSelf
     vlSelf->core_tb__DOT__u_core__DOT__u_lsu__DOT__wstrb = VL_SCOPED_RAND_RESET_I(4, __VscopeHash, 12926470479178339067ull);
     vlSelf->core_tb__DOT__u_core__DOT__u_lsu__DOT__wdata = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 17667942132820490493ull);
     vlSelf->core_tb__DOT__u_core__DOT__u_alu__DOT__y = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 9702170583079066824ull);
+    vlSelf->core_tb__DOT__u_core__DOT__u_rf__DOT__rd1 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 3351876353350790558ull);
+    vlSelf->core_tb__DOT__u_core__DOT__u_rf__DOT__rd2 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 3133853542735280755ull);
     vlSelf->core_tb__DOT__u_core__DOT__u_rf__DOT__regs[0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 13746759898048024309ull);
     VL_UNPACKED_FILL(vlSelf->core_tb__DOT__u_core__DOT__u_rf__DOT__regs.data(), sizeof(vlSelf->core_tb__DOT__u_core__DOT__u_rf__DOT__regs[0]), 31);
+    vlSelf->core_tb__DOT__u_core__DOT__u_imm__DOT__imm = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 17792153472511607684ull);
     vlSelf->core_tb__DOT__u_core__DOT__u_decode__DOT__reg_write = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10952199208704311332ull);
     vlSelf->core_tb__DOT__u_core__DOT__u_decode__DOT__mem_write = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 13631830216856990129ull);
+    vlSelf->core_tb__DOT__u_core__DOT__u_decode__DOT__is_jalr = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 8012966158001726459ull);
     vlSelf->core_tb__DOT__u_core__DOT__u_pc__DOT__pc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 4376819604492289823ull);
     vlSelf->core_tb__DOT__u_core__DOT__u_pc__DOT__pcplus4 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 6219110217043859224ull);
+    vlSelf->__Vdfg_Regularize_1138 = 0;
+    vlSelf->__Vdfg_Regularize_1149 = 0;
     vlSelf->__Vdly_Set__core_tb__DOT__rst_n_6 = 0;
     vlSelf->__VstlTriggered[0] = 0;
     VL_UNPACKED_FILL(vlSelf->__VstlTriggered.data(), sizeof(vlSelf->__VstlTriggered[0]), 1);
