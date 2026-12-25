@@ -418,7 +418,9 @@ module core (
     output logic        dmem_we,
     output logic        dmem_re,
     input  logic [31:0] dmem_rdata,
-    input  logic        dmem_ready
+    input  logic        dmem_ready,
+    output logic        retire      // new port, after dmem_ready
+
 );
     // decode outputs
     logic [4:0] rs1,rs2,rd;
@@ -552,6 +554,8 @@ The same adder that does addi does the address calculation. For lw x3, 8(x1), th
         endcase
     end
 
+        // single-cycle core: one instruction completes every cycle after reset
+
 //Branches
 
 assign redirect = (is_branch & take) | is_jal | is_jalr;
@@ -559,6 +563,7 @@ assign target = is_jalr ? {alu_y[31:1], 1'b0}: (imem_addr + imm);//if it is true
 //If not true then this is a jal. Then target(next pc) will be  imem_addr(pc) + imm
 
 
+assign retire = rst_n;  // single-cycle core: every cycle after reset completes exactly one instruction
 
 
 
