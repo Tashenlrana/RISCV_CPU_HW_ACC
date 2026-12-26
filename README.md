@@ -1,5 +1,23 @@
 <<<<<<< HEAD
 # RISCV_CPU_HW_ACC
 =======
-# RISCV_CPU_HW_ACC
->>>>>>> 279a31f (first commit)
+# 
+
+
+
+# RISC-V 32-bit 3-Stage Pipeline Core 
+
+# Ongoing Project (C++, SystemVerilog, Open-source IC design tools, Linux) 
+• Designing a 32-bit RISC-V core with a 3-stage pipeline in C++ and SystemVerilog, using open-source IC design tools.
+• Completed the single-cycle core, operating at 69.5 MHz. 
+• Implemented the ALU, instruction decoder, immediate generator (selects one of five immediate formats from the opcode), program counter, register file, and a load-store unit for memory access and Branch comparator for Branches and Jumps. 
+
+• Developed self-checking testbenches with multiple directed tests for each module and verified the design against them. 
+
+• Runs 7 C programs, from 205 to 152,674 instructions has tested for finished single-cycle core. Each returns a result checked against the same C run on a Program  Counter.
+
+Python scripts are written for  error checking
+
+Mutation testing measures a test suite by the deliberate mistakes it catches.
+
+Directed assembly tests check specific behavior and report a pass mask through EXIT
