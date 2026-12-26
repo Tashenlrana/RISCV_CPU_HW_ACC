@@ -8,7 +8,7 @@ void Vcore_tb__Syms__ctor(Vcore_tb__Syms* vlSymsp, const char* namep) {
     // Setup top module instance
     VL_INPLACE_CONSTRUCT(vlSymsp->vlInst.TOP, vlSymsp, namep);
     // Check resources
-    Verilated::stackCheck(29);
+    Verilated::stackCheck(23);
     // Setup names of the model and of its top module instances
     vlSymsp->__Vm_topNames[0] = vlSymsp->name();
     vlSymsp->__Vm_topNames[1] = vlSymsp->__Vm_isRoot ? Verilated::catName(vlSymsp->name(), "core_tb") : vlSymsp->name();
@@ -30,6 +30,7 @@ Vcore_tb__Syms::Vcore_tb__Syms(VerilatedContext* contextp, Vcore_tb* modelp, con
 }
 
 void Vcore_tb__Syms__dtor(Vcore_tb__Syms* vlSymsp) {
+    if (vlSymsp->__Vm_dumping) vlSymsp->_traceDumpClose();
     // Tear down scopes
     // Tear down sub module instances
     // Tear down top module instance
@@ -38,4 +39,26 @@ void Vcore_tb__Syms__dtor(Vcore_tb__Syms* vlSymsp) {
 
 Vcore_tb__Syms::~Vcore_tb__Syms() {
     Vcore_tb__Syms__dtor(this);
+}
+
+void Vcore_tb__Syms::_traceDump() {
+    const VerilatedLockGuard lock{__Vm_dumperMutex};
+    __Vm_dumperp->dump(VL_TIME_Q());
+}
+
+void Vcore_tb__Syms::_traceDumpOpen() {
+    const VerilatedLockGuard lock{__Vm_dumperMutex};
+    if (VL_UNLIKELY(!__Vm_dumperp)) {
+        __Vm_dumperp = new VerilatedVcdC();
+        __Vm_modelp->trace(__Vm_dumperp, 0, 0);
+        const std::string dumpfile = _vm_contextp__->dumpfileCheck();
+        __Vm_dumperp->open(dumpfile.c_str());
+        __Vm_dumping = true;
+    }
+}
+
+void Vcore_tb__Syms::_traceDumpClose() {
+    const VerilatedLockGuard lock{__Vm_dumperMutex};
+    __Vm_dumping = false;
+    VL_DO_CLEAR(delete __Vm_dumperp, __Vm_dumperp = nullptr);
 }

@@ -12,6 +12,7 @@
 
 class Vcore_tb__Syms;
 class Vcore_tb___024root;
+class VerilatedVcdC;
 
 // This class is the main interface to the Verilated model
 class alignas(VL_CACHE_LINE_BYTES) Vcore_tb VL_NOT_FINAL : public VerilatedModel {
@@ -26,7 +27,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vcore_tb VL_NOT_FINAL : public VerilatedModel
 
     // CONSTEXPR CAPABILITIES
     // Verilated with --trace?
-    static constexpr bool traceCapable = false;
+    static constexpr bool traceCapable = true;
 
     // PORTS
     // The application code writes and reads these signals to
@@ -58,12 +59,12 @@ class alignas(VL_CACHE_LINE_BYTES) Vcore_tb VL_NOT_FINAL : public VerilatedModel
   public:
     // API METHODS
     /// Evaluate the model.  Application must call when inputs change.
-    void eval() { eval_step(); }
+    void eval() { eval_step(); eval_end_step(); }
     /// Evaluate when calling multiple units/models per time step.
     void eval_step();
     /// Evaluate at end of a timestep for tracing, when using eval_step().
     /// Application must call after all eval() and before time changes.
-    void eval_end_step() {}
+    void eval_end_step();
     /// Simulation complete, run final blocks.  Application must call on completion.
     void final();
     /// Are there scheduled events to handle?
@@ -85,6 +86,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vcore_tb VL_NOT_FINAL : public VerilatedModel
     /// Re-init after cloning the model at the process level (e.g. fork in Linux)
     /// Re-allocate necessary resources. Called after cloning.
     void atClone() const;
+    std::unique_ptr<VerilatedTraceConfig> traceConfig() const override final;
   private:
 
     // Internal functions - the model's evaluation entry points

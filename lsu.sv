@@ -63,7 +63,7 @@ This is simpler than shifting the data by 8 * byte_off.
 
 
 //load. (Reading data from memory)
-// Shift the addressed byte/halfword down to bit 0, then extend.
+// Shift the addressed byte/halfword down to byte 0, then extend.
 //Loads: it takes the whole word memory returned, picks out the addressed byte or halfword, and extends it to 32 bits.
 logic [31:0] shifted;
 assign shifted = mem_rdata>>{byte_off,3'b000}; //8*byte_off

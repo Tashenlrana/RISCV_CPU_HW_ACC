@@ -1,0 +1,52 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Sat Dec 26 15:17:53 2026
+[*]
+[dumpfile] "/home/tashen/Documents/Repo_RISCV/core_tb.vcd"
+[dumpfile_mtime] "Sat Dec 26 15:14:49 2026"
+[dumpfile_size] 66415
+[savefile] "/home/tashen/Documents/Repo_RISCV/single_cycle.gtkw"
+[timestart] 0
+[size] 1854 1001
+[pos] -51 -51
+*-5.700000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 278
+[signals_width] 158
+[sst_expanded] 1
+[sst_vpaned_height] 297
+@28
+core_tb.clk
+@22
+core_tb.cn[31:0]
+core_tb.cycles[31:0]
+core_tb.dmem_addr[31:0]
+core_tb.dmem_rdata[31:0]
+@28
+core_tb.dmem_re
+@22
+core_tb.dmem_wdata[31:0]
+core_tb.dmem_wstrb[3:0]
+core_tb.er_rd[0][31:0]
+@28
+core_tb.rst_n
+@22
+core_tb.ri[31:0]
+core_tb.retired[31:0]
+@28
+core_tb.retire
+@22
+core_tb.m[31:0]
+core_tb.imem_rdata[31:0]
+core_tb.imem_addr[31:0]
+core_tb.failed[31:0]
+core_tb.es_m[0][3:0]
+core_tb.es_d[10][31:0]
+@28
+core_tb.dmem_we
+@22
+core_tb.er_v[0][31:0]
+core_tb.es_a[0][31:0]
+@23
+core_tb.es_d[0][31:0]
+[pattern_trace] 1
+[pattern_trace] 0

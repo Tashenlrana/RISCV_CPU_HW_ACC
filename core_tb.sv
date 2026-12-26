@@ -201,6 +201,8 @@ lui and auipc (at PCs 0x6c and 0x70)
 
 */
     initial begin
+        $dumpfile("core_tb.vcd"); //For gtkwaveforms
+        $dumpvars(0, core_tb);
         for (int i = 0; i < 16384; i++) mem[i] = 32'd0;
         //36 Memory tests. 
         mem[0] = 32'h00010137;
