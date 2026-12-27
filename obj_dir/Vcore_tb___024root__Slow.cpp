@@ -15,6 +15,9 @@ void Vcore_tb___024root__ctor(Vcore_tb___024root* vlSelf, Vcore_tb__Syms* symsp,
     VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_2);
     VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_3);
     VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_4);
+    VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_5);
+    VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_6);
+    VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_7);
     VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__VdlySched, *vlSelf->vlSymsp->_vm_contextp__);
     VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__VtrigSched_habb8b5bf__0);
     // Reset structure values
@@ -29,6 +32,9 @@ void Vcore_tb___024root__dtor(Vcore_tb___024root* vlSelf) {
     // Destroy members
     VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__VtrigSched_habb8b5bf__0);
     VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__VdlySched);
+    VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_7);
+    VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_6);
+    VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_5);
     VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_4);
     VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_3);
     VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_2);

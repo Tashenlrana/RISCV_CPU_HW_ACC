@@ -400,7 +400,13 @@ end
 
 endmodule
 
-
+// ---------------- core: 3-stage pipeline  F | X | W ----------------
+//   F : PC, fetch from imem
+//   X : decode, register read, immediate, ALU, branch decision
+//   W : data memory access, register write-back
+// Pipeline registers: F/X (instr, pc, valid) and X/W (everything W needs + valid).
+// No hazard handling yet: no forwarding (back-to-back dependences read stale data)
+// and no flush (the instruction behind a taken branch/jump still executes).
 
 
 // ---------------- core ----------------
@@ -422,26 +428,31 @@ module core (
     output logic        retire      // new port, after dmem_ready
 
 );
-    // decode outputs
-    logic [4:0] rs1,rs2,rd;
-    logic [2:0]  funct3;     // load/store size or branch condition
-    logic [3:0]  alu_op;     // ALU operation code (cd ..the same codes as ALU.sv)
-    logic [1:0]  a_sel, wb_sel;
-    logic        b_imm, reg_write, mem_read, mem_write;
-    logic        is_branch, is_jal, is_jalr;
+    
+
+localparam logic [31:0] NOP = 32'h0000_0013;      // addi x0, x0, 0
 
 
-    // datapath
-    logic [31:0] imm, rd1, rd2, alu_a, alu_b, alu_y;
+//F/x pipeline registers
 
-    logic [31:0] load_data, rf_wdata;
-    //Branch ,jumps flow
-    logic take; //Branch condition holds
-    logic redirect; // PC loads `target` instead of PC + 4
-    logic [31:0] target; // next PC when redirecting
+logic [31:0] Fx_instr, fx_pc ;
+logic fx_valid;
 
+//X/W pipeline registers
+// ALU result = data address for loads/stores
+ // rs2 value for stores
+ // PC + 4 (link value for jal/jalr)
+logic [31:0] xw_alu_y, xw_pc4,xw_store_data;
+logic [4:0] xw_rd;
+logic [2:0] xw_funct3;
+logic [1:0] xw_wb_sel;
+logic  xw_reg_write, xw_mem_read, xw_mem_write, xw_valid;
 
-    // 1) fetch: pc drives imem_addr, no branches yet. Hence redirect(1'b0)
+//stage F: Fetch
+logic redirect; //From x taken branch jal/jalr
+logic [31:0] target; //From x: next pc when redirecting
+
+  // 1) fetch: pc drives imem_addr, no branches yet. Hence redirect(1'b0)
     pc u_pc (
         .clk(clk), 
         .rst_n(rst_n),
@@ -449,10 +460,46 @@ module core (
         .target(target),
         .pc(imem_addr) //PC sends current  instruction address to instruction memeory 
     );
-//take the instruction from imem_rdata
-    // 2) decode
+
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        Fx_instr <=NOP;
+        fx_pc <= 32'd0;
+        fx_valid <= 1'b0;
+    end else begin
+        Fx_instr <= imem_rdata;
+        fx_pc <= imem_addr;
+        fx_valid <= 1'b1;
+    end
+end
+
+
+//stage X: decode, register, read, ALU, branch decision
+//DEcode.sv ports except instr[31:0]. instr fetches from fecth stage
+    logic [4:0]  rs1,rs2,rd;
+    logic [2:0]  funct3;     // load/store size or branch condition
+    logic [3:0]  alu_op;     // ALU operation code (cd ..the same codes as ALU.sv)
+    logic [1:0]  a_sel;      // ALU operand A: 0 = rs1, 1 = PC, 2 = zero
+    logic        b_imm;      // ALU operand B: 1 = immediate, 0 = rs2
+    logic        reg_write;
+    logic [1:0]  wb_sel;     // value written to rd: 0 = ALU, 1 = load data, 2 = PC + 4
+    logic        mem_read;
+    logic        mem_write;
+    logic        is_branch;
+    logic        is_jal;
+    logic        is_jalr;
+
+  
+    
+ //IMmediate   
+// datapath
+
+    logic [31:0] imm, rd1, rd2, alu_a, alu_b , alu_y;//operand muxes
+    logic take;
+
+// 2) decode
     decode u_decode (
-        .instr(imem_rdata),//Decode receives and reads the instruction from instruction memory
+        .instr(Fx_instr),// IN the pipeline Decode receives and reads the instruction from instruction fetched by pc (f/x register value)
         .rs1(rs1), 
         .rs2(rs2), 
         .rd(rd), 
@@ -469,46 +516,47 @@ module core (
         .is_jalr(is_jalr)
     );
 
-    immediate u_imm (
-        .instr(imem_rdata), 
-        .imm(imm));
+//Immediate
 
-    regfile u_rf (
+    immediate u_imm (
+        .instr(Fx_instr), 
+        .imm(imm));
+//  u_rf (register files) reads in x  written in W (write port driven from the X/W register below)
+
+logic rf_we; // write enable
+logic [31:0] rf_wdata; // write data
+
+ regfile u_rf (
         .clk(clk),
         .ra1(rs1), //.ra1(rs1) and .ra2(rs2) are the read addresses.                    
         .ra2(rs2),  //The register file returns rd1 and rd2 in the same cycle, because the read is combinational.
         .rd1(rd1), 
         .rd2(rd2),
-        .we(reg_write), //.we(reg_write), .wa(rd) and .wd(alu_y) are the write port. 
-        .wa(rd),  //If reg_write is 1, then alu_y is stored in register rd at the rising clock edge.
+        .we(rf_we), //.we(reg_write), .wa(rd) and .wd(alu_y) are the write port. 
+        .wa(xw_rd),  //If reg_write is 1, then alu_y is stored in register rd at the rising clock edge.
         .wd(rf_wdata) //Write back data for registers
     );
-    // The tests watch exactly these signals, which is why the instance must be named u_rf
-/*
-rd is the destination register number, a 5-bit field. 
-rd1 and rd2 are the values read from registers, 32 bits each. They look alike but are unrelated.
-*/
 
-    ALU u_alu (
+
+always_comb begin
+    case(a_sel)
+    2'd0: alu_a = rd1;
+    2'd1: alu_a = fx_pc; // the PC of the instruction in X stage, not the  PC in F stage
+    default: alu_a= 32'd0;
+    endcase
+    alu_b = b_imm ?imm:rd2;
+
+end
+
+
+ALU u_alu (
         .op(alu_op), 
         .a(alu_a), 
         .b(alu_b), 
         .y(alu_y) //ALU result
         );
 
-    lsu u_lsu(
-
-        .funct3(funct3),       // size and sign: 000 b, 001 h, 010 w, 100 bu, 101 hu.: the same field that selects sb/sh/sw or lb/lh/lw/lbu/lhu
-        .byte_off(alu_y[1:0]),     // address bits [1:0]. alu_y is the address rs1 + imm. Its top bits choose the memory word and its bottom two bits are the position inside that word.
-        .mem_write(mem_write),    // this instruction is a store. 1 for a store, 0 for a load
-        .store_data(rd2),   // in a store instruction, rs2 holds the value to store. That is why rd2 goes here.
-        .wstrb(dmem_wstrb),        // byte enables, all zero when not storing means during loading process.Outputs to memory for a store. check ss
-        .wdata(dmem_wdata),        // store data placed in its byte lanes. Outputs to memory for a store. check ss
-        .mem_rdata(dmem_rdata),    // the whole memory word read/returned.
-        .load_data(load_data)     // The value to write into rd
-    );
-
-    branch u_branch(
+branch u_branch(
         .funct3(funct3),    // which condition
         .a(rd1),         // rs1
         .b(rd2),         // rs2
@@ -516,78 +564,84 @@ rd1 and rd2 are the values read from registers, 32 bits each. They look alike bu
     );    
 
 
+//Branches
+// next PC (an invalid instruction in X must not redirect)
 
+assign redirect = fx_valid & ((is_branch & take) | is_jal | is_jalr);//Additional condition fx_valid should be checked before branch or jump
+assign target = is_jalr ? {alu_y[31:1], 1'b0}: (fx_pc + imm);//if it is true this is jalr and target will {alu_y[31:1], 1'b0}
 
-    // 3) operand select and ALU. Mux for a_sel. THese are select signals for operands a and b to ALU
-
-    /*
-For loads and stores decode sets a_sel = 0 and b_imm = 1, so the ALU computes rd1 + imm, which is the address
-: base register plus offset. 
-The same adder that does addi does the address calculation. For lw x3, 8(x1), that is x1 + 8
-
-    */
-    always_comb begin
-        case (a_sel)
-            2'd0:    alu_a = rd1;
-            2'd1:    alu_a = imem_addr;
-            default: alu_a = 32'd0;
-        endcase
-        alu_b = b_imm ? imm : rd2;
+// X/W  pipeline registers initiation
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+          xw_alu_y <= 32'd0;          // ALU result = data address for loads/stores
+          xw_store_data <= 32'd0;     // rs2 value for stores
+          xw_pc4 <= 32'd0;            // PC + 4 (link value for jal/jalr)
+          xw_rd <= 5'd0;
+          xw_funct3 <= 3'd0;         // size/sign for the LSU
+          xw_wb_sel <= 2'd0;
+          xw_reg_write <= 1'b0; 
+          xw_mem_read <= 1'b0; 
+          xw_mem_write <= 1'b0;
+          xw_valid <=1'b0;        
     end
- 
+    else begin
+          xw_alu_y <= alu_y;          // ALU result = data address for loads/stores
+          xw_store_data <= rd2;     // rs2 value for stores
+          xw_pc4 <= fx_pc + 32'd4;            // PC + 4 (link value for jal/jalr)
+          xw_rd <= rd;
+          xw_funct3 <= funct3;         // size/sign for the LSU
+          xw_wb_sel <= wb_sel;
+          xw_reg_write <= reg_write; 
+          xw_mem_read <= mem_read; 
+          xw_mem_write <= mem_write;
+          xw_valid <=fx_valid;  
+    end 
+end
 
-//Data memory interfaces
-//Addresses from the ALU, size/lanes/extension from the LSU
+//Stage W data memory access and write-back (everything comes from X/W)
+//W stage receives necessary signals from X/W register not from X stage
+logic [31:0] load_data;
+logic w_store;
 
-    assign dmem_addr = alu_y;// The ALU already computes rd1 + imm for loads and stores.
-    assign dmem_re = mem_read; //Loads Memory strobes
-    assign dmem_we   = mem_write; //stores Memory strobes:
+assign w_store = xw_valid & xw_mem_write; //  an invalid stage must not write memory
+assign dmem_addr = xw_alu_y;// The ALU already computes rd1 + imm for loads and stores.
+assign dmem_re = xw_valid & xw_mem_read; //Everything W uses must come from the X/W register.
+assign dmem_we   =  w_store; //Stores and loads are now gated by the valid bit, so an empty stage can't write memory
+//Gate the register write enable and dmem_we with W's valid bit.
+/*
+The instruction in W is one instruction behind the one in X. 
+So when a load is in W, the LSU is told the size and byte offset of whatever is in X at that moment, 
+and the address sent to memory belongs to the wrong instruction.
+*/
+//Everything W uses must come from the X/W register.
+    lsu u_lsu(
+
+        .funct3(xw_funct3),       // size and sign: 000 b, 001 h, 010 w, 100 bu, 101 hu.: the same field that selects sb/sh/sw or lb/lh/lw/lbu/lhu
+        .byte_off(xw_alu_y[1:0]),     // address bits [1:0]. alu_y is the address rs1 + imm. Its top bits choose the memory word and its bottom two bits are the position inside that word.
+        .mem_write(w_store),    // this instruction is a store. 1 for a store, 0 for a load
+        .store_data(xw_store_data),   // in a store instruction, rs2 holds the value to store. That is why rd2 goes here.
+        .wstrb(dmem_wstrb),        // byte enables, all zero when not storing means during loading process.Outputs to memory for a store. check ss
+        .wdata(dmem_wdata),        // store data placed in its byte lanes. Outputs to memory for a store. check ss
+        .mem_rdata(dmem_rdata),    // the whole memory word read/returned.
+        .load_data(load_data)     // The value to write into rd
+    );
 
 //dmem_re goes high for loads and dmem_we for stores, both straight from decode.
 //     write-back mux: 0 = ALU result, 1 = load data, 2 = PC + 4
 //This chooses what gets written into register rd at the clock edge:
  always_comb begin
-        case (wb_sel)
+        case (xw_wb_sel)
             2'd1:    rf_wdata = load_data;
-            2'd2:    rf_wdata = imem_addr + 32'd4; //PC + 4 (ready for jal/jalr)
-            default: rf_wdata = alu_y; //default will be ALU result for write back value
+            2'd2:    rf_wdata =  xw_pc4; //PC + 4 (ready for jal/jalr)
+            default: rf_wdata =  xw_alu_y; //default will be ALU result for write back value
         endcase
     end
+    
+assign rf_we = xw_valid & xw_reg_write;  // an invalid stage must not write a register
 
-        // single-cycle core: one instruction completes every cycle after reset
-
-//Branches
-
-assign redirect = (is_branch & take) | is_jal | is_jalr;
-assign target = is_jalr ? {alu_y[31:1], 1'b0}: (imem_addr + imm);//if it is true this is jalr and target will {alu_y[31:1], 1'b0}
-//If not true then this is a jal. Then target(next pc) will be  imem_addr(pc) + imm
+assign retire = xw_valid;  //  W's valid bit
 
 
-assign retire = rst_n;  // single-cycle core: every cycle after reset completes exactly one instruction
-
-
-
-//Stores write no register: decode already sets reg_write = 0 for stores.
-
-/*
-
-A side: a_sel 0 gives rd1 (normal instructions), 1 gives the PC (imem_addr, for auipc), 
- anything else gives 0 (for lui, so the result is 0 + imm).
-B side: b_imm ? imm : rd2 chooses the immediate for addi, lui and similar, and rd2 for register-register instructions like add
-
-op, a and b go in, and y comes out as alu_y.
- For sub x4, x1, x2, decode sets alu_op = SUB, a_sel = 0 and b_imm = 0. 
-That gives alu_y = rd1 - rd2, which then goes to the write port of x4.
-The ALU instance is written before the mux that drives its inputs. 
-That order is fine in SystemVerilog, because alu_a and alu_b are just signals.
-
-
-*/
-  
-/*
- dmem_we = 0 means no write ever happens to memory. 
-In a later step these become real, with dmem_addr = alu_y as the address and dmem_wdata from rd2.
-*/
 
 logic unused_ok;
 assign unused_ok = &{1'b0, imem_ready,  dmem_ready};
@@ -595,14 +649,20 @@ assign unused_ok = &{1'b0, imem_ready,  dmem_ready};
 endmodule
 
 /*
-one load of the testbench
+Structure
+Stage	     Contents
+F	    the pc module and fetch from imem. It fills the F/X register: Fx_instr, fx_pc, fx_valid.
+X	    decode, immediate, register read, ALU, branch, and the redirect/target logic, all driven from the F/X register.
+W	    the LSU, dmem access, write-back mux and register write, all driven from the X/W register.
 
-lb x5, 1(x1) with x1 = 0x1000 and the word at 0x1000 equal to 0x89abcdef:
 
-decode: mem_read = 1, b_imm = 1, wb_sel = 1, reg_write = 1, funct3 = 000.
-The ALU computes 0x1000 + 1 = 0x1001, so dmem_addr = 0x1001 and byte_off = 01.
-Memory returns the word 0x89abcdef in the same cycle.
-The LSU shifts right by 8 bits, takes the byte 0xcd, and sign-extends it to 0xffffffcd.
-The write-back mux selects load_data, and at the clock edge x5 = 0xffffffcd. That matches the expected er_v[5] in the testbench.
+The X/W register holds xw_alu_y (also the data address), xw_store_data, xw_pc4, xw_rd, xw_funct3, xw_wb_sel, xw_reg_write, xw_mem_read, xw_mem_write and xw_valid.
+
+Valid bits:
+
+Both valid bits reset to 0 and are passed along each cycle.
+rf_we = xw_valid & xw_reg_write and dmem_we = xw_valid & xw_mem_write keep an empty stage from writing anything.
+retire = xw_valid.
+The next PC is only redirected if the instruction in X is valid.
 
 */

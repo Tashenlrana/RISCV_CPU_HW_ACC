@@ -21,3 +21,14 @@ Python scripts are written for  error checking
 Mutation testing measures a test suite by the deliberate mistakes it catches.
 
 Directed assembly tests check specific behavior and report a pass mask through EXIT
+
+
+# 3 stage Pipeline architecture
+
+1. Implements F- (Fetch) , X -(Decode & Execute) , W -(Memory & Write back  )
+2. F/X carries the instruction, its PC and a valid bit; X/W carries everything W needs about its own instruction and a valid bit.
+3. Initially creates data hazard free program.
+4.  Initial step is tested only with a program that has no back-to-back dependences and no taken branches, which a pipeline without forwarding or flush runs correctly.
+5. Cycle count: a 3-stage. Pipeline needs instructions + 2 cycles (two cycles to fill)
+
+[Pipelined architecture 3 stage](../../../..)

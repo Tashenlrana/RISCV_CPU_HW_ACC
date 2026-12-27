@@ -227,6 +227,6 @@ VL_ATTR_COLD void Vcore_tb::traceBaseModel(VerilatedTraceBaseC* tfp, int levels,
             " use --trace-fst with VerilatedFst object, and --trace-vcd with VerilatedVcd object");
     }
     stfp->spTrace()->addModel(this);
-    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->vlInst.TOP), name(), false, 118);
+    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->vlInst.TOP), name(), false, 171);
     Vcore_tb___024root__trace_register(&(vlSymsp->vlInst.TOP), stfp->spTrace());
 }
