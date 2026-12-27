@@ -31,4 +31,6 @@ Directed assembly tests check specific behavior and report a pass mask through E
 4.  Initial step is tested only with a program that has no back-to-back dependences and no taken branches, which a pipeline without forwarding or flush runs correctly.
 5. Cycle count: a 3-stage. Pipeline needs instructions + 2 cycles (two cycles to fill)
 
-[Pipelined architecture 3 stage](../../../..)
+
+
+![Pipelined architecture 3 stage](image.png)
