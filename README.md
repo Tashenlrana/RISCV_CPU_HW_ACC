@@ -1,12 +1,8 @@
-<<<<<<< HEAD
-# RISCV_CPU_HW_ACC
+#
+=======
+# RISC-V 32-bit 3-Stage Pipeline Core 
 =======
 # 
-
-
-
-# RISC-V 32-bit 3-Stage Pipeline Core 
-
 # Ongoing Project (C++, SystemVerilog, Open-source IC design tools, Linux) 
 • Designing a 32-bit RISC-V core with a 3-stage pipeline in C++ and SystemVerilog, using open-source IC design tools.
 • Completed the single-cycle core, operating at 69.5 MHz. 
@@ -34,3 +30,11 @@ Directed assembly tests check specific behavior and report a pass mask through E
 
 
 ![Pipelined architecture 3 stage](image.png)
+
+
+
+
+
+
+6. Forwarding process completed whenever forwarding provides X stage the value on W's stage write-back path.
+7. It is selected when W really writes, the register is not x0, and it matches rs1 or rs2.
