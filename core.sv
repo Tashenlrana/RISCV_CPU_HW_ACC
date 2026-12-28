@@ -400,6 +400,23 @@ end
 
 endmodule
 
+//------------Forward logic-----------
+
+module forward (
+    input  logic       w_we,      // the instruction in W writes a register
+    input  logic [4:0] w_rd,      // the register it writes
+    input  logic [4:0] rs1,       // the registers the instruction in X reads
+    input  logic [4:0] rs2,
+    output logic       fwd1,      // 1: use W's value for rs1
+    output logic       fwd2       // 1: use W's value for rs2
+);
+
+assign fwd1 = (w_we && (w_rd != 5'd0)) &&  (w_rd == rs1);
+assign fwd2 = (w_we && (w_rd != 5'd0)) &&  (w_rd == rs2);
+
+endmodule
+
+
 // ---------------- core: 3-stage pipeline  F | X | W ----------------
 //   F : PC, fetch from imem
 //   X : decode, register read, immediate, ALU, branch decision
@@ -540,11 +557,11 @@ logic [31:0] rf_wdata; // write data
 
 always_comb begin
     case(a_sel)
-    2'd0: alu_a = rd1;
+    2'd0: alu_a = rs1_val;
     2'd1: alu_a = fx_pc; // the PC of the instruction in X stage, not the  PC in F stage
     default: alu_a= 32'd0;
     endcase
-    alu_b = b_imm ?imm:rd2;
+    alu_b = b_imm ?imm:rs2_val;
 
 end
 
@@ -558,8 +575,8 @@ ALU u_alu (
 
 branch u_branch(
         .funct3(funct3),    // which condition
-        .a(rd1),         // rs1
-        .b(rd2),         // rs2
+        .a(rs1_val),         // rs1
+        .b(rs2_val),         // rs2
         .take(take)  
     );    
 
@@ -586,7 +603,7 @@ always_ff @(posedge clk or negedge rst_n) begin
     end
     else begin
           xw_alu_y <= alu_y;          // ALU result = data address for loads/stores
-          xw_store_data <= rd2;     // rs2 value for stores
+          xw_store_data <=  rs2_val;     // rs2 value for stores
           xw_pc4 <= fx_pc + 32'd4;            // PC + 4 (link value for jal/jalr)
           xw_rd <= rd;
           xw_funct3 <= funct3;         // size/sign for the LSU
@@ -641,6 +658,21 @@ assign rf_we = xw_valid & xw_reg_write;  // an invalid stage must not write a re
 
 assign retire = xw_valid;  //  W's valid bit
 
+//-----Adding forward logic
+logic        fwd1, fwd2;
+logic [31:0] rs1_val, rs2_val;   // the operand values X must use
+
+forward u_fwd (
+    .w_we (rf_we),     // already includes xw_valid
+    .w_rd (xw_rd),
+    .rs1  (rs1),
+    .rs2  (rs2),
+    .fwd1 (fwd1),
+    .fwd2 (fwd2)
+);
+
+assign rs1_val = fwd1 ? rf_wdata : rd1;
+assign rs2_val = fwd2 ? rf_wdata : rd2;
 
 
 logic unused_ok;

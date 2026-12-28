@@ -39,11 +39,11 @@ Stores happen at the clock edge, byte by byte according to dmem_wstrb. This core
 
 
 
-    integer er_rd [0:18];  //EXpected write address must be same as wa
-    logic [31:0] er_v [0:18];//EXpected result must be (same as write data)
-    logic [31:0] es_a [0:3];
-    logic [3:0]  es_m [0:3];
-    logic [31:0] es_d [0:3];
+    integer er_rd [0:19];  //EXpected write address must be same as wa
+    logic [31:0] er_v [0:19];//EXpected result must be (same as write data)
+    logic [31:0] es_a [0:2];
+    logic [3:0]  es_m [0:2];
+    logic [31:0] es_d [0:2];
     integer ri = 0, si = 0, cycles = 0, retired = 0, failed = 0;
     logic [7:0] con [0:63];
     integer cn = 0;
@@ -55,8 +55,8 @@ Stores happen at the clock edge, byte by byte according to dmem_wstrb. This core
     endtask
 
     task automatic done;
-        if (failed == 0) $display(" PASS (Pipeline with no hazard, %0d cycles)", cycles); //shows one instruction per cycle: 25 instructions in 27 cycles.
-        else $display(" FAIL (Pipeline with no hazard)");//Additional 2 cycles to fill first two stages of first instruction.
+        if (failed == 0) $display(" PASS (Pipeline with forward, %0d cycles)", cycles); //shows one instruction per cycle: 25 instructions in 27 cycles.
+        else $display(" FAIL (Pipeline with forward)");//Additional 2 cycles to fill first two stages of first instruction.
         $finish;
     endtask
 
@@ -81,7 +81,7 @@ The checker is always @(posedge clk) and runs only when rst_n is 1 which means w
             //register number er_rd[ri] and value er_v[ri]
             
             if (u_core.u_rf.we && u_core.u_rf.wa != 5'd0) begin
-                if (ri >= 19) fail($sformatf("an extra register write: x%0d = 0x%08x after the program's last write", u_core.u_rf.wa, u_core.u_rf.wd));
+                if (ri >= 20) fail($sformatf("an extra register write: x%0d = 0x%08x after the program's last write", u_core.u_rf.wa, u_core.u_rf.wd));
                 else if (u_core.u_rf.wa != er_rd[ri] || u_core.u_rf.wd !== er_v[ri])
                     fail($sformatf("register write %0d: expected x%0d = 0x%08x, got x%0d = 0x%08x", ri + 1, er_rd[ri], er_v[ri], u_core.u_rf.wa, u_core.u_rf.wd));
                 ri = ri + 1;
@@ -102,7 +102,7 @@ Each clock edge with dmem_we = 1,
 */
             if (dmem_we) begin  //only acts when the core is writing memory. dmem_we is mem_write from decode, so this is a store instruction.
                 m = {{8{dmem_wstrb[3]}}, {8{dmem_wstrb[2]}}, {8{dmem_wstrb[1]}}, {8{dmem_wstrb[0]}}};//This turns the 4-bit byte enable into a 32-bit bit mask. Each strobe bit is copied 8 times, so one enabled lane becomes ff
-                if (si >= 4) fail($sformatf("an extra store to 0x%08x", dmem_addr));
+                if (si >= 3) fail($sformatf("an extra store to 0x%08x", dmem_addr));
                 else if (dmem_addr[31:2] != es_a[si][31:2] || dmem_wstrb != es_m[si] || ((dmem_wdata ^ es_d[si]) & m) != 0)
                     fail($sformatf("store %0d: expected address 0x%08x, byte enables %b, data 0x%08x; got 0x%08x, %b, 0x%08x",
                                    si + 1, es_a[si], es_m[si], es_d[si], dmem_addr, dmem_wstrb, dmem_wdata & m));
@@ -130,14 +130,14 @@ It does no checking. This program never prints, so it never fires here
             if (failed != 0) done();
 
             if (dmem_we && dmem_addr == 32'hF000_0000) begin
-            if (ri != 19) fail($sformatf("the program ended after %0d of 19 register writes", ri));
-            if (retired != 25) fail($sformatf("retire was 1 in %0d cycles, but the program completes 25 instructions", retired));
-            if (cycles != 27) fail($sformatf("the program took %0d cycles; the 3-stage pipeline needs 27: cycles = instructions + 2 (two cycles to fill the pipeline)", cycles));
+            if (ri != 20) fail($sformatf("the program ended after %0d of 20 register writes", ri));
+            if (retired != 27) fail($sformatf("retire was 1 in %0d cycles, but the program completes 27 instructions", retired));
+            if (cycles != 29) fail($sformatf("the program took %0d cycles; the 3-stage pipeline needs 29: cycles = instructions + 2 (two cycles to fill the pipeline)", cycles));
                 done();
             end
 
 
-     if (cycles >= 281) begin
+     if (cycles >= 287) begin
                 if ((^imem_addr) === 1'bx)
                     fail($sformatf("no end after %0d cycles: the PC is unknown (X); an X reached it, often from a register that was never written or an undriven signal", cycles));
                 else
@@ -206,54 +206,56 @@ lui and auipc (at PCs 0x6c and 0x70)
         $dumpfile("core_tb.vcd"); //For gtkwaveforms
         $dumpvars(0, core_tb);
         for (int i = 0; i < 16384; i++) mem[i] = 32'd0;
-        mem[0] = 32'h000010b7;
-        mem[1] = 32'h00700113;
-        mem[2] = 32'hffd00193;
-        mem[3] = 32'h06400213;
-        mem[4] = 32'h003102b3;
-        mem[5] = 32'h40410333;
-        mem[6] = 32'h0020a023;
-        mem[7] = 32'h0041c3b3;
-        mem[8] = 32'h0030a223;
-        mem[9] = 32'h00411413;
-        mem[10] = 32'h0000a483;
-        mem[11] = 32'h4021d533;
-        mem[12] = 32'h0040a583;
-        mem[13] = 32'h00628633;
-        mem[14] = 32'h0083e6b3;
-        mem[15] = 32'h00b48733;
-        mem[16] = 32'h00310c63;
-        mem[17] = 32'h00d677b3;
-        mem[18] = 32'h00e09423;
-        mem[19] = 32'h00211663;
-        mem[20] = 32'h00809803;
-        mem[21] = 32'h00178893;
-        mem[22] = 32'hf0000937;
-        mem[23] = 32'h00000993;
-        mem[24] = 32'h01192023;
+         mem[0] = 32'h000010b7;
+        mem[1] = 32'h00500113;
+        mem[2] = 32'h00110113;
+        mem[3] = 32'h002101b3;
+        mem[4] = 32'h40218233;
+        mem[5] = 32'h0040a023;
+        mem[6] = 32'h0000a283;
+        mem[7] = 32'h00a28313;
+        mem[8] = 32'h01008393;
+        mem[9] = 32'h0063a023;
+        mem[10] = 32'h0003a403;
+        mem[11] = 32'h00840433;
+        mem[12] = 32'h02040a63;
+        mem[13] = 32'hfff40493;
+        mem[14] = 32'h02949663;
+        mem[15] = 32'h00948033;
+        mem[16] = 32'h00900533;
+        mem[17] = 32'h123455b7;
+        mem[18] = 32'h67858593;
+        mem[19] = 32'h4045d613;
+        mem[20] = 32'h00500713;
+        mem[21] = 32'h00070863;
+        mem[22] = 32'h00170793;
+        mem[23] = 32'h00270813;
+        mem[24] = 32'h00370893;
+        mem[25] = 32'hf00006b7;
+        mem[26] = 32'h00c6a023;
         er_rd[0] = 1; er_v[0] = 32'h00001000;
-        er_rd[1] = 2; er_v[1] = 32'h00000007;
-        er_rd[2] = 3; er_v[2] = 32'hfffffffd;
-        er_rd[3] = 4; er_v[3] = 32'h00000064;
-        er_rd[4] = 5; er_v[4] = 32'h00000004;
-        er_rd[5] = 6; er_v[5] = 32'hffffffa3;
-        er_rd[6] = 7; er_v[6] = 32'hffffff99;
-        er_rd[7] = 8; er_v[7] = 32'h00000070;
-        er_rd[8] = 9; er_v[8] = 32'h00000007;
-        er_rd[9] = 10; er_v[9] = 32'hffffffff;
-        er_rd[10] = 11; er_v[10] = 32'hfffffffd;
-        er_rd[11] = 12; er_v[11] = 32'hffffffa7;
-        er_rd[12] = 13; er_v[12] = 32'hfffffff9;
-        er_rd[13] = 14; er_v[13] = 32'h00000004;
-        er_rd[14] = 15; er_v[14] = 32'hffffffa1;
-        er_rd[15] = 16; er_v[15] = 32'h00000004;
-        er_rd[16] = 17; er_v[16] = 32'hffffffa2;
-        er_rd[17] = 18; er_v[17] = 32'hf0000000;
-        er_rd[18] = 19; er_v[18] = 32'h00000000;
-        es_a[0] = 32'h00001000; es_m[0] = 4'hf; es_d[0] = 32'h00000007;
-        es_a[1] = 32'h00001004; es_m[1] = 4'hf; es_d[1] = 32'hfffffffd;
-        es_a[2] = 32'h00001008; es_m[2] = 4'h3; es_d[2] = 32'h00040004;
-        es_a[3] = 32'hf0000000; es_m[3] = 4'hf; es_d[3] = 32'hffffffa2;
+        er_rd[1] = 2; er_v[1] = 32'h00000005;
+        er_rd[2] = 2; er_v[2] = 32'h00000006;
+        er_rd[3] = 3; er_v[3] = 32'h0000000c;
+        er_rd[4] = 4; er_v[4] = 32'h00000006;
+        er_rd[5] = 5; er_v[5] = 32'h00000006;
+        er_rd[6] = 6; er_v[6] = 32'h00000010;
+        er_rd[7] = 7; er_v[7] = 32'h00001010;
+        er_rd[8] = 8; er_v[8] = 32'h00000010;
+        er_rd[9] = 8; er_v[9] = 32'h00000020;
+        er_rd[10] = 9; er_v[10] = 32'h0000001f;
+        er_rd[11] = 10; er_v[11] = 32'h0000001f;
+        er_rd[12] = 11; er_v[12] = 32'h12345000;
+        er_rd[13] = 11; er_v[13] = 32'h12345678;
+        er_rd[14] = 12; er_v[14] = 32'h01234567;
+        er_rd[15] = 14; er_v[15] = 32'h00000005;
+        er_rd[16] = 15; er_v[16] = 32'h00000006;
+        er_rd[17] = 16; er_v[17] = 32'h00000007;
+        er_rd[18] = 17; er_v[18] = 32'h00000008;
+        er_rd[19] = 13; er_v[19] = 32'hf0000000;
+        es_a[0] = 32'h00001000; es_m[0] = 4'hf; es_d[0] = 32'h00000006;
+        es_a[1] = 32'h00001010; es_m[1] = 4'hf; es_d[1] = 32'h00000010;
+        es_a[2] = 32'hf0000000; es_m[2] = 4'hf; es_d[2] = 32'h01234567;
         repeat (3) @(posedge clk); //rst_n starts at 0 and is released after 3 rising edges 
         rst_n <= 1'b1;
     end
