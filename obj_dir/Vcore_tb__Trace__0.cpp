@@ -64,7 +64,7 @@ void Vcore_tb___024root__trace_chg_0_sub_0(Vcore_tb___024root* vlSelf, Verilated
         bufp->chgBit(oldp+28,(vlSelfRef.core_tb__DOT__u_core__DOT__xw_valid));
         bufp->chgIData(oldp+29,(vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr),32);
         bufp->chgBit(oldp+30,(vlSelfRef.core_tb__DOT__u_core__DOT__fx_valid));
-        bufp->chgCData(oldp+31,(vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd),5);
+        bufp->chgCData(oldp+31,(vlSelfRef.core_tb__DOT__u_core__DOT__wb_rd),5);
         bufp->chgCData(oldp+32,((0x0000001fU & (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
                                                 >> 0x0000000fU))),5);
         bufp->chgCData(oldp+33,((0x0000001fU & (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
@@ -124,11 +124,11 @@ void Vcore_tb___024root__trace_chg_0_sub_0(Vcore_tb___024root* vlSelf, Verilated
         bufp->chgBit(oldp+45,(vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__is_jalr));
         bufp->chgIData(oldp+46,(vlSelfRef.core_tb__DOT__u_core__DOT__u_imm__DOT__imm),32);
         bufp->chgBit(oldp+47,(vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__we));
-        bufp->chgBit(oldp+48,((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd) 
+        bufp->chgBit(oldp+48,((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__wb_rd) 
                                 == (0x0000001fU & (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
                                                    >> 0x0000000fU))) 
                                & (::IData)(vlSelfRef.__Vdfg_Regularize_1284))));
-        bufp->chgBit(oldp+49,((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd) 
+        bufp->chgBit(oldp+49,((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__wb_rd) 
                                 == (0x0000001fU & (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
                                                    >> 0x00000014U))) 
                                & (::IData)(vlSelfRef.__Vdfg_Regularize_1284))));

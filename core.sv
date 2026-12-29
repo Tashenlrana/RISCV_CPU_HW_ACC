@@ -453,26 +453,36 @@ It is the reset value of Fx_instr so that X sees a harmless, well-defined instru
 
 */
 
-//F/x pipeline registers
-
+//IF/ID pipeline registers
 logic [31:0] Fx_instr, fx_pc ;
 logic fx_valid;
 
-//X/W pipeline registers
-// ALU result = data address for loads/stores
- // rs2 value for stores
- // PC + 4 (link value for jal/jalr)
-logic [31:0] xw_alu_y, xw_pc4,xw_store_data;
-logic [4:0] xw_rd;
+// ID/EX pipeline registers
+logic [31:0] rs1_val, rs2_val;   // the two register values
+logic [31:0] imm, xw_pc4;//the immediate, the PC + 4 (link value for jal/jalr)
+logic [4:0]  rs1,rs2,rd; //the register numbers
+logic fd_valid;
+
+//EX/MEM pipeline registers
+//the ALU result, the value to store, the destination register number and the later control signals
+logic [31:0] xw_alu_y ,xw_store_data, rd1, rd2,alu_a, alu_b , alu_y;
 logic [2:0] xw_funct3;
 logic [1:0] xw_wb_sel;
 logic  xw_reg_write, xw_mem_read, xw_mem_write, xw_valid;
 
-//stage F: Fetch
-logic redirect; //From x taken branch jal/jalr
-logic [31:0] target; //From x: next pc when redirecting
+//MEM/WB pipeline registers
+logic [4:0] wb_rd;// the destination register number
+logic rf_we; // write enable
+logic [31:0] rf_wdata; // write data (the final value)
+logic memwb_valid;
+//xw_rd changed to wb_rd
 
-  // 1) fetch: pc drives imem_addr, no branches yet. Hence redirect(1'b0)
+
+//stage F: Fetch
+logic redirect; //From Execute stage taken branch jal/jalr
+logic [31:0] target; //From Execute: next pc when redirecting
+
+  // 1) fetch: pc drives imem_addr, Now branches are enable hence redirect(1'b1)
     pc u_pc (
         .clk(clk), 
         .rst_n(rst_n),
@@ -481,8 +491,8 @@ logic [31:0] target; //From x: next pc when redirecting
         .pc(imem_addr) //PC sends current  instruction address to instruction memeory 
     );
 /*
-This is the register between the F (fetch) and X (execute) stages.
-Every clock edge, it saves what F is working on so that X can work on it during the next cycle.
+This is the register between the F (fetch) and D (Decode) stages.
+Every clock edge, it saves what F is working on so that D can work on it during the next cycle.
 Fx_instr =	the 32-bit instruction fetched from memory.Used by decode, immediate, forward in X
 fx_pc =	the address that instruction was fetched from. Used by auipc, branch/jump targets, the link value
 fx_valid	1 = a real instruction, 0 = an empty slot (a bubble) Used by gates the redirect and everything X passes on
@@ -492,24 +502,19 @@ always_ff @(posedge clk or negedge rst_n) begin
         Fx_instr <=NOP;
         fx_pc <= 32'd0;
         fx_valid <= 1'b0;  // nothing in X after reset
+        fd_valid <= 1'b0;
     end else begin
         Fx_instr <= imem_rdata;
         fx_pc <= imem_addr;
-        fx_valid <= ~redirect; //    // FLUSH: the instruction fetched behind a taken branch/jump
-            // must not run, so it enters X as a bubble (valid = 0)
+        fx_valid <= ~redirect; //     FLUSH: the instruction fetched behind a taken branch/jump
+        fd_valid <= ~redirect; //FLUSH: the instruction decoded behind a taken branch/jump
+            // must not run, so it enters Execute and Memory, writeback stages as a bubble (valid = 0)
     end
 end
-/*
 
-redirect	fx_valid (next cycle)	                 Meaning
-0	               1	                       normal flow: the instruction F fetched is the next one in the program
-1	               0	                       a taken branch/jump is in X: the instruction F fetched was the wrong one, so it enters X as a bubble
 
-*/
-
-//stage X: decode, register, read, ALU, branch decision
+//stage ID decode, register, read
 //DEcode.sv ports except instr[31:0]. instr fetches from fecth stage
-    logic [4:0]  rs1,rs2,rd;
     logic [2:0]  funct3;     // load/store size or branch condition
     logic [3:0]  alu_op;     // ALU operation code (cd ..the same codes as ALU.sv)
     logic [1:0]  a_sel;      // ALU operand A: 0 = rs1, 1 = PC, 2 = zero
@@ -521,15 +526,7 @@ redirect	fx_valid (next cycle)	                 Meaning
     logic        is_branch;
     logic        is_jal;
     logic        is_jalr;
-    logic [31:0] rs1_val, rs2_val;   // the operand values X must use
 
-
-  
-    
- //IMmediate   
-// datapath
-
-    logic [31:0] imm, rd1, rd2, alu_a, alu_b , alu_y;//operand muxes
     logic take;
 
 // 2) decode
@@ -556,10 +553,9 @@ redirect	fx_valid (next cycle)	                 Meaning
     immediate u_imm (
         .instr(Fx_instr), 
         .imm(imm));
-//  u_rf (register files) reads in x  written in W (write port driven from the X/W register below)
+//  u_rf (register files) reads in ID  written in WB (write port driven from the MEM/WB register below)
 
-logic rf_we; // write enable
-logic [31:0] rf_wdata; // write data
+
 
  regfile u_rf (
         .clk(clk),
@@ -568,12 +564,12 @@ logic [31:0] rf_wdata; // write data
         .rd1(rd1), 
         .rd2(rd2),
         .we(rf_we), //.we(reg_write), .wa(rd) and .wd(alu_y) are the write port. 
-        .wa(xw_rd),  //If reg_write is 1, then alu_y is stored in register rd at the rising clock edge.
+        .wa(wb_rd),  //If reg_write is 1, then alu_y is stored in register rd at the rising clock edge.
         .wd(rf_wdata) //Write back data for registers
     );
 
 
-// Forwarding: W's write-back value (rf_wdata, which already holds a load's data because
+// Forwarding: WB's write-back value (rf_wdata, which already holds a load's data because
 // the memory read is combinational) replaces the register-file value when W writes rs1/rs2
 
 
@@ -581,8 +577,8 @@ logic [31:0] rf_wdata; // write data
 logic        fwd1, fwd2;
 
 forward u_fwd (
-    .w_we (rf_we),     // already includes xw_valid. w_we is the instruction in W writes a register.The valid bit matters: an empty pipeline slot (a bubble) never forwards, even if the leftover register contents look like a write.
-    .w_rd (xw_rd), // the register it writes. Output should be , the destination register held in the X/W register 
+    .w_we (rf_we),     // already includes xw_valid. w_we is the instruction in WB writes a register.The valid bit matters: an empty pipeline slot (a bubble) never forwards, even if the leftover register contents look like a write.
+    .w_rd (wb_rd), // the register it writes. Output should be , the destination register held in the X/W register 
     .rs1  (rs1),//the source fields of the instruction currently in X.
     .rs2  (rs2),
     .fwd1 (fwd1),
@@ -639,7 +635,7 @@ always_ff @(posedge clk or negedge rst_n) begin
           xw_alu_y <= 32'd0;          // ALU result = data address for loads/stores
           xw_store_data <= 32'd0;     // rs2 value for stores
           xw_pc4 <= 32'd0;            // PC + 4 (link value for jal/jalr)
-          xw_rd <= 5'd0;
+          wb_rd <= 5'd0;
           xw_funct3 <= 3'd0;         // size/sign for the LSU
           xw_wb_sel <= 2'd0;
           xw_reg_write <= 1'b0; 
@@ -651,7 +647,7 @@ always_ff @(posedge clk or negedge rst_n) begin
           xw_alu_y <= alu_y;          // ALU result = data address for loads/stores
           xw_store_data <=  rs2_val;     // rs2 value for stores
           xw_pc4 <= fx_pc + 32'd4;            // PC + 4 (link value for jal/jalr)
-          xw_rd <= rd;
+          wb_rd <= rd;
           xw_funct3 <= funct3;         // size/sign for the LSU
           xw_wb_sel <= wb_sel;
           xw_reg_write <= reg_write; 
@@ -722,7 +718,7 @@ X	    decode, immediate, register read, ALU, branch, and the redirect/target log
 W	    the LSU, dmem access, write-back mux and register write, all driven from the X/W register.
 
 
-The X/W register holds xw_alu_y (also the data address), xw_store_data, xw_pc4, xw_rd, xw_funct3, xw_wb_sel, xw_reg_write, xw_mem_read, xw_mem_write and xw_valid.
+The X/W register holds xw_alu_y (also the data address), xw_store_data, xw_pc4, wb_rd, xw_funct3, xw_wb_sel, xw_reg_write, xw_mem_read, xw_mem_write and xw_valid.
 
 Valid bits:
 
@@ -734,4 +730,3 @@ The next PC is only redirected if the instruction in X is valid.
 */
 
 
-//Hello from new branch core

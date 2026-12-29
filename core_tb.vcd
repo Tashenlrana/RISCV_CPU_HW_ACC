@@ -43,7 +43,7 @@ $timescale 1ps $end
    $var wire 32 : xw_alu_y [31:0] $end
    $var wire 32 2 xw_pc4 [31:0] $end
    $var wire 32 3 xw_store_data [31:0] $end
-   $var wire 5 A xw_rd [4:0] $end
+   $var wire 5 A wb_rd [4:0] $end
    $var wire 3 4 xw_funct3 [2:0] $end
    $var wire 2 5 xw_wb_sel [1:0] $end
    $var wire 1 6 xw_reg_write $end

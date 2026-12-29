@@ -387,7 +387,7 @@ VL_ATTR_COLD void Vcore_tb___024root___stl_comb__TOP__0(Vcore_tb___024root* vlSe
             = ((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__funct3_alu) 
                & (::IData)(__Vdfg_Regularize_1278));
     }
-    vlSelfRef.__Vdfg_Regularize_1284 = ((0U != (::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd)) 
+    vlSelfRef.__Vdfg_Regularize_1284 = ((0U != (::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__wb_rd)) 
                                         & (::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__we));
     vlSelfRef.__Vdfg_Regularize_1273 = ((~ (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
                                             >> 4U)) 
@@ -447,7 +447,7 @@ VL_ATTR_COLD void Vcore_tb___024root___stl_comb__TOP__0(Vcore_tb___024root* vlSe
                                             >> 6U)) 
                                         & (::IData)(vlSelfRef.__Vdfg_Regularize_1281));
     vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a 
-        = ((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd) 
+        = ((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__wb_rd) 
              == (0x0000001fU & (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
                                 >> 0x0000000fU))) & (::IData)(vlSelfRef.__Vdfg_Regularize_1284))
             ? vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__wd
@@ -461,7 +461,7 @@ VL_ATTR_COLD void Vcore_tb___024root___stl_comb__TOP__0(Vcore_tb___024root* vlSe
                                  >> 0x0000000fU) - (::IData)(1U)))]
                 : 0U));
     vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b 
-        = ((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd) 
+        = ((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__wb_rd) 
              == (0x0000001fU & (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
                                 >> 0x00000014U))) & (::IData)(vlSelfRef.__Vdfg_Regularize_1284))
             ? vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__wd
@@ -616,7 +616,7 @@ VL_ATTR_COLD void Vcore_tb___024root___ctor_var_reset(Vcore_tb___024root* vlSelf
     vlSelf->core_tb__DOT__u_core__DOT__xw_alu_y = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 2704591529580549459ull);
     vlSelf->core_tb__DOT__u_core__DOT__xw_pc4 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 15841398930321814716ull);
     vlSelf->core_tb__DOT__u_core__DOT__xw_store_data = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 17766426584678502546ull);
-    vlSelf->core_tb__DOT__u_core__DOT__xw_rd = VL_SCOPED_RAND_RESET_I(5, __VscopeHash, 17964373991953211316ull);
+    vlSelf->core_tb__DOT__u_core__DOT__wb_rd = VL_SCOPED_RAND_RESET_I(5, __VscopeHash, 17964373991953211316ull);
     vlSelf->core_tb__DOT__u_core__DOT__xw_funct3 = VL_SCOPED_RAND_RESET_I(3, __VscopeHash, 12961965537369292645ull);
     vlSelf->core_tb__DOT__u_core__DOT__xw_wb_sel = VL_SCOPED_RAND_RESET_I(2, __VscopeHash, 12457332498872206151ull);
     vlSelf->core_tb__DOT__u_core__DOT__xw_reg_write = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16039281540947647785ull);

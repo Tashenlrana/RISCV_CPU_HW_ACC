@@ -20,7 +20,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vcore_tb___024root final {
         ::CData/*0:0*/ core_tb__DOT__clk;
         ::CData/*0:0*/ core_tb__DOT__rst_n;
         ::CData/*0:0*/ core_tb__DOT__u_core__DOT__fx_valid;
-        ::CData/*4:0*/ core_tb__DOT__u_core__DOT__xw_rd;
+        ::CData/*4:0*/ core_tb__DOT__u_core__DOT__wb_rd;
         ::CData/*2:0*/ core_tb__DOT__u_core__DOT__xw_funct3;
         ::CData/*1:0*/ core_tb__DOT__u_core__DOT__xw_wb_sel;
         ::CData/*0:0*/ core_tb__DOT__u_core__DOT__xw_reg_write;

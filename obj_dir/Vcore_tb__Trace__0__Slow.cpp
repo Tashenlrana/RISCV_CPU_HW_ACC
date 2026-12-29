@@ -68,7 +68,7 @@ VL_ATTR_COLD void Vcore_tb___024root__trace_init_sub__TOP__0(Vcore_tb___024root*
     VL_TRACE_DECL_BUS(tracep,c+24,0,"xw_alu_y",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 31,0);
     VL_TRACE_DECL_BUS(tracep,c+16,0,"xw_pc4",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 31,0);
     VL_TRACE_DECL_BUS(tracep,c+17,0,"xw_store_data",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 31,0);
-    VL_TRACE_DECL_BUS(tracep,c+31,0,"xw_rd",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 4,0);
+    VL_TRACE_DECL_BUS(tracep,c+31,0,"wb_rd",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 4,0);
     VL_TRACE_DECL_BUS(tracep,c+18,0,"xw_funct3",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 2,0);
     VL_TRACE_DECL_BUS(tracep,c+19,0,"xw_wb_sel",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 1,0);
     VL_TRACE_DECL_BIT(tracep,c+20,0,"xw_reg_write",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
@@ -372,7 +372,7 @@ VL_ATTR_COLD void Vcore_tb___024root__trace_full_0_sub_0(Vcore_tb___024root* vlS
     bufp->fullBit(oldp+28,(vlSelfRef.core_tb__DOT__u_core__DOT__xw_valid));
     bufp->fullIData(oldp+29,(vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr),32);
     bufp->fullBit(oldp+30,(vlSelfRef.core_tb__DOT__u_core__DOT__fx_valid));
-    bufp->fullCData(oldp+31,(vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd),5);
+    bufp->fullCData(oldp+31,(vlSelfRef.core_tb__DOT__u_core__DOT__wb_rd),5);
     bufp->fullCData(oldp+32,((0x0000001fU & (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
                                              >> 0x0000000fU))),5);
     bufp->fullCData(oldp+33,((0x0000001fU & (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
@@ -431,11 +431,11 @@ VL_ATTR_COLD void Vcore_tb___024root__trace_full_0_sub_0(Vcore_tb___024root* vlS
     bufp->fullBit(oldp+45,(vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__is_jalr));
     bufp->fullIData(oldp+46,(vlSelfRef.core_tb__DOT__u_core__DOT__u_imm__DOT__imm),32);
     bufp->fullBit(oldp+47,(vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__we));
-    bufp->fullBit(oldp+48,((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd) 
+    bufp->fullBit(oldp+48,((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__wb_rd) 
                              == (0x0000001fU & (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
                                                 >> 0x0000000fU))) 
                             & (::IData)(vlSelfRef.__Vdfg_Regularize_1284))));
-    bufp->fullBit(oldp+49,((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd) 
+    bufp->fullBit(oldp+49,((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__wb_rd) 
                              == (0x0000001fU & (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
                                                 >> 0x00000014U))) 
                             & (::IData)(vlSelfRef.__Vdfg_Regularize_1284))));
