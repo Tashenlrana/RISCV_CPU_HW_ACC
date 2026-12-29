@@ -13,7 +13,6 @@ void Vcore_tb___024root___eval_initial(Vcore_tb___024root* vlSelf) {
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
     Vcore_tb___024root___eval_initial__TOP__Vtiming__0(vlSelf);
-    vlSelfRef.__VtraceActivity[2U] = 1U;
     Vcore_tb___024root___eval_initial__TOP__Vtiming__1(vlSelf);
 }
 
@@ -90,7 +89,7 @@ bool Vcore_tb___024root___eval_act(Vcore_tb___024root* vlSelf) {
             // Inlined CFunc: _eval_body__act
             if ((((1ULL & vlSelfRef.__VactTriggered[0U])) != 0ULL)) {
                 Vcore_tb___024root___act_comb__TOP__0(vlSelf);
-                vlSelfRef.__VtraceActivity[4U] = 1U;
+                vlSelfRef.__VtraceActivity[2U] = 1U;
             }
         }
     }
@@ -171,82 +170,145 @@ VlCoroutine Vcore_tb___024root___eval_initial__TOP__Vtiming__0(Vcore_tb___024roo
         core_tb__DOT__unnamedblk2__DOT__i = ((::IData)(1U) 
                                              + core_tb__DOT__unnamedblk2__DOT__i);
     }
-    vlSelfRef.core_tb__DOT__mem[0U] = 0x000010b7U;
-    vlSelfRef.core_tb__DOT__mem[1U] = 0x00500113U;
-    vlSelfRef.core_tb__DOT__mem[2U] = 0x00110113U;
-    vlSelfRef.core_tb__DOT__mem[3U] = 0x002101b3U;
-    vlSelfRef.core_tb__DOT__mem[4U] = 0x40218233U;
-    vlSelfRef.core_tb__DOT__mem[5U] = 0x0040a023U;
-    vlSelfRef.core_tb__DOT__mem[6U] = 0x0000a283U;
-    vlSelfRef.core_tb__DOT__mem[7U] = 0x00a28313U;
-    vlSelfRef.core_tb__DOT__mem[8U] = 0x01008393U;
-    vlSelfRef.core_tb__DOT__mem[9U] = 0x0063a023U;
-    vlSelfRef.core_tb__DOT__mem[10U] = 0x0003a403U;
-    vlSelfRef.core_tb__DOT__mem[11U] = 0x00840433U;
-    vlSelfRef.core_tb__DOT__mem[12U] = 0x02040a63U;
-    vlSelfRef.core_tb__DOT__mem[13U] = 0xfff40493U;
-    vlSelfRef.core_tb__DOT__mem[14U] = 0x02949663U;
-    vlSelfRef.core_tb__DOT__mem[15U] = 0x00948033U;
-    vlSelfRef.core_tb__DOT__mem[16U] = 0x00900533U;
-    vlSelfRef.core_tb__DOT__mem[17U] = 0x123455b7U;
-    vlSelfRef.core_tb__DOT__mem[18U] = 0x67858593U;
-    vlSelfRef.core_tb__DOT__mem[19U] = 0x4045d613U;
-    vlSelfRef.core_tb__DOT__mem[20U] = 0x00500713U;
-    vlSelfRef.core_tb__DOT__mem[21U] = 0x00070863U;
-    vlSelfRef.core_tb__DOT__mem[22U] = 0x00170793U;
-    vlSelfRef.core_tb__DOT__mem[23U] = 0x00270813U;
-    vlSelfRef.core_tb__DOT__mem[24U] = 0x00370893U;
-    vlSelfRef.core_tb__DOT__mem[25U] = 0xf00006b7U;
-    vlSelfRef.core_tb__DOT__mem[26U] = 0x00c6a023U;
+    vlSelfRef.core_tb__DOT__mem[0U] = 0xfff00093U;
+    vlSelfRef.core_tb__DOT__mem[1U] = 0x00100113U;
+    vlSelfRef.core_tb__DOT__mem[2U] = 0x00000f93U;
+    vlSelfRef.core_tb__DOT__mem[3U] = 0x00210463U;
+    vlSelfRef.core_tb__DOT__mem[4U] = 0x3e8f8f93U;
+    vlSelfRef.core_tb__DOT__mem[5U] = 0x001fef93U;
+    vlSelfRef.core_tb__DOT__mem[6U] = 0x0a208663U;
+    vlSelfRef.core_tb__DOT__mem[7U] = 0x00209463U;
+    vlSelfRef.core_tb__DOT__mem[8U] = 0x0a40006fU;
+    vlSelfRef.core_tb__DOT__mem[9U] = 0x002fef93U;
+    vlSelfRef.core_tb__DOT__mem[10U] = 0x08211e63U;
+    vlSelfRef.core_tb__DOT__mem[11U] = 0x0020c463U;
+    vlSelfRef.core_tb__DOT__mem[12U] = 0x0940006fU;
+    vlSelfRef.core_tb__DOT__mem[13U] = 0x004fef93U;
+    vlSelfRef.core_tb__DOT__mem[14U] = 0x08114663U;
+    vlSelfRef.core_tb__DOT__mem[15U] = 0x00115463U;
+    vlSelfRef.core_tb__DOT__mem[16U] = 0x0840006fU;
+    vlSelfRef.core_tb__DOT__mem[17U] = 0x008fef93U;
+    vlSelfRef.core_tb__DOT__mem[18U] = 0x0620de63U;
+    vlSelfRef.core_tb__DOT__mem[19U] = 0x00215463U;
+    vlSelfRef.core_tb__DOT__mem[20U] = 0x0740006fU;
+    vlSelfRef.core_tb__DOT__mem[21U] = 0x010fef93U;
+    vlSelfRef.core_tb__DOT__mem[22U] = 0x00116463U;
+    vlSelfRef.core_tb__DOT__mem[23U] = 0x0680006fU;
+    vlSelfRef.core_tb__DOT__mem[24U] = 0x020fef93U;
+    vlSelfRef.core_tb__DOT__mem[25U] = 0x0620e063U;
+    vlSelfRef.core_tb__DOT__mem[26U] = 0x0020f463U;
+    vlSelfRef.core_tb__DOT__mem[27U] = 0x0580006fU;
+    vlSelfRef.core_tb__DOT__mem[28U] = 0x040fef93U;
+    vlSelfRef.core_tb__DOT__mem[29U] = 0x04117863U;
+    vlSelfRef.core_tb__DOT__mem[30U] = 0x00a00193U;
+    vlSelfRef.core_tb__DOT__mem[31U] = 0x00000213U;
+    vlSelfRef.core_tb__DOT__mem[32U] = 0x00320213U;
+    vlSelfRef.core_tb__DOT__mem[33U] = 0xfff18193U;
+    vlSelfRef.core_tb__DOT__mem[34U] = 0xfe019ce3U;
+    vlSelfRef.core_tb__DOT__mem[35U] = 0x028002efU;
+    vlSelfRef.core_tb__DOT__mem[36U] = 0x080fef93U;
+    vlSelfRef.core_tb__DOT__mem[37U] = 0x00000317U;
+    vlSelfRef.core_tb__DOT__mem[38U] = 0x02830313U;
+    vlSelfRef.core_tb__DOT__mem[39U] = 0x00130313U;
+    vlSelfRef.core_tb__DOT__mem[40U] = 0x000303e7U;
+    vlSelfRef.core_tb__DOT__mem[41U] = 0x100fef93U;
+    vlSelfRef.core_tb__DOT__mem[42U] = 0xf0000437U;
+    vlSelfRef.core_tb__DOT__mem[43U] = 0x01f42023U;
+    vlSelfRef.core_tb__DOT__mem[44U] = 0x0000006fU;
+    vlSelfRef.core_tb__DOT__mem[45U] = 0x00020513U;
+    vlSelfRef.core_tb__DOT__mem[46U] = 0x00028067U;
+    vlSelfRef.core_tb__DOT__mem[47U] = 0x00038593U;
+    vlSelfRef.core_tb__DOT__mem[48U] = 0x00038067U;
+    vlSelfRef.core_tb__DOT__mem[49U] = 0xf0000437U;
+    vlSelfRef.core_tb__DOT__mem[50U] = 0x00042023U;
+    vlSelfRef.core_tb__DOT__mem[51U] = 0xff9ff06fU;
     vlSelfRef.core_tb__DOT__er_rd[0U] = 1U;
-    vlSelfRef.core_tb__DOT__er_v[0U] = 0x00001000U;
+    vlSelfRef.core_tb__DOT__er_v[0U] = 0xffffffffU;
     vlSelfRef.core_tb__DOT__er_rd[1U] = 2U;
-    vlSelfRef.core_tb__DOT__er_v[1U] = 5U;
-    vlSelfRef.core_tb__DOT__er_rd[2U] = 2U;
-    vlSelfRef.core_tb__DOT__er_v[2U] = 6U;
-    vlSelfRef.core_tb__DOT__er_rd[3U] = 3U;
-    vlSelfRef.core_tb__DOT__er_v[3U] = 0x0000000cU;
-    vlSelfRef.core_tb__DOT__er_rd[4U] = 4U;
-    vlSelfRef.core_tb__DOT__er_v[4U] = 6U;
-    vlSelfRef.core_tb__DOT__er_rd[5U] = 5U;
-    vlSelfRef.core_tb__DOT__er_v[5U] = 6U;
-    vlSelfRef.core_tb__DOT__er_rd[6U] = 6U;
-    vlSelfRef.core_tb__DOT__er_v[6U] = 0x00000010U;
-    vlSelfRef.core_tb__DOT__er_rd[7U] = 7U;
-    vlSelfRef.core_tb__DOT__er_v[7U] = 0x00001010U;
-    vlSelfRef.core_tb__DOT__er_rd[8U] = 8U;
-    vlSelfRef.core_tb__DOT__er_v[8U] = 0x00000010U;
-    vlSelfRef.core_tb__DOT__er_rd[9U] = 8U;
-    vlSelfRef.core_tb__DOT__er_v[9U] = 0x00000020U;
-    vlSelfRef.core_tb__DOT__er_rd[10U] = 9U;
-    vlSelfRef.core_tb__DOT__er_v[10U] = 0x0000001fU;
-    vlSelfRef.core_tb__DOT__er_rd[11U] = 0x0000000aU;
-    vlSelfRef.core_tb__DOT__er_v[11U] = 0x0000001fU;
-    vlSelfRef.core_tb__DOT__er_rd[12U] = 0x0000000bU;
-    vlSelfRef.core_tb__DOT__er_v[12U] = 0x12345000U;
-    vlSelfRef.core_tb__DOT__er_rd[13U] = 0x0000000bU;
-    vlSelfRef.core_tb__DOT__er_v[13U] = 0x12345678U;
-    vlSelfRef.core_tb__DOT__er_rd[14U] = 0x0000000cU;
-    vlSelfRef.core_tb__DOT__er_v[14U] = 0x01234567U;
-    vlSelfRef.core_tb__DOT__er_rd[15U] = 0x0000000eU;
-    vlSelfRef.core_tb__DOT__er_v[15U] = 5U;
-    vlSelfRef.core_tb__DOT__er_rd[16U] = 0x0000000fU;
-    vlSelfRef.core_tb__DOT__er_v[16U] = 6U;
-    vlSelfRef.core_tb__DOT__er_rd[17U] = 0x00000010U;
+    vlSelfRef.core_tb__DOT__er_v[1U] = 1U;
+    vlSelfRef.core_tb__DOT__er_rd[2U] = 0x0000001fU;
+    vlSelfRef.core_tb__DOT__er_v[2U] = 0U;
+    vlSelfRef.core_tb__DOT__er_rd[3U] = 0x0000001fU;
+    vlSelfRef.core_tb__DOT__er_v[3U] = 1U;
+    vlSelfRef.core_tb__DOT__er_rd[4U] = 0x0000001fU;
+    vlSelfRef.core_tb__DOT__er_v[4U] = 3U;
+    vlSelfRef.core_tb__DOT__er_rd[5U] = 0x0000001fU;
+    vlSelfRef.core_tb__DOT__er_v[5U] = 7U;
+    vlSelfRef.core_tb__DOT__er_rd[6U] = 0x0000001fU;
+    vlSelfRef.core_tb__DOT__er_v[6U] = 0x0000000fU;
+    vlSelfRef.core_tb__DOT__er_rd[7U] = 0x0000001fU;
+    vlSelfRef.core_tb__DOT__er_v[7U] = 0x0000001fU;
+    vlSelfRef.core_tb__DOT__er_rd[8U] = 0x0000001fU;
+    vlSelfRef.core_tb__DOT__er_v[8U] = 0x0000003fU;
+    vlSelfRef.core_tb__DOT__er_rd[9U] = 0x0000001fU;
+    vlSelfRef.core_tb__DOT__er_v[9U] = 0x0000007fU;
+    vlSelfRef.core_tb__DOT__er_rd[10U] = 3U;
+    vlSelfRef.core_tb__DOT__er_v[10U] = 0x0000000aU;
+    vlSelfRef.core_tb__DOT__er_rd[11U] = 4U;
+    vlSelfRef.core_tb__DOT__er_v[11U] = 0U;
+    vlSelfRef.core_tb__DOT__er_rd[12U] = 4U;
+    vlSelfRef.core_tb__DOT__er_v[12U] = 3U;
+    vlSelfRef.core_tb__DOT__er_rd[13U] = 3U;
+    vlSelfRef.core_tb__DOT__er_v[13U] = 9U;
+    vlSelfRef.core_tb__DOT__er_rd[14U] = 4U;
+    vlSelfRef.core_tb__DOT__er_v[14U] = 6U;
+    vlSelfRef.core_tb__DOT__er_rd[15U] = 3U;
+    vlSelfRef.core_tb__DOT__er_v[15U] = 8U;
+    vlSelfRef.core_tb__DOT__er_rd[16U] = 4U;
+    vlSelfRef.core_tb__DOT__er_v[16U] = 9U;
+    vlSelfRef.core_tb__DOT__er_rd[17U] = 3U;
     vlSelfRef.core_tb__DOT__er_v[17U] = 7U;
-    vlSelfRef.core_tb__DOT__er_rd[18U] = 0x00000011U;
-    vlSelfRef.core_tb__DOT__er_v[18U] = 8U;
-    vlSelfRef.core_tb__DOT__er_rd[19U] = 0x0000000dU;
-    vlSelfRef.core_tb__DOT__er_v[19U] = 0xf0000000U;
-    vlSelfRef.core_tb__DOT__es_a[0U] = 0x00001000U;
+    vlSelfRef.core_tb__DOT__er_rd[18U] = 4U;
+    vlSelfRef.core_tb__DOT__er_v[18U] = 0x0000000cU;
+    vlSelfRef.core_tb__DOT__er_rd[19U] = 3U;
+    vlSelfRef.core_tb__DOT__er_v[19U] = 6U;
+    vlSelfRef.core_tb__DOT__er_rd[20U] = 4U;
+    vlSelfRef.core_tb__DOT__er_v[20U] = 0x0000000fU;
+    vlSelfRef.core_tb__DOT__er_rd[21U] = 3U;
+    vlSelfRef.core_tb__DOT__er_v[21U] = 5U;
+    vlSelfRef.core_tb__DOT__er_rd[22U] = 4U;
+    vlSelfRef.core_tb__DOT__er_v[22U] = 0x00000012U;
+    vlSelfRef.core_tb__DOT__er_rd[23U] = 3U;
+    vlSelfRef.core_tb__DOT__er_v[23U] = 4U;
+    vlSelfRef.core_tb__DOT__er_rd[24U] = 4U;
+    vlSelfRef.core_tb__DOT__er_v[24U] = 0x00000015U;
+    vlSelfRef.core_tb__DOT__er_rd[25U] = 3U;
+    vlSelfRef.core_tb__DOT__er_v[25U] = 3U;
+    vlSelfRef.core_tb__DOT__er_rd[26U] = 4U;
+    vlSelfRef.core_tb__DOT__er_v[26U] = 0x00000018U;
+    vlSelfRef.core_tb__DOT__er_rd[27U] = 3U;
+    vlSelfRef.core_tb__DOT__er_v[27U] = 2U;
+    vlSelfRef.core_tb__DOT__er_rd[28U] = 4U;
+    vlSelfRef.core_tb__DOT__er_v[28U] = 0x0000001bU;
+    vlSelfRef.core_tb__DOT__er_rd[29U] = 3U;
+    vlSelfRef.core_tb__DOT__er_v[29U] = 1U;
+    vlSelfRef.core_tb__DOT__er_rd[30U] = 4U;
+    vlSelfRef.core_tb__DOT__er_v[30U] = 0x0000001eU;
+    vlSelfRef.core_tb__DOT__er_rd[31U] = 3U;
+    vlSelfRef.core_tb__DOT__er_v[31U] = 0U;
+    vlSelfRef.core_tb__DOT__er_rd[32U] = 5U;
+    vlSelfRef.core_tb__DOT__er_v[32U] = 0x00000090U;
+    vlSelfRef.core_tb__DOT__er_rd[33U] = 0x0000000aU;
+    vlSelfRef.core_tb__DOT__er_v[33U] = 0x0000001eU;
+    vlSelfRef.core_tb__DOT__er_rd[34U] = 0x0000001fU;
+    vlSelfRef.core_tb__DOT__er_v[34U] = 0x000000ffU;
+    vlSelfRef.core_tb__DOT__er_rd[35U] = 6U;
+    vlSelfRef.core_tb__DOT__er_v[35U] = 0x00000094U;
+    vlSelfRef.core_tb__DOT__er_rd[36U] = 6U;
+    vlSelfRef.core_tb__DOT__er_v[36U] = 0x000000bcU;
+    vlSelfRef.core_tb__DOT__er_rd[37U] = 6U;
+    vlSelfRef.core_tb__DOT__er_v[37U] = 0x000000bdU;
+    vlSelfRef.core_tb__DOT__er_rd[38U] = 7U;
+    vlSelfRef.core_tb__DOT__er_v[38U] = 0x000000a4U;
+    vlSelfRef.core_tb__DOT__er_rd[39U] = 0x0000000bU;
+    vlSelfRef.core_tb__DOT__er_v[39U] = 0x000000a4U;
+    vlSelfRef.core_tb__DOT__er_rd[40U] = 0x0000001fU;
+    vlSelfRef.core_tb__DOT__er_v[40U] = 0x000001ffU;
+    vlSelfRef.core_tb__DOT__er_rd[41U] = 8U;
+    vlSelfRef.core_tb__DOT__er_v[41U] = 0xf0000000U;
+    vlSelfRef.core_tb__DOT__es_a[0U] = 0xf0000000U;
     vlSelfRef.core_tb__DOT__es_m[0U] = 0x0fU;
-    vlSelfRef.core_tb__DOT__es_d[0U] = 6U;
-    vlSelfRef.core_tb__DOT__es_a[1U] = 0x00001010U;
-    vlSelfRef.core_tb__DOT__es_m[1U] = 0x0fU;
-    vlSelfRef.core_tb__DOT__es_d[1U] = 0x00000010U;
-    vlSelfRef.core_tb__DOT__es_a[2U] = 0xf0000000U;
-    vlSelfRef.core_tb__DOT__es_m[2U] = 0x0fU;
-    vlSelfRef.core_tb__DOT__es_d[2U] = 0x01234567U;
+    vlSelfRef.core_tb__DOT__es_d[0U] = 0x000001ffU;
     core_tb__DOT__unnamedblk1_1__DOT____Vrepeat0 = 3U;
     while (VL_LTS_III(32, 0U, core_tb__DOT__unnamedblk1_1__DOT____Vrepeat0)) {
         Vcore_tb___024root____VbeforeTrig_habb8b5bf__0(vlSelf, 
@@ -255,14 +317,12 @@ VlCoroutine Vcore_tb___024root___eval_initial__TOP__Vtiming__0(Vcore_tb___024roo
                                                                          nullptr, 
                                                                          "@(posedge core_tb.clk)", 
                                                                          "core_tb.sv", 
-                                                                         259);
-        vlSelfRef.__VtraceActivity[3U] = 1U;
+                                                                         304);
         core_tb__DOT__unnamedblk1_1__DOT____Vrepeat0 
             = (core_tb__DOT__unnamedblk1_1__DOT____Vrepeat0 
                - (::IData)(1U));
     }
     vlSelfRef.__Vdly_Set__core_tb__DOT__rst_n_14 = 1U;
-    vlSelfRef.__VtraceActivity[3U] = 1U;
     co_return;
 }
 
@@ -387,6 +447,35 @@ void Vcore_tb___024root___act_comb__TOP__0(Vcore_tb___024root* vlSelf) {
             ? vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a
             : (vlSelfRef.core_tb__DOT__u_core__DOT__fx_pc 
                & (- (::IData)((1U == (::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__a_sel))))));
+    vlSelfRef.core_tb__DOT__u_core__DOT__u_pc__DOT__redirect 
+        = ((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__fx_valid) 
+           & ((::IData)(((0x00000068U == (0x00000068U 
+                                          & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)) 
+                         & (::IData)(vlSelfRef.__Vdfg_Regularize_1273))) 
+              | ((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__is_jalr) 
+                 | (::IData)((((0x00000060U == (0x00000060U 
+                                                & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)) 
+                               & (::IData)(vlSelfRef.__Vdfg_Regularize_1281)) 
+                              & ((0x00004000U & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)
+                                  ? ((0x00002000U & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)
+                                      ? ((0x00001000U 
+                                          & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)
+                                          ? (vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a 
+                                             >= vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b)
+                                          : (vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a 
+                                             < vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b))
+                                      : ((0x00001000U 
+                                          & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)
+                                          ? VL_GTES_III(32, vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a, vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b)
+                                          : VL_LTS_III(32, vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a, vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b)))
+                                  : ((~ (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
+                                         >> 0x0000000dU)) 
+                                     & ((0x00001000U 
+                                         & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)
+                                         ? (vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a 
+                                            != vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b)
+                                         : (vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a 
+                                            == vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b)))))))));
     vlSelfRef.core_tb__DOT__u_core__DOT__u_alu__DOT__b 
         = (((0x00000040U & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)
              ? ((vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
@@ -473,7 +562,7 @@ void Vcore_tb___024root___nba_sequent__TOP__1(Vcore_tb___024root* vlSelf) {
         }
         if (((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__we) 
              & (0U != (::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd)))) {
-            if (VL_LTES_III(32, 0x00000014U, vlSelfRef.core_tb__DOT__ri)) {
+            if (VL_LTES_III(32, 0x0000002aU, vlSelfRef.core_tb__DOT__ri)) {
                 VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_0
                               ,"an extra register write: x%0d = 0x%08x after the program's last write",2
                               , '#',5,vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd
@@ -484,32 +573,32 @@ void Vcore_tb___024root___nba_sequent__TOP__1(Vcore_tb___024root* vlSelf) {
                 vlSelfRef.core_tb__DOT__failed = ((::IData)(1U) 
                                                   + vlSelfRef.core_tb__DOT__failed);
             } else if ((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd) 
-                         != ((0x13U >= (0x0000001fU 
+                         != ((0x29U >= (0x0000003fU 
                                         & vlSelfRef.core_tb__DOT__ri))
                               ? vlSelfRef.core_tb__DOT__er_rd
-                             [(0x0000001fU & vlSelfRef.core_tb__DOT__ri)]
+                             [(0x0000003fU & vlSelfRef.core_tb__DOT__ri)]
                               : 0U)) | (vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__wd 
-                                        != ((0x13U 
-                                             >= (0x0000001fU 
+                                        != ((0x29U 
+                                             >= (0x0000003fU 
                                                  & vlSelfRef.core_tb__DOT__ri))
                                              ? vlSelfRef.core_tb__DOT__er_v
-                                            [(0x0000001fU 
+                                            [(0x0000003fU 
                                               & vlSelfRef.core_tb__DOT__ri)]
                                              : 0U)))) {
                 VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_1
                               ,"register write %0d: expected x%0d = 0x%08x, got x%0d = 0x%08x",5
                               , '~',32,((::IData)(1U) 
                                         + vlSelfRef.core_tb__DOT__ri)
-                              , '~',32,((0x13U >= (0x0000001fU 
+                              , '~',32,((0x29U >= (0x0000003fU 
                                                    & vlSelfRef.core_tb__DOT__ri))
                                          ? vlSelfRef.core_tb__DOT__er_rd
-                                        [(0x0000001fU 
+                                        [(0x0000003fU 
                                           & vlSelfRef.core_tb__DOT__ri)]
                                          : 0U), '#',32,
-                              ((0x13U >= (0x0000001fU 
+                              ((0x29U >= (0x0000003fU 
                                           & vlSelfRef.core_tb__DOT__ri))
                                 ? vlSelfRef.core_tb__DOT__er_v
-                               [(0x0000001fU & vlSelfRef.core_tb__DOT__ri)]
+                               [(0x0000003fU & vlSelfRef.core_tb__DOT__ri)]
                                 : 0U), '#',5,(::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd)
                               , '#',32,vlSelfRef.core_tb__DOT__u_core__DOT__u_rf__DOT__wd);
                 if (VL_UNLIKELY(((0U == vlSelfRef.core_tb__DOT__failed)))) {
@@ -544,7 +633,7 @@ void Vcore_tb___024root___nba_sequent__TOP__1(Vcore_tb___024root* vlSelf) {
                                                & (- (::IData)(
                                                               (1U 
                                                                & (::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_lsu__DOT__wstrb)))))));
-            if (VL_LTES_III(32, 3U, vlSelfRef.core_tb__DOT__si)) {
+            if (VL_LTES_III(32, 1U, vlSelfRef.core_tb__DOT__si)) {
                 VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_2
                               ,"an extra store to 0x%08x",1
                               , '#',32,vlSelfRef.core_tb__DOT__u_core__DOT__xw_alu_y);
@@ -554,24 +643,24 @@ void Vcore_tb___024root___nba_sequent__TOP__1(Vcore_tb___024root* vlSelf) {
                 vlSelfRef.core_tb__DOT__failed = ((::IData)(1U) 
                                                   + vlSelfRef.core_tb__DOT__failed);
             } else if (((((vlSelfRef.core_tb__DOT__u_core__DOT__xw_alu_y 
-                           >> 2U) != (((2U >= (3U & vlSelfRef.core_tb__DOT__si))
+                           >> 2U) != (((0U >= (1U & vlSelfRef.core_tb__DOT__si))
                                         ? vlSelfRef.core_tb__DOT__es_a
-                                       [(3U & vlSelfRef.core_tb__DOT__si)]
+                                       [(1U & vlSelfRef.core_tb__DOT__si)]
                                         : 0U) >> 2U)) 
                          | ((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_lsu__DOT__wstrb) 
-                            != ((2U >= (3U & vlSelfRef.core_tb__DOT__si))
+                            != ((0U >= (1U & vlSelfRef.core_tb__DOT__si))
                                  ? vlSelfRef.core_tb__DOT__es_m
-                                [(3U & vlSelfRef.core_tb__DOT__si)]
+                                [(1U & vlSelfRef.core_tb__DOT__si)]
                                  : 0U))) | (0U != (
                                                    (vlSelfRef.core_tb__DOT__u_core__DOT__u_lsu__DOT__wdata 
                                                     ^ 
-                                                    ((2U 
+                                                    ((0U 
                                                       >= 
-                                                      (3U 
+                                                      (1U 
                                                        & vlSelfRef.core_tb__DOT__si))
                                                       ? vlSelfRef.core_tb__DOT__es_d
                                                      [
-                                                     (3U 
+                                                     (1U 
                                                       & vlSelfRef.core_tb__DOT__si)]
                                                       : 0U)) 
                                                    & vlSelfRef.core_tb__DOT__m)))) {
@@ -579,20 +668,20 @@ void Vcore_tb___024root___nba_sequent__TOP__1(Vcore_tb___024root* vlSelf) {
                               ,"store %0d: expected address 0x%08x, byte enables %b, data 0x%08x; got 0x%08x, %b, 0x%08x",7
                               , '~',32,((::IData)(1U) 
                                         + vlSelfRef.core_tb__DOT__si)
-                              , '#',32,((2U >= (3U 
+                              , '#',32,((0U >= (1U 
                                                 & vlSelfRef.core_tb__DOT__si))
                                          ? vlSelfRef.core_tb__DOT__es_a
-                                        [(3U & vlSelfRef.core_tb__DOT__si)]
+                                        [(1U & vlSelfRef.core_tb__DOT__si)]
                                          : 0U), '#',4,
-                              ((2U >= (3U & vlSelfRef.core_tb__DOT__si))
+                              ((0U >= (1U & vlSelfRef.core_tb__DOT__si))
                                 ? vlSelfRef.core_tb__DOT__es_m
-                               [(3U & vlSelfRef.core_tb__DOT__si)]
-                                : 0U), '#',32,((2U 
+                               [(1U & vlSelfRef.core_tb__DOT__si)]
+                                : 0U), '#',32,((0U 
                                                 >= 
-                                                (3U 
+                                                (1U 
                                                  & vlSelfRef.core_tb__DOT__si))
                                                 ? vlSelfRef.core_tb__DOT__es_d
-                                               [(3U 
+                                               [(1U 
                                                  & vlSelfRef.core_tb__DOT__si)]
                                                 : 0U)
                               , '#',32,vlSelfRef.core_tb__DOT__u_core__DOT__xw_alu_y
@@ -610,18 +699,18 @@ void Vcore_tb___024root___nba_sequent__TOP__1(Vcore_tb___024root* vlSelf) {
         }
         if (VL_UNLIKELY(((0U != vlSelfRef.core_tb__DOT__failed)))) {
             if ((0U == vlSelfRef.core_tb__DOT__failed)) {
-                VL_WRITEF_NX(" PASS (Pipeline with forward, %0d cycles)\n",1
+                VL_WRITEF_NX(" PASS (Branch, %0d cycles)\n",1
                              , '~',32,vlSelfRef.core_tb__DOT__cycles);
             } else {
-                VL_WRITEF_NX(" FAIL (Pipeline with forward)\n",0);
+                VL_WRITEF_NX(" FAIL (Branch)\n",0);
             }
             VL_FINISH_MT("core_tb.sv", 60, "");
         }
         if (VL_UNLIKELY((((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_lsu__DOT__mem_write) 
                           & (0xf0000000U == vlSelfRef.core_tb__DOT__u_core__DOT__xw_alu_y))))) {
-            if ((0x00000014U != vlSelfRef.core_tb__DOT__ri)) {
+            if ((0x0000002aU != vlSelfRef.core_tb__DOT__ri)) {
                 VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_4
-                              ,"the program ended after %0d of 20 register writes",1
+                              ,"the program ended after %0d of 42 register writes",1
                               , '~',32,vlSelfRef.core_tb__DOT__ri);
                 if (VL_UNLIKELY(((0U == vlSelfRef.core_tb__DOT__failed)))) {
                     VL_WRITEF_NX("FAIL: %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_4));
@@ -629,9 +718,9 @@ void Vcore_tb___024root___nba_sequent__TOP__1(Vcore_tb___024root* vlSelf) {
                 vlSelfRef.core_tb__DOT__failed = ((::IData)(1U) 
                                                   + vlSelfRef.core_tb__DOT__failed);
             }
-            if ((0x0000001bU != vlSelfRef.core_tb__DOT__retired)) {
+            if ((0x00000044U != vlSelfRef.core_tb__DOT__retired)) {
                 VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_5
-                              ,"retire was 1 in %0d cycles, but the program completes 27 instructions",1
+                              ,"retire was 1 in %0d cycles, but the program completes 68 instructions",1
                               , '~',32,vlSelfRef.core_tb__DOT__retired);
                 if (VL_UNLIKELY(((0U == vlSelfRef.core_tb__DOT__failed)))) {
                     VL_WRITEF_NX("FAIL: %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_5));
@@ -639,9 +728,9 @@ void Vcore_tb___024root___nba_sequent__TOP__1(Vcore_tb___024root* vlSelf) {
                 vlSelfRef.core_tb__DOT__failed = ((::IData)(1U) 
                                                   + vlSelfRef.core_tb__DOT__failed);
             }
-            if ((0x0000001dU != vlSelfRef.core_tb__DOT__cycles)) {
+            if ((0x0000005aU != vlSelfRef.core_tb__DOT__cycles)) {
                 VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_6
-                              ,"the program took %0d cycles; the 3-stage pipeline needs 29: cycles = instructions + 2 (two cycles to fill the pipeline)",1
+                              ,"the program took %0d cycles; the 3-stage pipeline needs 90: cycles = instructions + taken branches and jumps + 2 = 68 + 20 + 2",1
                               , '~',32,vlSelfRef.core_tb__DOT__cycles);
                 if (VL_UNLIKELY(((0U == vlSelfRef.core_tb__DOT__failed)))) {
                     VL_WRITEF_NX("FAIL: %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_6));
@@ -650,14 +739,14 @@ void Vcore_tb___024root___nba_sequent__TOP__1(Vcore_tb___024root* vlSelf) {
                                                   + vlSelfRef.core_tb__DOT__failed);
             }
             if ((0U == vlSelfRef.core_tb__DOT__failed)) {
-                VL_WRITEF_NX(" PASS (Pipeline with forward, %0d cycles)\n",1
+                VL_WRITEF_NX(" PASS (Branch, %0d cycles)\n",1
                              , '~',32,vlSelfRef.core_tb__DOT__cycles);
             } else {
-                VL_WRITEF_NX(" FAIL (Pipeline with forward)\n",0);
+                VL_WRITEF_NX(" FAIL (Branch)\n",0);
             }
             VL_FINISH_MT("core_tb.sv", 60, "");
         }
-        if (VL_UNLIKELY((VL_LTES_III(32, 0x0000011fU, vlSelfRef.core_tb__DOT__cycles)))) {
+        if (VL_UNLIKELY((VL_LTES_III(32, 0x000001d6U, vlSelfRef.core_tb__DOT__cycles)))) {
             VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_core_tb__DOT__fail__msg_7
                           ,"no end after %0d cycles: the core is stuck or running the wrong code (PC 0x%08x)",2
                           , '~',32,vlSelfRef.core_tb__DOT__cycles
@@ -668,10 +757,10 @@ void Vcore_tb___024root___nba_sequent__TOP__1(Vcore_tb___024root* vlSelf) {
             vlSelfRef.core_tb__DOT__failed = ((::IData)(1U) 
                                               + vlSelfRef.core_tb__DOT__failed);
             if ((0U == vlSelfRef.core_tb__DOT__failed)) {
-                VL_WRITEF_NX(" PASS (Pipeline with forward, %0d cycles)\n",1
+                VL_WRITEF_NX(" PASS (Branch, %0d cycles)\n",1
                              , '~',32,vlSelfRef.core_tb__DOT__cycles);
             } else {
-                VL_WRITEF_NX(" FAIL (Pipeline with forward)\n",0);
+                VL_WRITEF_NX(" FAIL (Branch)\n",0);
             }
             VL_FINISH_MT("core_tb.sv", 60, "");
         }
@@ -765,13 +854,14 @@ void Vcore_tb___024root___nba_sequent__TOP__2(Vcore_tb___024root* vlSelf) {
                                                & (vlSelfRef.core_tb__DOT__u_core__DOT__u_pc__DOT__pc 
                                                   >> 2U))]
                 : 0U);
-        vlSelfRef.core_tb__DOT__u_core__DOT__fx_valid = 1U;
     } else {
         vlSelfRef.core_tb__DOT__u_core__DOT__xw_alu_y = 0U;
         vlSelfRef.core_tb__DOT__u_core__DOT__xw_rd = 0U;
         vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr = 0x00000013U;
-        vlSelfRef.core_tb__DOT__u_core__DOT__fx_valid = 0U;
     }
+    vlSelfRef.core_tb__DOT__u_core__DOT__fx_valid = 
+        ((::IData)(vlSelfRef.core_tb__DOT__rst_n) && 
+         (1U & (~ (::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_pc__DOT__redirect))));
     vlSelfRef.core_tb__DOT__u_core__DOT__u_lsu__DOT__mem_write 
         = ((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__xw_valid) 
            & (::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__xw_mem_write));
@@ -1008,47 +1098,7 @@ void Vcore_tb___024root___eval_body__nba(Vcore_tb___024root* vlSelf) {
                 = vlSelfRef.core_tb__DOT__u_core__DOT__u_pc__DOT__pc;
             if (vlSelfRef.core_tb__DOT__rst_n) {
                 vlSelfRef.__Vdly__core_tb__DOT__u_core__DOT__u_pc__DOT__pc_13 
-                    = (((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__fx_valid) 
-                        & ((::IData)(((0x00000068U 
-                                       == (0x00000068U 
-                                           & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)) 
-                                      & (::IData)(vlSelfRef.__Vdfg_Regularize_1273))) 
-                           | ((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__is_jalr) 
-                              | (::IData)((((0x00000060U 
-                                             == (0x00000060U 
-                                                 & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)) 
-                                            & (::IData)(vlSelfRef.__Vdfg_Regularize_1281)) 
-                                           & ((0x00004000U 
-                                               & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)
-                                               ? ((0x00002000U 
-                                                   & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)
-                                                   ? 
-                                                  ((0x00001000U 
-                                                    & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)
-                                                    ? 
-                                                   (vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a 
-                                                    >= vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b)
-                                                    : 
-                                                   (vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a 
-                                                    < vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b))
-                                                   : 
-                                                  ((0x00001000U 
-                                                    & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)
-                                                    ? 
-                                                   VL_GTES_III(32, vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a, vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b)
-                                                    : 
-                                                   VL_LTS_III(32, vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a, vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b)))
-                                               : ((~ 
-                                                   (vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr 
-                                                    >> 0x0000000dU)) 
-                                                  & ((0x00001000U 
-                                                      & vlSelfRef.core_tb__DOT__u_core__DOT__Fx_instr)
-                                                      ? 
-                                                     (vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a 
-                                                      != vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b)
-                                                      : 
-                                                     (vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__a 
-                                                      == vlSelfRef.core_tb__DOT__u_core__DOT__u_branch__DOT__b)))))))))
+                    = ((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_pc__DOT__redirect)
                         ? ((::IData)(vlSelfRef.core_tb__DOT__u_core__DOT__u_decode__DOT__is_jalr)
                             ? (0xfffffffeU & vlSelfRef.core_tb__DOT__u_core__DOT__u_alu__DOT__y)
                             : (vlSelfRef.core_tb__DOT__u_core__DOT__fx_pc 
@@ -1106,15 +1156,15 @@ void Vcore_tb___024root___eval_body__nba(Vcore_tb___024root* vlSelf) {
                                 >> 4U) & (::IData)(vlSelfRef.__Vdfg_Regularize_1264))
                             : (::IData)(vlSelfRef.__Vdfg_Regularize_1269))));
         }
-        vlSelfRef.__VtraceActivity[5U] = 1U;
+        vlSelfRef.__VtraceActivity[3U] = 1U;
     }
     if ((((1ULL & vlSelfRef.__VnbaTriggered[0U])) != 0ULL)) {
         Vcore_tb___024root___nba_sequent__TOP__1(vlSelf);
-        vlSelfRef.__VtraceActivity[6U] = 1U;
+        vlSelfRef.__VtraceActivity[4U] = 1U;
     }
     if ((((3ULL & vlSelfRef.__VnbaTriggered[0U])) != 0ULL)) {
         Vcore_tb___024root___nba_sequent__TOP__2(vlSelf);
-        vlSelfRef.__VtraceActivity[7U] = 1U;
+        vlSelfRef.__VtraceActivity[5U] = 1U;
     }
     if ((((1ULL & vlSelfRef.__VnbaTriggered[0U])) != 0ULL)) {
         {
@@ -1154,7 +1204,7 @@ void Vcore_tb___024root___eval_body__nba(Vcore_tb___024root* vlSelf) {
     }
     if ((((3ULL & vlSelfRef.__VnbaTriggered[0U])) != 0ULL)) {
         Vcore_tb___024root___act_comb__TOP__0(vlSelf);
-        vlSelfRef.__VtraceActivity[8U] = 1U;
+        vlSelfRef.__VtraceActivity[6U] = 1U;
     }
 }
 

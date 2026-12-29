@@ -34,6 +34,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vcore_tb___024root final {
         ::CData/*1:0*/ core_tb__DOT__u_core__DOT__u_decode__DOT__a_sel;
         ::CData/*0:0*/ core_tb__DOT__u_core__DOT__u_decode__DOT__is_jalr;
         ::CData/*3:0*/ core_tb__DOT__u_core__DOT__u_decode__DOT__funct3_alu;
+        ::CData/*0:0*/ core_tb__DOT__u_core__DOT__u_pc__DOT__redirect;
         ::CData/*0:0*/ __Vdfg_Regularize_1263;
         ::CData/*0:0*/ __Vdfg_Regularize_1264;
         ::CData/*0:0*/ __Vdfg_Regularize_1265;
@@ -80,27 +81,27 @@ class alignas(VL_CACHE_LINE_BYTES) Vcore_tb___024root final {
         ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_alu__DOT__a;
         ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_alu__DOT__b;
         ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_alu__DOT__y;
-        ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_rf__DOT__wd;
     };
     struct {
+        ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_rf__DOT__wd;
         ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_imm__DOT__imm;
         ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_pc__DOT__pc;
         ::IData/*31:0*/ core_tb__DOT__u_core__DOT__u_pc__DOT__pcplus4;
         ::IData/*31:0*/ __Vdly__core_tb__DOT__u_core__DOT__u_pc__DOT__pc_13;
         ::IData/*31:0*/ __Vi;
         ::VlUnpacked<::IData/*31:0*/, 16384> core_tb__DOT__mem;
-        ::VlUnpacked<::IData/*31:0*/, 20> core_tb__DOT__er_rd;
-        ::VlUnpacked<::IData/*31:0*/, 20> core_tb__DOT__er_v;
-        ::VlUnpacked<::IData/*31:0*/, 3> core_tb__DOT__es_a;
-        ::VlUnpacked<::CData/*3:0*/, 3> core_tb__DOT__es_m;
-        ::VlUnpacked<::IData/*31:0*/, 3> core_tb__DOT__es_d;
+        ::VlUnpacked<::IData/*31:0*/, 42> core_tb__DOT__er_rd;
+        ::VlUnpacked<::IData/*31:0*/, 42> core_tb__DOT__er_v;
+        ::VlUnpacked<::IData/*31:0*/, 1> core_tb__DOT__es_a;
+        ::VlUnpacked<::CData/*3:0*/, 1> core_tb__DOT__es_m;
+        ::VlUnpacked<::IData/*31:0*/, 1> core_tb__DOT__es_d;
         ::VlUnpacked<::IData/*31:0*/, 31> core_tb__DOT__u_core__DOT__u_rf__DOT__regs;
         ::VlUnpacked<::QData/*63:0*/, 1> __VstlTriggered;
         ::VlUnpacked<::QData/*63:0*/, 1> __VicoTriggered;
         ::VlUnpacked<::QData/*63:0*/, 1> __VactTriggered;
         ::VlUnpacked<::QData/*63:0*/, 1> __VactTriggeredAcc;
         ::VlUnpacked<::QData/*63:0*/, 1> __VnbaTriggered;
-        ::VlUnpacked<::CData/*0:0*/, 9> __VtraceActivity;
+        ::VlUnpacked<::CData/*0:0*/, 7> __VtraceActivity;
     };
 
     // NOT TRIVIALLY CONSTRUCTIBLE STATE

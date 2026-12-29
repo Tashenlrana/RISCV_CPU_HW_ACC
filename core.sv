@@ -422,8 +422,6 @@ endmodule
 //   X : decode, register read, immediate, ALU, branch decision
 //   W : data memory access, register write-back
 // Pipeline registers: F/X (instr, pc, valid) and X/W (everything W needs + valid).
-// No hazard handling yet: no forwarding (back-to-back dependences read stale data)
-// and no flush (the instruction behind a taken branch/jump still executes).
 
 
 // ---------------- core ----------------
@@ -482,11 +480,12 @@ always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         Fx_instr <=NOP;
         fx_pc <= 32'd0;
-        fx_valid <= 1'b0;
+        fx_valid <= 1'b0;  // nothing in X after rese
     end else begin
         Fx_instr <= imem_rdata;
         fx_pc <= imem_addr;
-        fx_valid <= 1'b1;
+        fx_valid <= ~redirect; //    // FLUSH: the instruction fetched behind a taken branch/jump
+            // must not run, so it enters X as a bubble (valid = 0)
     end
 end
 
@@ -505,6 +504,8 @@ end
     logic        is_branch;
     logic        is_jal;
     logic        is_jalr;
+    logic [31:0] rs1_val, rs2_val;   // the operand values X must use
+
 
   
     
@@ -553,6 +554,34 @@ logic [31:0] rf_wdata; // write data
         .wa(xw_rd),  //If reg_write is 1, then alu_y is stored in register rd at the rising clock edge.
         .wd(rf_wdata) //Write back data for registers
     );
+
+
+// Forwarding: W's write-back value (rf_wdata, which already holds a load's data because
+// the memory read is combinational) replaces the register-file value when W writes rs1/rs2
+
+
+//-----Adding forward logic
+logic        fwd1, fwd2;
+
+forward u_fwd (
+    .w_we (rf_we),     // already includes xw_valid. w_we is the instruction in W writes a register.The valid bit matters: an empty pipeline slot (a bubble) never forwards, even if the leftover register contents look like a write.
+    .w_rd (xw_rd), // the register it writes. Output should be , the destination register held in the X/W register 
+    .rs1  (rs1),//the source fields of the instruction currently in X.
+    .rs2  (rs2),
+    .fwd1 (fwd1),
+    .fwd2 (fwd2)
+);
+//The muxes. The value that replaces the register file output
+assign rs1_val = fwd1 ? rf_wdata : rd1;
+assign rs2_val = fwd2 ? rf_wdata : rd2;
+/*
+rf_wdata is what W is about to write. 
+It's the output of the write-back mux, which picks the ALU result, the load data, or PC + 4. 
+If there is no match, the register file value is used as before. means use the rd to write back
+*/
+
+
+
 
 
 always_comb begin
@@ -654,25 +683,13 @@ and the address sent to memory belongs to the wrong instruction.
         endcase
     end
     
+
+
+
 assign rf_we = xw_valid & xw_reg_write;  // an invalid stage must not write a register
 
-assign retire = xw_valid;  //  W's valid bit
+assign retire = xw_valid;  //  W's valid bit. INstruction is completed
 
-//-----Adding forward logic
-logic        fwd1, fwd2;
-logic [31:0] rs1_val, rs2_val;   // the operand values X must use
-
-forward u_fwd (
-    .w_we (rf_we),     // already includes xw_valid
-    .w_rd (xw_rd),
-    .rs1  (rs1),
-    .rs2  (rs2),
-    .fwd1 (fwd1),
-    .fwd2 (fwd2)
-);
-
-assign rs1_val = fwd1 ? rf_wdata : rd1;
-assign rs2_val = fwd2 ? rf_wdata : rd2;
 
 
 logic unused_ok;
