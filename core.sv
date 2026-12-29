@@ -446,7 +446,12 @@ module core (
     
 
 localparam logic [31:0] NOP = 32'h0000_0013;      // addi x0, x0, 0
+/*
+NOP is a constant which is addi x0, x0, 0, an instruction that does nothing (it writes to x0, which ignores writes). 
+It is the reset value of Fx_instr so that X sees a harmless, well-defined instruction rather than unknown (X) bits after reset
 
+
+*/
 
 //F/x pipeline registers
 
@@ -475,12 +480,18 @@ logic [31:0] target; //From x: next pc when redirecting
         .target(target),
         .pc(imem_addr) //PC sends current  instruction address to instruction memeory 
     );
-
+/*
+This is the register between the F (fetch) and X (execute) stages.
+Every clock edge, it saves what F is working on so that X can work on it during the next cycle.
+Fx_instr =	the 32-bit instruction fetched from memory.Used by decode, immediate, forward in X
+fx_pc =	the address that instruction was fetched from. Used by auipc, branch/jump targets, the link value
+fx_valid	1 = a real instruction, 0 = an empty slot (a bubble) Used by gates the redirect and everything X passes on
+*/
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         Fx_instr <=NOP;
         fx_pc <= 32'd0;
-        fx_valid <= 1'b0;  // nothing in X after rese
+        fx_valid <= 1'b0;  // nothing in X after reset
     end else begin
         Fx_instr <= imem_rdata;
         fx_pc <= imem_addr;
@@ -488,7 +499,13 @@ always_ff @(posedge clk or negedge rst_n) begin
             // must not run, so it enters X as a bubble (valid = 0)
     end
 end
+/*
 
+redirect	fx_valid (next cycle)	                 Meaning
+0	               1	                       normal flow: the instruction F fetched is the next one in the program
+1	               0	                       a taken branch/jump is in X: the instruction F fetched was the wrong one, so it enters X as a bubble
+
+*/
 
 //stage X: decode, register, read, ALU, branch decision
 //DEcode.sv ports except instr[31:0]. instr fetches from fecth stage
