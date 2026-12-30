@@ -16,6 +16,15 @@ void Vforward_tb___024root__ctor(Vforward_tb___024root* vlSelf, Vforward_tb__Sym
     VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_7);
     VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_9);
     VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_11);
+    VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_13);
+    VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_15);
+    VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_17);
+    VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_19);
+    VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_21);
+    VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_23);
+    VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_25);
+    VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_27);
+    VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_29);
     VL_INPLACE_CONSTRUCT(vlSelf->__Vnontrivs.__VdlySched, *vlSelf->vlSymsp->_vm_contextp__);
     // Reset structure values
     Vforward_tb___024root___ctor_var_reset(vlSelf);
@@ -28,6 +37,15 @@ Vforward_tb___024root::Vforward_tb___024root(Vforward_tb__Syms* symsp, const cha
 void Vforward_tb___024root__dtor(Vforward_tb___024root* vlSelf) {
     // Destroy members
     VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__VdlySched);
+    VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_29);
+    VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_27);
+    VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_25);
+    VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_23);
+    VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_21);
+    VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_19);
+    VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_17);
+    VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_15);
+    VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_13);
     VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_11);
     VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_9);
     VL_INPLACE_DESTRUCT(vlSelf->__Vnontrivs.__Vtask_forward_tb__DOT__result__what_7);

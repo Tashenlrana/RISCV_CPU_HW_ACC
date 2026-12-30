@@ -16,12 +16,17 @@ class alignas(VL_CACHE_LINE_BYTES) Vforward_tb___024root final {
 
     // TRIVIALLY CONSTRUCTIBLE STATE
     ::CData/*0:0*/ forward_tb__DOT__w_we;
+    ::CData/*0:0*/ forward_tb__DOT__m_we;
     ::CData/*4:0*/ forward_tb__DOT__w_rd;
+    ::CData/*4:0*/ forward_tb__DOT__m_rd;
     ::CData/*4:0*/ forward_tb__DOT__rs1;
     ::CData/*4:0*/ forward_tb__DOT__rs2;
-    ::CData/*0:0*/ forward_tb__DOT__dut__DOT__fwd1;
-    ::CData/*0:0*/ forward_tb__DOT__dut__DOT__fwd2;
-    ::CData/*0:0*/ __Vdfg_Regularize_8;
+    ::CData/*0:0*/ forward_tb__DOT__dut__DOT__fwd1_m;
+    ::CData/*0:0*/ forward_tb__DOT__dut__DOT__fwd1_w;
+    ::CData/*0:0*/ forward_tb__DOT__dut__DOT__fwd2_m;
+    ::CData/*0:0*/ forward_tb__DOT__dut__DOT__fwd2_w;
+    ::CData/*0:0*/ __Vdfg_Regularize_18;
+    ::CData/*0:0*/ __Vdfg_Regularize_19;
     ::IData/*31:0*/ forward_tb__DOT__errors;
     ::IData/*31:0*/ forward_tb__DOT__checks;
     ::IData/*31:0*/ __Vi;
@@ -41,6 +46,15 @@ class alignas(VL_CACHE_LINE_BYTES) Vforward_tb___024root final {
             ::std::string __Vtask_forward_tb__DOT__result__what_7;
             ::std::string __Vtask_forward_tb__DOT__result__what_9;
             ::std::string __Vtask_forward_tb__DOT__result__what_11;
+            ::std::string __Vtask_forward_tb__DOT__result__what_13;
+            ::std::string __Vtask_forward_tb__DOT__result__what_15;
+            ::std::string __Vtask_forward_tb__DOT__result__what_17;
+            ::std::string __Vtask_forward_tb__DOT__result__what_19;
+            ::std::string __Vtask_forward_tb__DOT__result__what_21;
+            ::std::string __Vtask_forward_tb__DOT__result__what_23;
+            ::std::string __Vtask_forward_tb__DOT__result__what_25;
+            ::std::string __Vtask_forward_tb__DOT__result__what_27;
+            ::std::string __Vtask_forward_tb__DOT__result__what_29;
             ::VlDelayScheduler __VdlySched;
         } __Vnontrivs;
     };

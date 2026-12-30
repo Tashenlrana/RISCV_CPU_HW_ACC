@@ -79,17 +79,34 @@ bool Vforward_tb___024root___eval_act(Vforward_tb___024root* vlSelf) {
             if ((((1ULL & vlSelfRef.__VactTriggered[0U])) != 0ULL)) {
                 {
                     // Inlined CFunc: _act_comb__TOP__0
-                    vlSelfRef.__Vdfg_Regularize_8 = 
-                        ((::IData)(vlSelfRef.forward_tb__DOT__w_we) 
-                         & (0U != (::IData)(vlSelfRef.forward_tb__DOT__w_rd)));
-                    vlSelfRef.forward_tb__DOT__dut__DOT__fwd1 
-                        = (((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                    vlSelfRef.__Vdfg_Regularize_19 
+                        = ((::IData)(vlSelfRef.forward_tb__DOT__w_we) 
+                           & (0U != (::IData)(vlSelfRef.forward_tb__DOT__w_rd)));
+                    vlSelfRef.__Vdfg_Regularize_18 
+                        = ((::IData)(vlSelfRef.forward_tb__DOT__m_we) 
+                           & (0U != (::IData)(vlSelfRef.forward_tb__DOT__m_rd)));
+                    vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m 
+                        = (((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
                             == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
-                           & (::IData)(vlSelfRef.__Vdfg_Regularize_8));
-                    vlSelfRef.forward_tb__DOT__dut__DOT__fwd2 
-                        = (((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                           & (::IData)(vlSelfRef.__Vdfg_Regularize_18));
+                    vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m 
+                        = (((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
                             == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
-                           & (::IData)(vlSelfRef.__Vdfg_Regularize_8));
+                           & (::IData)(vlSelfRef.__Vdfg_Regularize_18));
+                    vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w 
+                        = ((~ (((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
+                                == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
+                               & (::IData)(vlSelfRef.__Vdfg_Regularize_18))) 
+                           & (((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                               == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
+                              & (::IData)(vlSelfRef.__Vdfg_Regularize_19)));
+                    vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w 
+                        = ((~ (((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
+                                == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
+                               & (::IData)(vlSelfRef.__Vdfg_Regularize_18))) 
+                           & (((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                               == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
+                              & (::IData)(vlSelfRef.__Vdfg_Regularize_19)));
                 }
             }
         }
@@ -127,17 +144,34 @@ bool Vforward_tb___024root___eval_nba(Vforward_tb___024root* vlSelf) {
             if ((((1ULL & vlSelfRef.__VnbaTriggered[0U])) != 0ULL)) {
                 {
                     // Inlined CFunc: _act_comb__TOP__0
-                    vlSelfRef.__Vdfg_Regularize_8 = 
-                        ((::IData)(vlSelfRef.forward_tb__DOT__w_we) 
-                         & (0U != (::IData)(vlSelfRef.forward_tb__DOT__w_rd)));
-                    vlSelfRef.forward_tb__DOT__dut__DOT__fwd1 
-                        = (((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                    vlSelfRef.__Vdfg_Regularize_19 
+                        = ((::IData)(vlSelfRef.forward_tb__DOT__w_we) 
+                           & (0U != (::IData)(vlSelfRef.forward_tb__DOT__w_rd)));
+                    vlSelfRef.__Vdfg_Regularize_18 
+                        = ((::IData)(vlSelfRef.forward_tb__DOT__m_we) 
+                           & (0U != (::IData)(vlSelfRef.forward_tb__DOT__m_rd)));
+                    vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m 
+                        = (((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
                             == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
-                           & (::IData)(vlSelfRef.__Vdfg_Regularize_8));
-                    vlSelfRef.forward_tb__DOT__dut__DOT__fwd2 
-                        = (((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                           & (::IData)(vlSelfRef.__Vdfg_Regularize_18));
+                    vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m 
+                        = (((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
                             == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
-                           & (::IData)(vlSelfRef.__Vdfg_Regularize_8));
+                           & (::IData)(vlSelfRef.__Vdfg_Regularize_18));
+                    vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w 
+                        = ((~ (((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
+                                == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
+                               & (::IData)(vlSelfRef.__Vdfg_Regularize_18))) 
+                           & (((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                               == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
+                              & (::IData)(vlSelfRef.__Vdfg_Regularize_19)));
+                    vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w 
+                        = ((~ (((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
+                                == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
+                               & (::IData)(vlSelfRef.__Vdfg_Regularize_18))) 
+                           & (((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                               == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
+                              & (::IData)(vlSelfRef.__Vdfg_Regularize_19)));
                 }
             }
         }
@@ -185,22 +219,46 @@ VlCoroutine Vforward_tb___024root___eval_initial__TOP__Vtiming__0(Vforward_tb___
     __Vtask_forward_tb__DOT__result__ok_8 = 0;
     ::CData/*0:0*/ __Vtask_forward_tb__DOT__result__ok_10;
     __Vtask_forward_tb__DOT__result__ok_10 = 0;
+    ::CData/*0:0*/ __Vtask_forward_tb__DOT__result__ok_12;
+    __Vtask_forward_tb__DOT__result__ok_12 = 0;
+    ::CData/*0:0*/ __Vtask_forward_tb__DOT__result__ok_14;
+    __Vtask_forward_tb__DOT__result__ok_14 = 0;
+    ::CData/*0:0*/ __Vtask_forward_tb__DOT__result__ok_16;
+    __Vtask_forward_tb__DOT__result__ok_16 = 0;
+    ::CData/*0:0*/ __Vtask_forward_tb__DOT__result__ok_18;
+    __Vtask_forward_tb__DOT__result__ok_18 = 0;
+    ::CData/*0:0*/ __Vtask_forward_tb__DOT__result__ok_20;
+    __Vtask_forward_tb__DOT__result__ok_20 = 0;
+    ::CData/*0:0*/ __Vtask_forward_tb__DOT__result__ok_22;
+    __Vtask_forward_tb__DOT__result__ok_22 = 0;
+    ::CData/*0:0*/ __Vtask_forward_tb__DOT__result__ok_24;
+    __Vtask_forward_tb__DOT__result__ok_24 = 0;
+    ::CData/*0:0*/ __Vtask_forward_tb__DOT__result__ok_26;
+    __Vtask_forward_tb__DOT__result__ok_26 = 0;
+    ::CData/*0:0*/ __Vtask_forward_tb__DOT__result__ok_28;
+    __Vtask_forward_tb__DOT__result__ok_28 = 0;
     // Body
     vlSelfRef.forward_tb__DOT__w_we = 1U;
+    vlSelfRef.forward_tb__DOT__m_we = 1U;
     vlSelfRef.forward_tb__DOT__w_rd = 5U;
+    vlSelfRef.forward_tb__DOT__m_rd = 5U;
     vlSelfRef.forward_tb__DOT__rs1 = 5U;
     vlSelfRef.forward_tb__DOT__rs2 = 6U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
                                                      "forward_tb.sv", 
-                                                     19);
+                                                     20);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_1
-                  ,"W writes x5, X reads x5 as rs1: fwd1=%0d fwd2=%0d, want 1 0",2
-                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1
-                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2));
-    __Vtask_forward_tb__DOT__result__ok_0 = ((::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1) 
-                                             & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2)));
+                  ,"WB writes x5, MEM writes x5, ID reads x5 as rs1, Enables FWD1_M path only: fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want 1 0 0 0 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_0 = ((((::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m) 
+                                               & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w))) 
+                                              & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m))) 
+                                             & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w)));
     vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
                                          + vlSelfRef.forward_tb__DOT__checks);
     if (__Vtask_forward_tb__DOT__result__ok_0) {
@@ -211,20 +269,26 @@ VlCoroutine Vforward_tb___024root___eval_initial__TOP__Vtiming__0(Vforward_tb___
         VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_1));
     }
     vlSelfRef.forward_tb__DOT__w_we = 1U;
+    vlSelfRef.forward_tb__DOT__m_we = 1U;
     vlSelfRef.forward_tb__DOT__w_rd = 5U;
+    vlSelfRef.forward_tb__DOT__m_rd = 5U;
     vlSelfRef.forward_tb__DOT__rs1 = 6U;
     vlSelfRef.forward_tb__DOT__rs2 = 5U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
                                                      "forward_tb.sv", 
-                                                     21);
+                                                     23);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_3
-                  ,"W writes x5, X reads x5 as rs2: fwd1=%0d fwd2=%0d, want 0 1",2
-                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1
-                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2));
-    __Vtask_forward_tb__DOT__result__ok_2 = ((~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1)) 
-                                             & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2));
+                  ,"WB writes x5, MEM writes x5, ID reads x5 as rs2, Enables FWD2_M path only: fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want 0 0 1 0 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_2 = ((((~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m)) 
+                                               & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w))) 
+                                              & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m)) 
+                                             & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w)));
     vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
                                          + vlSelfRef.forward_tb__DOT__checks);
     if (__Vtask_forward_tb__DOT__result__ok_2) {
@@ -235,20 +299,26 @@ VlCoroutine Vforward_tb___024root___eval_initial__TOP__Vtiming__0(Vforward_tb___
         VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_3));
     }
     vlSelfRef.forward_tb__DOT__w_we = 1U;
-    vlSelfRef.forward_tb__DOT__w_rd = 5U;
-    vlSelfRef.forward_tb__DOT__rs1 = 5U;
-    vlSelfRef.forward_tb__DOT__rs2 = 5U;
+    vlSelfRef.forward_tb__DOT__m_we = 1U;
+    vlSelfRef.forward_tb__DOT__w_rd = 6U;
+    vlSelfRef.forward_tb__DOT__m_rd = 5U;
+    vlSelfRef.forward_tb__DOT__rs1 = 6U;
+    vlSelfRef.forward_tb__DOT__rs2 = 4U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
                                                      "forward_tb.sv", 
-                                                     23);
+                                                     26);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_5
-                  ,"both operands are x5: fwd1=%0d fwd2=%0d, want 1 1",2
-                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1
-                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2));
-    __Vtask_forward_tb__DOT__result__ok_4 = ((::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1) 
-                                             & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2));
+                  ,"WB writes x6, MEM writes x5, ID reads x6 as rs1, Enables FWD1_W path only: fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want 0 1 0 0 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_4 = ((((~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m)) 
+                                               & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)) 
+                                              & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m))) 
+                                             & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w)));
     vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
                                          + vlSelfRef.forward_tb__DOT__checks);
     if (__Vtask_forward_tb__DOT__result__ok_4) {
@@ -259,21 +329,26 @@ VlCoroutine Vforward_tb___024root___eval_initial__TOP__Vtiming__0(Vforward_tb___
         VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_5));
     }
     vlSelfRef.forward_tb__DOT__w_we = 1U;
-    vlSelfRef.forward_tb__DOT__w_rd = 5U;
-    vlSelfRef.forward_tb__DOT__rs1 = 6U;
-    vlSelfRef.forward_tb__DOT__rs2 = 7U;
+    vlSelfRef.forward_tb__DOT__m_we = 1U;
+    vlSelfRef.forward_tb__DOT__w_rd = 6U;
+    vlSelfRef.forward_tb__DOT__m_rd = 5U;
+    vlSelfRef.forward_tb__DOT__rs1 = 4U;
+    vlSelfRef.forward_tb__DOT__rs2 = 6U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
                                                      "forward_tb.sv", 
-                                                     25);
+                                                     29);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_7
-                  ,"no match: fwd1=%0d fwd2=%0d, want 0 0",2
-                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1
-                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2));
-    __Vtask_forward_tb__DOT__result__ok_6 = (1U & (
-                                                   (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1)) 
-                                                   & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2))));
+                  ,"WB writes x6, MEM writes x5, ID reads x6 as rs2 , Enables  FWD2_W path : fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want 0 0 0 1 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_6 = ((((~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m)) 
+                                               & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w))) 
+                                              & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m))) 
+                                             & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
     vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
                                          + vlSelfRef.forward_tb__DOT__checks);
     if (__Vtask_forward_tb__DOT__result__ok_6) {
@@ -283,22 +358,27 @@ VlCoroutine Vforward_tb___024root___eval_initial__TOP__Vtiming__0(Vforward_tb___
                                              + vlSelfRef.forward_tb__DOT__errors);
         VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_7));
     }
-    vlSelfRef.forward_tb__DOT__w_we = 0U;
+    vlSelfRef.forward_tb__DOT__w_we = 1U;
+    vlSelfRef.forward_tb__DOT__m_we = 1U;
     vlSelfRef.forward_tb__DOT__w_rd = 5U;
+    vlSelfRef.forward_tb__DOT__m_rd = 5U;
     vlSelfRef.forward_tb__DOT__rs1 = 5U;
     vlSelfRef.forward_tb__DOT__rs2 = 5U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
                                                      "forward_tb.sv", 
-                                                     27);
+                                                     32);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_9
-                  ,"W writes nothing (we = 0): fwd1=%0d fwd2=%0d, want 0 0",2
-                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1
-                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2));
-    __Vtask_forward_tb__DOT__result__ok_8 = (1U & (
-                                                   (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1)) 
-                                                   & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2))));
+                  ,"WB writes x5, MEM writes x5, ID reads x5 as rs1 and rs2, Enables both FWD1_M path and FWD2_M only: fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want 1 0 1 0 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_8 = ((((::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m) 
+                                               & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w))) 
+                                              & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m)) 
+                                             & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w)));
     vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
                                          + vlSelfRef.forward_tb__DOT__checks);
     if (__Vtask_forward_tb__DOT__result__ok_8) {
@@ -309,21 +389,26 @@ VlCoroutine Vforward_tb___024root___eval_initial__TOP__Vtiming__0(Vforward_tb___
         VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_9));
     }
     vlSelfRef.forward_tb__DOT__w_we = 1U;
-    vlSelfRef.forward_tb__DOT__w_rd = 0U;
-    vlSelfRef.forward_tb__DOT__rs1 = 0U;
-    vlSelfRef.forward_tb__DOT__rs2 = 0U;
+    vlSelfRef.forward_tb__DOT__m_we = 1U;
+    vlSelfRef.forward_tb__DOT__w_rd = 5U;
+    vlSelfRef.forward_tb__DOT__m_rd = 4U;
+    vlSelfRef.forward_tb__DOT__rs1 = 5U;
+    vlSelfRef.forward_tb__DOT__rs2 = 5U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
                                                      nullptr, 
                                                      "forward_tb.sv", 
-                                                     29);
+                                                     35);
     vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_11
-                  ,"W writes x0: never forward: fwd1=%0d fwd2=%0d, want 0 0",2
-                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1
-                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2));
-    __Vtask_forward_tb__DOT__result__ok_10 = (1U & 
-                                              ((~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1)) 
-                                               & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2))));
+                  ,"WB writes x5, MEM writes x4, ID reads x5 as rs1 and rs2, Enables both FWD1_W path and FWD2_W only: fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want 0 1 0 1 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_10 = ((((~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m)) 
+                                                & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)) 
+                                               & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m))) 
+                                              & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
     vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
                                          + vlSelfRef.forward_tb__DOT__checks);
     if (__Vtask_forward_tb__DOT__result__ok_10) {
@@ -333,6 +418,278 @@ VlCoroutine Vforward_tb___024root___eval_initial__TOP__Vtiming__0(Vforward_tb___
                                              + vlSelfRef.forward_tb__DOT__errors);
         VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_11));
     }
+    vlSelfRef.forward_tb__DOT__w_we = 1U;
+    vlSelfRef.forward_tb__DOT__m_we = 1U;
+    vlSelfRef.forward_tb__DOT__w_rd = 5U;
+    vlSelfRef.forward_tb__DOT__m_rd = 4U;
+    vlSelfRef.forward_tb__DOT__rs1 = 4U;
+    vlSelfRef.forward_tb__DOT__rs2 = 5U;
+    co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
+                                                     nullptr, 
+                                                     "forward_tb.sv", 
+                                                     38);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
+    VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_13
+                  ,"WB writes x5, MEM writes x4, ID reads x4 as rs1 and x5 as rs2, Enables  FWD1_M and FWD2_W paths : fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want 1 0 0 1 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_12 = ((((::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m) 
+                                                & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w))) 
+                                               & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m))) 
+                                              & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
+                                         + vlSelfRef.forward_tb__DOT__checks);
+    if (__Vtask_forward_tb__DOT__result__ok_12) {
+        VL_WRITEF_NX("  ok    %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_13));
+    } else {
+        vlSelfRef.forward_tb__DOT__errors = ((::IData)(1U) 
+                                             + vlSelfRef.forward_tb__DOT__errors);
+        VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_13));
+    }
+    vlSelfRef.forward_tb__DOT__w_we = 1U;
+    vlSelfRef.forward_tb__DOT__m_we = 1U;
+    vlSelfRef.forward_tb__DOT__w_rd = 4U;
+    vlSelfRef.forward_tb__DOT__m_rd = 5U;
+    vlSelfRef.forward_tb__DOT__rs1 = 4U;
+    vlSelfRef.forward_tb__DOT__rs2 = 5U;
+    co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
+                                                     nullptr, 
+                                                     "forward_tb.sv", 
+                                                     41);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
+    VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_15
+                  ,"WB writes x4, MEM writes x5, ID reads x4 as rs1 and x5 as rs2, Enables  FWD1_W and FWD2_M paths : fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want  0 1 1 0 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_14 = ((((~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m)) 
+                                                & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)) 
+                                               & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m)) 
+                                              & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w)));
+    vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
+                                         + vlSelfRef.forward_tb__DOT__checks);
+    if (__Vtask_forward_tb__DOT__result__ok_14) {
+        VL_WRITEF_NX("  ok    %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_15));
+    } else {
+        vlSelfRef.forward_tb__DOT__errors = ((::IData)(1U) 
+                                             + vlSelfRef.forward_tb__DOT__errors);
+        VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_15));
+    }
+    vlSelfRef.forward_tb__DOT__w_we = 1U;
+    vlSelfRef.forward_tb__DOT__m_we = 1U;
+    vlSelfRef.forward_tb__DOT__w_rd = 6U;
+    vlSelfRef.forward_tb__DOT__m_rd = 7U;
+    vlSelfRef.forward_tb__DOT__rs1 = 4U;
+    vlSelfRef.forward_tb__DOT__rs2 = 5U;
+    co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
+                                                     nullptr, 
+                                                     "forward_tb.sv", 
+                                                     44);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
+    VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_17
+                  ,"WB writes x6, MEM writes x7, ID reads x4 as rs1 and rs2 as x5, Enables none: fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want 0 0 0 0 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_16 = (1U & 
+                                              ((((~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m)) 
+                                                 & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w))) 
+                                                & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m))) 
+                                               & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w))));
+    vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
+                                         + vlSelfRef.forward_tb__DOT__checks);
+    if (__Vtask_forward_tb__DOT__result__ok_16) {
+        VL_WRITEF_NX("  ok    %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_17));
+    } else {
+        vlSelfRef.forward_tb__DOT__errors = ((::IData)(1U) 
+                                             + vlSelfRef.forward_tb__DOT__errors);
+        VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_17));
+    }
+    vlSelfRef.forward_tb__DOT__w_we = 0U;
+    vlSelfRef.forward_tb__DOT__m_we = 1U;
+    vlSelfRef.forward_tb__DOT__w_rd = 4U;
+    vlSelfRef.forward_tb__DOT__m_rd = 5U;
+    vlSelfRef.forward_tb__DOT__rs1 = 4U;
+    vlSelfRef.forward_tb__DOT__rs2 = 5U;
+    co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
+                                                     nullptr, 
+                                                     "forward_tb.sv", 
+                                                     47);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
+    VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_19
+                  ,"WB does not write x4, MEM writes x5, ID reads x4 as rs1 and x5 as rs2, Enables  FWD2_M only : fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want  0 0 1 0 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_18 = ((((~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m)) 
+                                                & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w))) 
+                                               & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m)) 
+                                              & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w)));
+    vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
+                                         + vlSelfRef.forward_tb__DOT__checks);
+    if (__Vtask_forward_tb__DOT__result__ok_18) {
+        VL_WRITEF_NX("  ok    %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_19));
+    } else {
+        vlSelfRef.forward_tb__DOT__errors = ((::IData)(1U) 
+                                             + vlSelfRef.forward_tb__DOT__errors);
+        VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_19));
+    }
+    vlSelfRef.forward_tb__DOT__w_we = 1U;
+    vlSelfRef.forward_tb__DOT__m_we = 0U;
+    vlSelfRef.forward_tb__DOT__w_rd = 4U;
+    vlSelfRef.forward_tb__DOT__m_rd = 5U;
+    vlSelfRef.forward_tb__DOT__rs1 = 4U;
+    vlSelfRef.forward_tb__DOT__rs2 = 5U;
+    co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
+                                                     nullptr, 
+                                                     "forward_tb.sv", 
+                                                     50);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
+    VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_21
+                  ,"WB  writes x4, MEM does not write x5, ID reads x4 as rs1 and x5 as rs2, Enables  FWD1_W only : fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want  0 1 0 0 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_20 = ((((~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m)) 
+                                                & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)) 
+                                               & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m))) 
+                                              & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w)));
+    vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
+                                         + vlSelfRef.forward_tb__DOT__checks);
+    if (__Vtask_forward_tb__DOT__result__ok_20) {
+        VL_WRITEF_NX("  ok    %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_21));
+    } else {
+        vlSelfRef.forward_tb__DOT__errors = ((::IData)(1U) 
+                                             + vlSelfRef.forward_tb__DOT__errors);
+        VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_21));
+    }
+    vlSelfRef.forward_tb__DOT__w_we = 0U;
+    vlSelfRef.forward_tb__DOT__m_we = 0U;
+    vlSelfRef.forward_tb__DOT__w_rd = 4U;
+    vlSelfRef.forward_tb__DOT__m_rd = 5U;
+    vlSelfRef.forward_tb__DOT__rs1 = 4U;
+    vlSelfRef.forward_tb__DOT__rs2 = 5U;
+    co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
+                                                     nullptr, 
+                                                     "forward_tb.sv", 
+                                                     53);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
+    VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_23
+                  ,"WB does not  writes x4, MEM does not write x5, ID reads x4 as rs1 and x5 as rs2, Enables  nothing: fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want  0 0 0 0 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_22 = (1U & 
+                                              ((((~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m)) 
+                                                 & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w))) 
+                                                & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m))) 
+                                               & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w))));
+    vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
+                                         + vlSelfRef.forward_tb__DOT__checks);
+    if (__Vtask_forward_tb__DOT__result__ok_22) {
+        VL_WRITEF_NX("  ok    %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_23));
+    } else {
+        vlSelfRef.forward_tb__DOT__errors = ((::IData)(1U) 
+                                             + vlSelfRef.forward_tb__DOT__errors);
+        VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_23));
+    }
+    vlSelfRef.forward_tb__DOT__w_we = 0U;
+    vlSelfRef.forward_tb__DOT__m_we = 1U;
+    vlSelfRef.forward_tb__DOT__w_rd = 4U;
+    vlSelfRef.forward_tb__DOT__m_rd = 6U;
+    vlSelfRef.forward_tb__DOT__rs1 = 6U;
+    vlSelfRef.forward_tb__DOT__rs2 = 5U;
+    co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
+                                                     nullptr, 
+                                                     "forward_tb.sv", 
+                                                     58);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
+    VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_25
+                  ,"WB does not write x4, MEM writes x6, ID reads x6 as rs1 and x5 as rs2, Enables  FWD1_M only : fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want  1 0 0 0 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_24 = ((((::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m) 
+                                                & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w))) 
+                                               & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m))) 
+                                              & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w)));
+    vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
+                                         + vlSelfRef.forward_tb__DOT__checks);
+    if (__Vtask_forward_tb__DOT__result__ok_24) {
+        VL_WRITEF_NX("  ok    %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_25));
+    } else {
+        vlSelfRef.forward_tb__DOT__errors = ((::IData)(1U) 
+                                             + vlSelfRef.forward_tb__DOT__errors);
+        VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_25));
+    }
+    vlSelfRef.forward_tb__DOT__w_we = 1U;
+    vlSelfRef.forward_tb__DOT__m_we = 0U;
+    vlSelfRef.forward_tb__DOT__w_rd = 4U;
+    vlSelfRef.forward_tb__DOT__m_rd = 5U;
+    vlSelfRef.forward_tb__DOT__rs1 = 4U;
+    vlSelfRef.forward_tb__DOT__rs2 = 4U;
+    co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
+                                                     nullptr, 
+                                                     "forward_tb.sv", 
+                                                     61);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
+    VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_27
+                  ,"WB  writes x4, MEM does not write x5, ID reads x4 as rs1 and  rs2, Enables  FWD1_W and FWD2_W only : fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want  0 1 0 1 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_26 = ((((~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m)) 
+                                                & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)) 
+                                               & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m))) 
+                                              & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
+                                         + vlSelfRef.forward_tb__DOT__checks);
+    if (__Vtask_forward_tb__DOT__result__ok_26) {
+        VL_WRITEF_NX("  ok    %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_27));
+    } else {
+        vlSelfRef.forward_tb__DOT__errors = ((::IData)(1U) 
+                                             + vlSelfRef.forward_tb__DOT__errors);
+        VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_27));
+    }
+    vlSelfRef.forward_tb__DOT__w_we = 0U;
+    vlSelfRef.forward_tb__DOT__m_we = 1U;
+    vlSelfRef.forward_tb__DOT__w_rd = 4U;
+    vlSelfRef.forward_tb__DOT__m_rd = 5U;
+    vlSelfRef.forward_tb__DOT__rs1 = 5U;
+    vlSelfRef.forward_tb__DOT__rs2 = 5U;
+    co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(1ULL, 
+                                                     nullptr, 
+                                                     "forward_tb.sv", 
+                                                     65);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
+    VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_29
+                  ,"WB does not  writes x4, MEM  writes x5, ID reads x5 as rs1 and  rs2, Enables FWD1_M and FWD2_M only: fwd1_m=%0d fwd1_w=%0d  fwd2_m=%0d fwd2_w=%0d  , want  1 0 1 0 ",4
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w)
+                  , '#',1,vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m
+                  , '#',1,(::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w));
+    __Vtask_forward_tb__DOT__result__ok_28 = ((((::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_m) 
+                                                & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd1_w))) 
+                                               & (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_m)) 
+                                              & (~ (::IData)(vlSelfRef.forward_tb__DOT__dut__DOT__fwd2_w)));
+    vlSelfRef.forward_tb__DOT__checks = ((::IData)(1U) 
+                                         + vlSelfRef.forward_tb__DOT__checks);
+    if (__Vtask_forward_tb__DOT__result__ok_28) {
+        VL_WRITEF_NX("  ok    %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_29));
+    } else {
+        vlSelfRef.forward_tb__DOT__errors = ((::IData)(1U) 
+                                             + vlSelfRef.forward_tb__DOT__errors);
+        VL_WRITEF_NX("  FAIL  %s\n",1, 'S',&(vlSelfRef.__Vnontrivs.__Vtask_forward_tb__DOT__result__what_29));
+    }
     if ((0U == vlSelfRef.forward_tb__DOT__errors)) {
         VL_WRITEF_NX("Forward: PASS (%0d checks)\n",1
                      , '~',32,vlSelfRef.forward_tb__DOT__checks);
@@ -341,7 +698,7 @@ VlCoroutine Vforward_tb___024root___eval_initial__TOP__Vtiming__0(Vforward_tb___
                      , '~',32,vlSelfRef.forward_tb__DOT__errors
                      , '~',32,vlSelfRef.forward_tb__DOT__checks);
     }
-    VL_FINISH_MT("forward_tb.sv", 33, "");
+    VL_FINISH_MT("forward_tb.sv", 72, "");
     vlSelfRef.__VtraceActivity[2U] = 1U;
     co_return;
 }
