@@ -131,8 +131,8 @@ It does no checking. This program never prints, so it never fires here
 
             if (dmem_we && dmem_addr == 32'hF000_0000) begin
             if (ri != 42) fail($sformatf("the program ended after %0d of 42 register writes", ri));
-            if (retired != 68) fail($sformatf("retire was 1 in %0d cycles, but the program completes 68 instructions", retired));
-            if (cycles != 90) fail($sformatf("the program took %0d cycles; the 3-stage pipeline needs 90: cycles = instructions + taken branches and jumps + 2 = 68 + 20 + 2", cycles));
+            if (retired != 67) fail($sformatf("retire was 1 in %0d cycles, expected 67 before the exit store reaches WB", retired));
+            if (cycles != 111) fail($sformatf("the program took %0d cycles; the 5-stage pipeline needs 111: cycles = instructions + taken branches and jumps + 2 = 68 + 40 + 3", cycles));
                 done();
             end
 
