@@ -1,0 +1,31 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 31 06:15:44 2026
+[*]
+[dumpfile] "/home/tashen/Documents/Repo_RISCV/core_ls_tb.vcd"
+[dumpfile_mtime] "Thu Dec 31 05:33:59 2026"
+[dumpfile_size] 33481
+[savefile] "/home/tashen/Documents/Repo_RISCV/load_store_pipeline.gtkw"
+[timestart] 0
+[size] 1854 1001
+[pos] -51 -51
+*-5.700000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] core_ls_tb.
+[sst_width] 278
+[signals_width] 150
+[sst_expanded] 1
+[sst_vpaned_height] 297
+@22
+core_ls_tb.u_core.imem_addr[31:0]
+core_ls_tb.u_core.fd_instr[31:0]
+@28
+core_ls_tb.u_core.stall
+core_ls_tb.u_core.dx_valid
+core_ls_tb.u_core.fwd1_w
+core_ls_tb.u_core.fwd2_m
+@29
+core_ls_tb.u_core.fwd2_w
+@28
+core_ls_tb.u_core.fwd1_m
+[pattern_trace] 1
+[pattern_trace] 0
