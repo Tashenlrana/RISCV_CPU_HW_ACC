@@ -1,6 +1,17 @@
 // Load/store pipeline test: load-use stall, forwarding of loaded data, stores.
 // Expected 33 instructions up to the exit store, 8 load-use stalls, 1 taken branch.
 // cycles = 33 instructions + 8 stalls + 2 x 1 taken + 3 = 46
+/*
+Test code
+
+verilator --binary --timing --trace -Wall -Wno-PROCASSINIT -Wno-WIDTHEXPAND -Wno-UNUSEDSIGNAL \
+  -Wno-UNDRIVEN -Wno-SYNCASYNCNET -Wno-DECLFILENAME --top core_ls_tb core.sv core_ls_tb.sv
+
+
+./obj_dir/Vcore_ls_tb
+
+*/
+
 /* verilator lint_off BLKSEQ */
 /* verilator lint_off INITIALDLY */
 module core_ls_tb;
