@@ -669,7 +669,7 @@ logic        take;
 forward u_fwd (
     .w_we (rf_we),     // already includes exmem_valid. w_we is the instruction in WB writes a register.The valid bit matters: an empty pipeline slot (a bubble) never forwards, even if the leftover register contents look like a write.
     .m_we (mem_we),
-    .w_rd (memwb_rd), // the register it writes. Output should be , the destination register held in the X/W register 
+    .w_rd (memwb_rd), // the register it writes. Output should be , the destination register held in the MEM/WB register 
     .m_rd (exmem_rd),
     .rs1  (dx_rs1),//the source fields of the instruction currently in EX.
     .rs2  (dx_rs2),

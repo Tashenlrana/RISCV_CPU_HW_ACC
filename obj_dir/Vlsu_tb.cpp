@@ -2,6 +2,7 @@
 // DESCRIPTION: Verilator output: Model implementation (design independent parts)
 
 #include "Vlsu_tb__pch.h"
+#include "verilated_vcd_c.h"
 
 //============================================================
 // Constructors
@@ -17,6 +18,8 @@ Vlsu_tb::Vlsu_tb(VerilatedContext* _vcontextp__, const char* _vcname__, bool _vc
 {
     // Register model with the context
     contextp()->addModel(this);
+    contextp()->traceBaseModelCbAdd(
+        [this](VerilatedTraceBaseC* tfp, int levels, int options) { traceBaseModel(tfp, levels, options); });
 }
 
 Vlsu_tb::Vlsu_tb(const char* _vcname__)
@@ -66,6 +69,7 @@ void Vlsu_tb::evalBegin() {
     // Debug assertions
     Vlsu_tb___024root___eval_debug_assertions(&(vlSymsp->vlInst.TOP));
 #endif  // VL_DEBUG
+    vlSymsp->__Vm_activity = true;
     vlSymsp->__Vm_deleter.deleteAll();
 }
 
@@ -178,4 +182,43 @@ unsigned Vlsu_tb::threads() const { return 1; }
 void Vlsu_tb::prepareClone() const { contextp()->prepareClone(); }
 void Vlsu_tb::atClone() const {
     contextp()->threadPoolpOnClone();
+}
+std::unique_ptr<VerilatedTraceConfig> Vlsu_tb::traceConfig() const {
+    return std::unique_ptr<VerilatedTraceConfig>{new VerilatedTraceConfig{false}};
+};
+
+//============================================================
+// Trace configuration
+
+void Vlsu_tb___024root__trace_decl_types(VerilatedVcd* tracep);
+
+void Vlsu_tb___024root__trace_init_top(Vlsu_tb___024root* vlSelf, VerilatedVcd* tracep);
+
+VL_ATTR_COLD static void trace_init(void* voidSelf, VerilatedVcd* tracep, uint32_t code) {
+    // Callback from tracep->open()
+    Vlsu_tb___024root* const __restrict vlSelf VL_ATTR_UNUSED = static_cast<Vlsu_tb___024root*>(voidSelf);
+    Vlsu_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    if (!vlSymsp->_vm_contextp__->calcUnusedSigs()) {
+        VL_FATAL_MT(__FILE__, __LINE__, __FILE__,
+            "Turning on wave traces requires Verilated::traceEverOn(true) call before time 0.");
+    }
+    vlSymsp->__Vm_baseCode = code;
+    tracep->pushPrefix(vlSymsp->name(), VerilatedTracePrefixType::SCOPE_MODULE);
+    Vlsu_tb___024root__trace_decl_types(tracep);
+    Vlsu_tb___024root__trace_init_top(vlSelf, tracep);
+    tracep->popPrefix();
+}
+
+VL_ATTR_COLD void Vlsu_tb___024root__trace_register(Vlsu_tb___024root* vlSelf, VerilatedVcd* tracep);
+
+VL_ATTR_COLD void Vlsu_tb::traceBaseModel(VerilatedTraceBaseC* tfp, int levels, int options) {
+    (void)levels; (void)options;
+    VerilatedVcdC* const stfp = dynamic_cast<VerilatedVcdC*>(tfp);
+    if (VL_UNLIKELY(!stfp)) {
+        vl_fatal(__FILE__, __LINE__, __FILE__,"'Vlsu_tb::trace()' called on non-VerilatedVcdC object;"
+            " use --trace-fst with VerilatedFst object, and --trace-vcd with VerilatedVcd object");
+    }
+    stfp->spTrace()->addModel(this);
+    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->vlInst.TOP), name(), false, 17);
+    Vlsu_tb___024root__trace_register(&(vlSymsp->vlInst.TOP), stfp->spTrace());
 }

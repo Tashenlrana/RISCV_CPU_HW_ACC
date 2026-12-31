@@ -108,6 +108,7 @@ Each clock edge with dmem_we = 1,
                                    si + 1, es_a[si], es_m[si], es_d[si], dmem_addr, dmem_wstrb, dmem_wdata & m));
                 si = si + 1; //Move on to the next expected store. Because the check is in order, a missing, extra, reordered or wrong store all show up at the first position where they differ.
             end
+
 /*
 Example: the 2nd store in the program is sb x14, 1(x1) with x14 = 0x55 and x1 = 0x1000.
 
