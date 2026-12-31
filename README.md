@@ -3,6 +3,8 @@
 # RISC-V 32-bit 5-Stage Pipeline Core  ( SystemVerilog, Open-source IC design tools, Python, Linux) 
 =======
 
+# ====== Implementation Flow ===================
+
 # RISC-V 32-bit Single cycle core
 
 •Initially Completed the single-cycle core, operating at 69.5 MHz. Cycles per instruction is 1.
