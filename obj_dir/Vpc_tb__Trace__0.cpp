@@ -32,7 +32,7 @@ void Vpc_tb___024root__trace_chg_0_sub_0(Vpc_tb___024root* vlSelf, VerilatedVcd:
         bufp->chgIData(oldp+5,(vlSelfRef.pc_tb__DOT__target),32);
     }
     bufp->chgIData(oldp+6,(vlSelfRef.pc_tb__DOT__dut__DOT__pc),32);
-    bufp->chgIData(oldp+7,(((::IData)(4U) + vlSelfRef.pc_tb__DOT__dut__DOT__pc)),32);
+    bufp->chgIData(oldp+7,(vlSelfRef.pc_tb__DOT__dut80__DOT__pc),32);
 }
 
 void Vpc_tb___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {

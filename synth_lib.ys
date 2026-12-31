@@ -1,0 +1,9 @@
+read_verilog -sv design.sv
+hierarchy -check -top core
+synth -top core -flatten
+dfflibmap -liberty $::env(LIB)          ;# map flip-flops (incl. async reset) to library cells
+abc -liberty $::env(LIB) -D 10000       ;# map logic; -D = target clock period in ps
+hilomap -hicell <HI_CELL> <PIN> -locell <LO_CELL> <PIN>
+opt_clean -purge
+tee -o stat_lib.txt stat -liberty $::env(LIB)
+write_verilog -noattr netlist_lib.v

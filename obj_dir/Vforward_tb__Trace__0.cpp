@@ -27,16 +27,36 @@ void Vforward_tb___024root__trace_chg_0_sub_0(Vforward_tb___024root* vlSelf, Ver
         bufp->chgIData(oldp+0,(vlSelfRef.forward_tb__DOT__errors),32);
         bufp->chgIData(oldp+1,(vlSelfRef.forward_tb__DOT__checks),32);
         bufp->chgBit(oldp+2,(vlSelfRef.forward_tb__DOT__w_we));
-        bufp->chgCData(oldp+3,(vlSelfRef.forward_tb__DOT__w_rd),5);
-        bufp->chgCData(oldp+4,(vlSelfRef.forward_tb__DOT__rs1),5);
-        bufp->chgCData(oldp+5,(vlSelfRef.forward_tb__DOT__rs2),5);
+        bufp->chgBit(oldp+3,(vlSelfRef.forward_tb__DOT__m_we));
+        bufp->chgCData(oldp+4,(vlSelfRef.forward_tb__DOT__w_rd),5);
+        bufp->chgCData(oldp+5,(vlSelfRef.forward_tb__DOT__m_rd),5);
+        bufp->chgCData(oldp+6,(vlSelfRef.forward_tb__DOT__rs1),5);
+        bufp->chgCData(oldp+7,(vlSelfRef.forward_tb__DOT__rs2),5);
     }
-    bufp->chgBit(oldp+6,((((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+    bufp->chgBit(oldp+8,((((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
                            == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
-                          & (::IData)(vlSelfRef.__Vdfg_Regularize_8))));
-    bufp->chgBit(oldp+7,((((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
-                           == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
-                          & (::IData)(vlSelfRef.__Vdfg_Regularize_8))));
+                          & (::IData)(vlSelfRef.__Vdfg_Regularize_18))));
+    bufp->chgBit(oldp+9,(((~ (((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
+                               == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
+                              & (::IData)(vlSelfRef.__Vdfg_Regularize_18))) 
+                          & (((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                              == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
+                             & (::IData)(vlSelfRef.__Vdfg_Regularize_19)))));
+    bufp->chgBit(oldp+10,((((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
+                            == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
+                           & (::IData)(vlSelfRef.__Vdfg_Regularize_18))));
+    bufp->chgBit(oldp+11,(((~ (((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
+                                == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
+                               & (::IData)(vlSelfRef.__Vdfg_Regularize_18))) 
+                           & (((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                               == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
+                              & (::IData)(vlSelfRef.__Vdfg_Regularize_19)))));
+    bufp->chgBit(oldp+12,((((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                            == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
+                           & (::IData)(vlSelfRef.__Vdfg_Regularize_19))));
+    bufp->chgBit(oldp+13,((((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                            == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
+                           & (::IData)(vlSelfRef.__Vdfg_Regularize_19))));
 }
 
 void Vforward_tb___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {

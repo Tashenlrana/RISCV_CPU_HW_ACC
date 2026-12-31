@@ -23,6 +23,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vpc_tb__Syms final : public VerilatedSyms {
     Vpc_tb* const __Vm_modelp;
     const bool __Vm_isRoot;
     std::string __Vm_topNames[2];
+    bool __Vm_activity = false;  ///< Used by trace routines to determine change occurred
+    uint32_t __Vm_baseCode = 0;  ///< Used by trace routines when tracing multiple models
     VlDeleter __Vm_deleter;
     bool& __Vm_didInit;
 

@@ -1,0 +1,30 @@
+
+6. Printing statistics.
+
+=== core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     6434 wires
+     8176 wire bits
+       95 public wires
+     1748 public wire bits
+       13 ports
+      171 port bits
+     8065 cells
+      149   $_ANDNOT_
+     1397   $_AND_
+       94   $_DFFE_PN0P_
+        3   $_DFFE_PN1P_
+      992   $_DFFE_PP_
+      313   $_DFF_PN0_
+        2   $_DFF_PN1_
+     1358   $_MUX_
+     2727   $_NAND_
+      137   $_NOR_
+       27   $_NOT_
+      300   $_ORNOT_
+      365   $_OR_
+       69   $_XNOR_
+      132   $_XOR_
+

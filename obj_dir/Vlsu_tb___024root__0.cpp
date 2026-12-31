@@ -12,6 +12,7 @@ void Vlsu_tb___024root___eval_initial(Vlsu_tb___024root* vlSelf) {
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
     Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(vlSelf);
+    vlSelfRef.__VtraceActivity[1U] = 1U;
 }
 
 void Vlsu_tb___024root___eval_sample(Vlsu_tb___024root* vlSelf) {
@@ -188,6 +189,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      27);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_1
                   ,"lw  at offset 0: load_data=0x%08x wstrb=%b, want 0x89abcdef 0000",2
                   , '#',32,vlSelfRef.lsu_tb__DOT__dut__DOT__load_data
@@ -210,6 +212,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      32);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_3
                   ,"lb  at offset 0: load_data=0x%08x wstrb=%b, want 0xffffffef 0000",2
                   , '#',32,vlSelfRef.lsu_tb__DOT__dut__DOT__load_data
@@ -232,6 +235,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      34);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_5
                   ,"lb  at offset 1: load_data=0x%08x wstrb=%b, want 0xffffffcd 0000",2
                   , '#',32,vlSelfRef.lsu_tb__DOT__dut__DOT__load_data
@@ -254,6 +258,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      36);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_7
                   ,"lb  at offset 3: load_data=0x%08x wstrb=%b, want 0xffffff89 0000",2
                   , '#',32,vlSelfRef.lsu_tb__DOT__dut__DOT__load_data
@@ -276,6 +281,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      41);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_9
                   ,"lbu at offset 0: load_data=0x%08x wstrb=%b, want 0x000000ef 0000",2
                   , '#',32,vlSelfRef.lsu_tb__DOT__dut__DOT__load_data
@@ -298,6 +304,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      43);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_11
                   ,"lbu at offset 3: load_data=0x%08x wstrb=%b, want 0x00000089 0000",2
                   , '#',32,vlSelfRef.lsu_tb__DOT__dut__DOT__load_data
@@ -320,6 +327,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      48);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_13
                   ,"lh  at offset 0: load_data=0x%08x wstrb=%b, want 0xffffcdef 0000",2
                   , '#',32,vlSelfRef.lsu_tb__DOT__dut__DOT__load_data
@@ -342,6 +350,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      50);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_15
                   ,"lh  at offset 2: load_data=0x%08x wstrb=%b, want 0xffff89ab 0000",2
                   , '#',32,vlSelfRef.lsu_tb__DOT__dut__DOT__load_data
@@ -364,6 +373,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      55);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_17
                   ,"lhu at offset 0: load_data=0x%08x wstrb=%b, want 0x0000cdef 0000",2
                   , '#',32,vlSelfRef.lsu_tb__DOT__dut__DOT__load_data
@@ -386,6 +396,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      57);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_19
                   ,"lhu at offset 2: load_data=0x%08x wstrb=%b, want 0x000089ab 0000",2
                   , '#',32,vlSelfRef.lsu_tb__DOT__dut__DOT__load_data
@@ -410,6 +421,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      70);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_21
                   ,"sb at offset 0: wstrb=%b, enabled lanes of wdata=0x%08x, want 0001 0x00000078",2
                   , '#',4,vlSelfRef.lsu_tb__DOT__dut__DOT__wstrb
@@ -433,6 +445,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      76);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_23
                   ,"sb at offset 1: wstrb=%b, enabled lanes of wdata=0x%08x, want 0010 0x00007800",2
                   , '#',4,vlSelfRef.lsu_tb__DOT__dut__DOT__wstrb
@@ -456,6 +469,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      80);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_25
                   ,"sb at offset 3: wstrb=%b, enabled lanes of wdata=0x%08x, want 1000 0x78000000",2
                   , '#',4,vlSelfRef.lsu_tb__DOT__dut__DOT__wstrb
@@ -479,6 +493,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      91);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_27
                   ,"sh at offset 0: wstrb=%b, enabled lanes of wdata=0x%08x, want 0011 0x00005678",2
                   , '#',4,vlSelfRef.lsu_tb__DOT__dut__DOT__wstrb
@@ -502,6 +517,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      93);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_29
                   ,"sh at offset 2: wstrb=%b, enabled lanes of wdata=0x%08x, want 1100 0x56780000",2
                   , '#',4,vlSelfRef.lsu_tb__DOT__dut__DOT__wstrb
@@ -525,6 +541,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                                                      nullptr, 
                                                      "lsu_tb.sv", 
                                                      100);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_lsu_tb__DOT__result__what_31
                   ,"sw at offset 0: wstrb=%b, enabled lanes of wdata=0x%08x, want 1111 0x12345678",2
                   , '#',4,vlSelfRef.lsu_tb__DOT__dut__DOT__wstrb
@@ -549,6 +566,7 @@ VlCoroutine Vlsu_tb___024root___eval_initial__TOP__Vtiming__0(Vlsu_tb___024root*
                      , '~',32,vlSelfRef.lsu_tb__DOT__checks);
     }
     VL_FINISH_MT("lsu_tb.sv", 104, "");
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     co_return;
 }
 
@@ -586,9 +604,6 @@ void Vlsu_tb___024root___act_comb__TOP__0(Vlsu_tb___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vlsu_tb___024root___act_comb__TOP__0\n"); );
     Vlsu_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
-    // Locals
-    ::IData/*31:0*/ lsu_tb__DOT__dut__DOT__shifted;
-    lsu_tb__DOT__dut__DOT__shifted = 0;
     // Body
     vlSelfRef.lsu_tb__DOT__dut__DOT__wstrb = (0x0000000fU 
                                               & (((0U 
@@ -633,9 +648,10 @@ void Vlsu_tb___024root___act_comb__TOP__0(Vlsu_tb___024root* vlSelf) {
                                                        & vlSelfRef.lsu_tb__DOT__store_data))
                                                     : vlSelfRef.lsu_tb__DOT__store_data))
                                                : vlSelfRef.lsu_tb__DOT__store_data);
-    lsu_tb__DOT__dut__DOT__shifted = (vlSelfRef.lsu_tb__DOT__mem_rdata 
-                                      >> ((::IData)(vlSelfRef.lsu_tb__DOT__byte_off) 
-                                          << 3U));
+    vlSelfRef.lsu_tb__DOT__dut__DOT__shifted = (vlSelfRef.lsu_tb__DOT__mem_rdata 
+                                                >> 
+                                                ((::IData)(vlSelfRef.lsu_tb__DOT__byte_off) 
+                                                 << 3U));
     vlSelfRef.lsu_tb__DOT__dut__DOT__load_data = ((4U 
                                                    & (::IData)(vlSelfRef.lsu_tb__DOT__funct3))
                                                    ? 
@@ -645,13 +661,13 @@ void Vlsu_tb___024root___act_comb__TOP__0(Vlsu_tb___024root* vlSelf) {
                                                                     ((::IData)(vlSelfRef.lsu_tb__DOT__funct3) 
                                                                      >> 1U))))) 
                                                    & ((0x0000ff00U 
-                                                       & (lsu_tb__DOT__dut__DOT__shifted 
+                                                       & (vlSelfRef.lsu_tb__DOT__dut__DOT__shifted 
                                                           & ((- (::IData)(
                                                                           (1U 
                                                                            & (::IData)(vlSelfRef.lsu_tb__DOT__funct3)))) 
                                                              << 8U))) 
                                                       | (0x000000ffU 
-                                                         & lsu_tb__DOT__dut__DOT__shifted)))
+                                                         & vlSelfRef.lsu_tb__DOT__dut__DOT__shifted)))
                                                    : 
                                                   ((2U 
                                                     & (::IData)(vlSelfRef.lsu_tb__DOT__funct3))
@@ -667,20 +683,20 @@ void Vlsu_tb___024root___act_comb__TOP__0(Vlsu_tb___024root* vlSelf) {
                                                       ((0x00ffff00U 
                                                         & ((- (::IData)(
                                                                         (1U 
-                                                                         & (lsu_tb__DOT__dut__DOT__shifted 
+                                                                         & (vlSelfRef.lsu_tb__DOT__dut__DOT__shifted 
                                                                             >> 0x0000000fU)))) 
                                                            << 8U)) 
                                                        | (0x000000ffU 
-                                                          & (lsu_tb__DOT__dut__DOT__shifted 
+                                                          & (vlSelfRef.lsu_tb__DOT__dut__DOT__shifted 
                                                              >> 8U)))
                                                        : 
                                                       (- (::IData)(
                                                                    (1U 
-                                                                    & (lsu_tb__DOT__dut__DOT__shifted 
+                                                                    & (vlSelfRef.lsu_tb__DOT__dut__DOT__shifted 
                                                                        >> 7U))))) 
                                                      << 8U) 
                                                     | (0x000000ffU 
-                                                       & lsu_tb__DOT__dut__DOT__shifted))));
+                                                       & vlSelfRef.lsu_tb__DOT__dut__DOT__shifted))));
 }
 
 void Vlsu_tb___024root___trigger_orInto__act_vec_vec(::VlUnpacked<::QData/*63:0*/, 1> &out, const ::VlUnpacked<::QData/*63:0*/, 1> &in) {

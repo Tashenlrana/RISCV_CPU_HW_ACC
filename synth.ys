@@ -1,0 +1,22 @@
+# ---- 1. read the design (SystemVerilog subset) ----
+read_verilog -sv core.sv
+
+
+ 
+
+
+hierarchy -check -top core
+
+
+
+# ---- 2. generic synthesis: proc, opt, fsm, memory -> flops, techmap ----
+synth -top core -flatten
+
+# ---- 3. map to simple gates (stand-in for a real standard-cell library) ----
+abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX
+opt_clean -purge
+
+# ---- 4. reports and outputs ----
+tee -o stat.txt stat
+check -assert
+write_verilog -noattr netlist.v

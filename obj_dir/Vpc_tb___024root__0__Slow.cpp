@@ -18,6 +18,12 @@ VL_ATTR_COLD void Vpc_tb___024root___eval_static(Vpc_tb___024root* vlSelf) {
         vlSelfRef.pc_tb__DOT__redirect = 0U;
         vlSelfRef.pc_tb__DOT__target = 0U;
     }
+    {
+        // Inlined CFunc: __VtraceActivitySetAll
+        vlSelfRef.__VtraceActivity[0U] = 1U;
+        vlSelfRef.__VtraceActivity[1U] = 1U;
+        vlSelfRef.__VtraceActivity[2U] = 1U;
+    }
     vlSelfRef.__Vtrigprevexpr___TOP__pc_tb__DOT__clk__0 = 0U;
     vlSelfRef.__Vtrigprevexpr___TOP__pc_tb__DOT__rst_n__0 = 0U;
     do {
@@ -200,4 +206,6 @@ VL_ATTR_COLD void Vpc_tb___024root___ctor_var_reset(Vpc_tb___024root* vlSelf) {
     vlSelf->__VnbaTriggered[0] = 0;
     VL_UNPACKED_FILL(vlSelf->__VnbaTriggered.data(), sizeof(vlSelf->__VnbaTriggered[0]), 1);
     vlSelf->__Vi = 0;
+    vlSelf->__VtraceActivity[0] = 0;
+    VL_UNPACKED_FILL(vlSelf->__VtraceActivity.data(), sizeof(vlSelf->__VtraceActivity[0]), 3);
 }

@@ -25,12 +25,14 @@ class alignas(VL_CACHE_LINE_BYTES) Vlsu_tb___024root final {
     ::IData/*31:0*/ lsu_tb__DOT__mem_rdata;
     ::IData/*31:0*/ lsu_tb__DOT__dut__DOT__wdata;
     ::IData/*31:0*/ lsu_tb__DOT__dut__DOT__load_data;
+    ::IData/*31:0*/ lsu_tb__DOT__dut__DOT__shifted;
     ::IData/*31:0*/ __Vi;
     ::VlUnpacked<::QData/*63:0*/, 1> __VstlTriggered;
     ::VlUnpacked<::QData/*63:0*/, 1> __VicoTriggered;
     ::VlUnpacked<::QData/*63:0*/, 1> __VactTriggered;
     ::VlUnpacked<::QData/*63:0*/, 1> __VactTriggeredAcc;
     ::VlUnpacked<::QData/*63:0*/, 1> __VnbaTriggered;
+    ::VlUnpacked<::CData/*0:0*/, 3> __VtraceActivity;
 
     // NOT TRIVIALLY CONSTRUCTIBLE STATE
     union {

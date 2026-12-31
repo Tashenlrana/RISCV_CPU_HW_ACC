@@ -12,6 +12,7 @@ void Vpc_tb___024root___eval_initial(Vpc_tb___024root* vlSelf) {
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
     Vpc_tb___024root___eval_initial__TOP__Vtiming__0(vlSelf);
+    vlSelfRef.__VtraceActivity[1U] = 1U;
 }
 
 void Vpc_tb___024root___eval_sample(Vpc_tb___024root* vlSelf) {
@@ -198,11 +199,13 @@ VlCoroutine Vpc_tb___024root___eval_initial__TOP__Vtiming__0(Vpc_tb___024root* v
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 0U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_pc_tb__DOT__result__what_1
                   ,"in reset: pc=0x%08x, pc80=pc=0x%08x, want 0x0 and 0x80",2
@@ -224,15 +227,18 @@ VlCoroutine Vpc_tb___024root___eval_initial__TOP__Vtiming__0(Vpc_tb___024root* v
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      28);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 0U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_pc_tb__DOT__result__what_3
                   ,"one-step: pc=0x%08x, want 0x4",1
@@ -250,11 +256,13 @@ VlCoroutine Vpc_tb___024root___eval_initial__TOP__Vtiming__0(Vpc_tb___024root* v
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 0U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_pc_tb__DOT__result__what_5
                   ,"two steps: pc=0x%08x, want 0x8",1
@@ -274,11 +282,13 @@ VlCoroutine Vpc_tb___024root___eval_initial__TOP__Vtiming__0(Vpc_tb___024root* v
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 0U;
     vlSelfRef.pc_tb__DOT__redirect = 0U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_pc_tb__DOT__result__what_7
@@ -298,11 +308,13 @@ VlCoroutine Vpc_tb___024root___eval_initial__TOP__Vtiming__0(Vpc_tb___024root* v
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 0U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_pc_tb__DOT__result__what_9
                   ,"step after the redirects pc =0x%08x, want 0x44",1
@@ -335,6 +347,7 @@ VlCoroutine Vpc_tb___024root___eval_initial__TOP__Vtiming__0(Vpc_tb___024root* v
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      39);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_pc_tb__DOT__result__what_13
                   ,"reset again (no clock edge needed): pc=0x%08x, pc80=0x%08x",2
                   , '#',32,vlSelfRef.pc_tb__DOT__dut__DOT__pc
@@ -357,15 +370,18 @@ VlCoroutine Vpc_tb___024root___eval_initial__TOP__Vtiming__0(Vpc_tb___024root* v
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      43);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 0U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_pc_tb__DOT__result__what_15
                   ,"Reset beats redirect: pc=0x%08x, pc80=0x%08x  want 0x0 and 0x80",2
@@ -387,15 +403,18 @@ VlCoroutine Vpc_tb___024root___eval_initial__TOP__Vtiming__0(Vpc_tb___024root* v
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      47);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 0U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_pc_tb__DOT__result__what_17
                   ,"after release: pc=0x%08x, pc80=0x%08x, want 0xfc",2
@@ -420,15 +439,18 @@ VlCoroutine Vpc_tb___024root___eval_initial__TOP__Vtiming__0(Vpc_tb___024root* v
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      50);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 0U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_pc_tb__DOT__result__what_19
                   ,"Without redirect pc rejects target  pc=0x%08x, pc80=0x%08x",2
@@ -452,11 +474,13 @@ VlCoroutine Vpc_tb___024root___eval_initial__TOP__Vtiming__0(Vpc_tb___024root* v
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 0U;
     vlSelfRef.pc_tb__DOT__redirect = 0U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_pc_tb__DOT__result__what_21
@@ -479,11 +503,13 @@ VlCoroutine Vpc_tb___024root___eval_initial__TOP__Vtiming__0(Vpc_tb___024root* v
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 1U;
     co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                      nullptr, 
                                                      "pc_tb.sv", 
                                                      19);
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     vlSelfRef.pc_tb__DOT__clk = 0U;
     VL_SFORMAT_NX(vlSelfRef.__Vnontrivs.__Vtask_pc_tb__DOT__result__what_23
                   ,"Both pc and pc80 wrap around pc=0x%08x, pc80=0x%08x want 0x0 for both",2
@@ -508,6 +534,7 @@ VlCoroutine Vpc_tb___024root___eval_initial__TOP__Vtiming__0(Vpc_tb___024root* v
                      , '~',32,vlSelfRef.pc_tb__DOT__checks);
     }
     VL_FINISH_MT("pc_tb.sv", 63, "");
+    vlSelfRef.__VtraceActivity[2U] = 1U;
     co_return;
 }
 

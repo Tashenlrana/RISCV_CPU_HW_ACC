@@ -10,10 +10,10 @@ module pc_tb;
  end
  endtask
 
- logic clk= 1'b0, rst_n = 1'b0, redirect = 1'b0;
+ logic clk= 1'b0, rst_n = 1'b0, redirect = 1'b0,  stall = 1'b0;
  logic [31:0] target = 32'd0, pc, pc80;
- pc dut (.clk(clk), .rst_n(rst_n), .redirect(redirect), .target(target), .pc(pc));
- pc #(.RESET_PC(32'h0000_0080)) dut80 (.clk(clk), .rst_n(rst_n), .redirect(redirect), .target(target), .pc(pc80));
+ pc dut (.clk(clk), .rst_n(rst_n), .redirect(redirect), .target(target), .pc(pc) ,.stall(stall));
+ pc #(.RESET_PC(32'h0000_0080)) dut80 (.clk(clk), .rst_n(rst_n), .redirect(redirect), .target(target), .pc(pc80), .stall(stall)) ;
 
 task automatic edge_;
 #5 clk = 1'b1; #5 clk=1'b0;

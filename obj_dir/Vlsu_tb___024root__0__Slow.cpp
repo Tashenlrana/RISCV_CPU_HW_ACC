@@ -15,6 +15,12 @@ VL_ATTR_COLD void Vlsu_tb___024root___eval_static(Vlsu_tb___024root* vlSelf) {
         vlSelfRef.lsu_tb__DOT__checks = 0U;
         vlSelfRef.lsu_tb__DOT__store_data = 0U;
     }
+    {
+        // Inlined CFunc: __VtraceActivitySetAll
+        vlSelfRef.__VtraceActivity[0U] = 1U;
+        vlSelfRef.__VtraceActivity[1U] = 1U;
+        vlSelfRef.__VtraceActivity[2U] = 1U;
+    }
     do {
         vlSelfRef.__VactTriggeredAcc[vlSelfRef.__Vi] 
             = vlSelfRef.__VactTriggered[vlSelfRef.__Vi];
@@ -192,6 +198,7 @@ VL_ATTR_COLD void Vlsu_tb___024root___ctor_var_reset(Vlsu_tb___024root* vlSelf) 
     vlSelf->lsu_tb__DOT__dut__DOT__wstrb = VL_SCOPED_RAND_RESET_I(4, __VscopeHash, 6276037892070808068ull);
     vlSelf->lsu_tb__DOT__dut__DOT__wdata = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 14236517911768263208ull);
     vlSelf->lsu_tb__DOT__dut__DOT__load_data = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 671128330149843531ull);
+    vlSelf->lsu_tb__DOT__dut__DOT__shifted = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 92863014378664270ull);
     vlSelf->__VstlTriggered[0] = 0;
     VL_UNPACKED_FILL(vlSelf->__VstlTriggered.data(), sizeof(vlSelf->__VstlTriggered[0]), 1);
     vlSelf->__VicoTriggered[0] = 0;
@@ -203,4 +210,6 @@ VL_ATTR_COLD void Vlsu_tb___024root___ctor_var_reset(Vlsu_tb___024root* vlSelf) 
     vlSelf->__VnbaTriggered[0] = 0;
     VL_UNPACKED_FILL(vlSelf->__VnbaTriggered.data(), sizeof(vlSelf->__VnbaTriggered[0]), 1);
     vlSelf->__Vi = 0;
+    vlSelf->__VtraceActivity[0] = 0;
+    VL_UNPACKED_FILL(vlSelf->__VtraceActivity.data(), sizeof(vlSelf->__VtraceActivity[0]), 3);
 }

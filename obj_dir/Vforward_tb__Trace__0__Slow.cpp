@@ -15,18 +15,30 @@ VL_ATTR_COLD void Vforward_tb___024root__trace_init_sub__TOP__0(Vforward_tb___02
     VL_TRACE_DECL_BUS(tracep,c+0,0,"errors",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::INTEGER, 31,0);
     VL_TRACE_DECL_BUS(tracep,c+1,0,"checks",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::INTEGER, 31,0);
     VL_TRACE_DECL_BIT(tracep,c+2,0,"w_we",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
-    VL_TRACE_DECL_BIT(tracep,c+6,0,"fwd1",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
-    VL_TRACE_DECL_BIT(tracep,c+7,0,"fwd2",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
-    VL_TRACE_DECL_BUS(tracep,c+3,0,"w_rd",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 4,0);
-    VL_TRACE_DECL_BUS(tracep,c+4,0,"rs1",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 4,0);
-    VL_TRACE_DECL_BUS(tracep,c+5,0,"rs2",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 4,0);
+    VL_TRACE_DECL_BIT(tracep,c+3,0,"m_we",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BIT(tracep,c+8,0,"fwd1_m",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BIT(tracep,c+9,0,"fwd1_w",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BIT(tracep,c+10,0,"fwd2_m",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BIT(tracep,c+11,0,"fwd2_w",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BUS(tracep,c+4,0,"w_rd",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 4,0);
+    VL_TRACE_DECL_BUS(tracep,c+5,0,"m_rd",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 4,0);
+    VL_TRACE_DECL_BUS(tracep,c+6,0,"rs1",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 4,0);
+    VL_TRACE_DECL_BUS(tracep,c+7,0,"rs2",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, 4,0);
     VL_TRACE_PUSH_PREFIX(tracep, "dut", VerilatedTracePrefixType::SCOPE_MODULE, 0, 0);
+    VL_TRACE_DECL_BIT(tracep,c+3,0,"m_we",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BUS(tracep,c+5,0,"m_rd",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 4,0);
     VL_TRACE_DECL_BIT(tracep,c+2,0,"w_we",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC);
-    VL_TRACE_DECL_BUS(tracep,c+3,0,"w_rd",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 4,0);
-    VL_TRACE_DECL_BUS(tracep,c+4,0,"rs1",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 4,0);
-    VL_TRACE_DECL_BUS(tracep,c+5,0,"rs2",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 4,0);
-    VL_TRACE_DECL_BIT(tracep,c+6,0,"fwd1",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC);
-    VL_TRACE_DECL_BIT(tracep,c+7,0,"fwd2",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BUS(tracep,c+4,0,"w_rd",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 4,0);
+    VL_TRACE_DECL_BUS(tracep,c+6,0,"rs1",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 4,0);
+    VL_TRACE_DECL_BUS(tracep,c+7,0,"rs2",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 4,0);
+    VL_TRACE_DECL_BIT(tracep,c+8,0,"fwd1_m",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BIT(tracep,c+9,0,"fwd1_w",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BIT(tracep,c+10,0,"fwd2_m",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BIT(tracep,c+11,0,"fwd2_w",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BIT(tracep,c+8,0,"m1",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BIT(tracep,c+10,0,"m2",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BIT(tracep,c+12,0,"w1",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
+    VL_TRACE_DECL_BIT(tracep,c+13,0,"w2",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC);
     VL_TRACE_POP_PREFIX(tracep);
     VL_TRACE_POP_PREFIX(tracep);
 }
@@ -81,13 +93,33 @@ VL_ATTR_COLD void Vforward_tb___024root__trace_full_0_sub_0(Vforward_tb___024roo
     bufp->fullIData(oldp+0,(vlSelfRef.forward_tb__DOT__errors),32);
     bufp->fullIData(oldp+1,(vlSelfRef.forward_tb__DOT__checks),32);
     bufp->fullBit(oldp+2,(vlSelfRef.forward_tb__DOT__w_we));
-    bufp->fullCData(oldp+3,(vlSelfRef.forward_tb__DOT__w_rd),5);
-    bufp->fullCData(oldp+4,(vlSelfRef.forward_tb__DOT__rs1),5);
-    bufp->fullCData(oldp+5,(vlSelfRef.forward_tb__DOT__rs2),5);
-    bufp->fullBit(oldp+6,((((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+    bufp->fullBit(oldp+3,(vlSelfRef.forward_tb__DOT__m_we));
+    bufp->fullCData(oldp+4,(vlSelfRef.forward_tb__DOT__w_rd),5);
+    bufp->fullCData(oldp+5,(vlSelfRef.forward_tb__DOT__m_rd),5);
+    bufp->fullCData(oldp+6,(vlSelfRef.forward_tb__DOT__rs1),5);
+    bufp->fullCData(oldp+7,(vlSelfRef.forward_tb__DOT__rs2),5);
+    bufp->fullBit(oldp+8,((((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
                             == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
-                           & (::IData)(vlSelfRef.__Vdfg_Regularize_8))));
-    bufp->fullBit(oldp+7,((((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
-                            == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
-                           & (::IData)(vlSelfRef.__Vdfg_Regularize_8))));
+                           & (::IData)(vlSelfRef.__Vdfg_Regularize_18))));
+    bufp->fullBit(oldp+9,(((~ (((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
+                                == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
+                               & (::IData)(vlSelfRef.__Vdfg_Regularize_18))) 
+                           & (((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                               == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
+                              & (::IData)(vlSelfRef.__Vdfg_Regularize_19)))));
+    bufp->fullBit(oldp+10,((((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
+                             == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
+                            & (::IData)(vlSelfRef.__Vdfg_Regularize_18))));
+    bufp->fullBit(oldp+11,(((~ (((::IData)(vlSelfRef.forward_tb__DOT__m_rd) 
+                                 == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
+                                & (::IData)(vlSelfRef.__Vdfg_Regularize_18))) 
+                            & (((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                                == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
+                               & (::IData)(vlSelfRef.__Vdfg_Regularize_19)))));
+    bufp->fullBit(oldp+12,((((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                             == (::IData)(vlSelfRef.forward_tb__DOT__rs1)) 
+                            & (::IData)(vlSelfRef.__Vdfg_Regularize_19))));
+    bufp->fullBit(oldp+13,((((::IData)(vlSelfRef.forward_tb__DOT__w_rd) 
+                             == (::IData)(vlSelfRef.forward_tb__DOT__rs2)) 
+                            & (::IData)(vlSelfRef.__Vdfg_Regularize_19))));
 }
