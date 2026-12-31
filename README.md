@@ -67,5 +67,16 @@ Hence an instruction in EX may need a value from either stage. Each operand mult
 
 7. Back to back dependednt Load, Store , Branch instructions run from testbench core_ls_tb.sv file and Gtkwaveform analysed to confirm whether Hazard logic functions correctly.
 
+8. Synthesize with Yosys (synth.ys) 
+type 
+yosys -l synth.log synth.ys
+
+This will run synth.ys script
+
+![alt text](image-3.png)
+
+
+
+
 
 ![alt text](image-2.png)
