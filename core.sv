@@ -735,6 +735,22 @@ forward u_fwd (
     assign dmem_re   = exmem_valid && exmem_mem_read;
     assign dmem_we   = exmem_valid && exmem_mem_write;
 
+
+/*
+dmem_addr: the address sent to data memory
+It is the ALU result from EX. For a load or store, the ALU computed rs1 + immediate, so exmem_alu_y is the full byte address. 
+The memory uses bits [15:2] to select the word. The low two bits [1:0] are not used by the memory. 
+They go to the load/store unit as byte_off, to pick the byte or halfword inside that word.
+
+For instructions that are not loads or stores, dmem_addr still carries their ALU result. 
+It is harmless, because nothing is read or written
+
+dmem_re	"this is a real load"	in this design the memory read is combinational, so it doesn't gate the read; 
+it just tells the outside world a load is happening
+dmem_we	"this is a real store"	memory is written at the clock edge, into the byte lanes enabled by dmem_wstrb
+
+
+*/
     lsu u_lsu (
         .funct3(exmem_funct3),
         .byte_off(exmem_alu_y[1:0]),
@@ -780,15 +796,5 @@ forward u_fwd (
 endmodule
 
 
-/*
-
-Valid bits:
-
-Both valid bits reset to 0 and are passed along each cycle.
-rf_we = exmem_valid & exmem_reg_write and dmem_we = exmem_valid & exmem_mem_write keep an empty stage from writing anything.
-retire = exmem_valid.
-The next PC is only redirected if the instruction in X is valid.
-
-*/
 
 

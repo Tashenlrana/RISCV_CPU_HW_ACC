@@ -1863,16 +1863,7 @@ Found matching posedge clock domain: \clk, enabled by $memory\u_rf.regs$wren[14]
 3.24.20. Extracting gate netlist of module `\core' to `<abc-temp-dir>/input.blif'..
 Found matching posedge clock domain: \clk, enabled by $memory\u_rf.regs$wren[15][0][0]$y$1140
 
-3.24.21. Extracting gate netlist of module `\core' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $memory\u_rf.regs$wren[16][0][0]$y$1152
-
-3.24.22. Extracting gate netlist of module `\core' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $memory\u_rf.regs$wren[17][0][0]$y$1158
-
-3.24.23. Extracting gate netlist of module `\core' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $memory\u_rf.regs$wren[18][0][0]$y$1164
-
-3.24.23.1. Executed ABC.
+3.24.20.1. Executed ABC.
 Extracted 3 gates and 8 wires to a netlist network with 4 inputs and 3 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
 ABC: UC Berkeley, ABC 1.01 (compiled Nov 13 2026 08:37:48)
@@ -1898,12 +1889,21 @@ ABC:
 ABC: YOSYS_ABC_DONE 
 ABC: abc 07> echo YOSYS_ABC_END
 
-3.24.23.2. Re-integrating ABC results.
+3.24.20.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        3
 ABC RESULTS:        internal signals:        1
 ABC RESULTS:           input signals:        4
 ABC RESULTS:          output signals:        3
 Removing temp directory.
+
+3.24.21. Extracting gate netlist of module `\core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\u_rf.regs$wren[16][0][0]$y$1152
+
+3.24.22. Extracting gate netlist of module `\core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\u_rf.regs$wren[17][0][0]$y$1158
+
+3.24.23. Extracting gate netlist of module `\core' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\u_rf.regs$wren[18][0][0]$y$1164
 
 3.24.24. Extracting gate netlist of module `\core' to `<abc-temp-dir>/input.blif'..
 Found matching posedge clock domain: \clk, enabled by $memory\u_rf.regs$wren[19][0][0]$y$1170
@@ -2198,7 +2198,7 @@ Removing temp directory.
 3.24.36.1. Executed ABC.
 Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
-ABC: empty
+ABC: abc 13> empty
 ABC: abc 13> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
@@ -2263,6 +2263,39 @@ Removing temp directory.
 3.24.36.1. Executed ABC.
 Extracted 5 gates and 13 wires to a netlist network with 8 inputs and 4 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 07> empty
+ABC: abc 07> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 13> echo YOSYS_ABC_END
+
+3.24.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+3.24.36.1. Executed ABC.
+Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
 ABC: empty
 ABC: abc 13> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
@@ -2286,17 +2319,16 @@ ABC: YOSYS_ABC_DONE
 ABC: abc 19> echo YOSYS_ABC_END
 
 3.24.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        3
-ABC RESULTS:               MUX cells:        2
+ABC RESULTS:               AND cells:        2
 ABC RESULTS:        internal signals:        1
-ABC RESULTS:           input signals:        8
-ABC RESULTS:          output signals:        4
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        1
 Removing temp directory.
 
 3.24.36.1. Executed ABC.
-Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
-ABC: empty
+ABC: abc 19> empty
 ABC: abc 19> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
@@ -2317,6 +2349,39 @@ ABC: + write_blif <abc-temp-dir>/output.blif
 ABC: 
 ABC: YOSYS_ABC_DONE 
 ABC: abc 25> echo YOSYS_ABC_END
+
+3.24.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+3.24.36.1. Executed ABC.
+Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 13> empty
+ABC: abc 13> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 19> echo YOSYS_ABC_END
 
 3.24.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        2
@@ -2361,8 +2426,8 @@ Removing temp directory.
 3.24.36.1. Executed ABC.
 Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 07> empty
-ABC: abc 07> source <abc-temp-dir>/abc.script
+ABC: empty
+ABC: abc 19> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
 ABC: + strash 
@@ -2381,7 +2446,137 @@ ABC: + &put
 ABC: + write_blif <abc-temp-dir>/output.blif 
 ABC: 
 ABC: YOSYS_ABC_DONE 
-ABC: abc 13> echo YOSYS_ABC_END
+ABC: abc 25> echo YOSYS_ABC_END
+
+3.24.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+3.24.36.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 31> empty
+ABC: abc 31> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 37> echo YOSYS_ABC_END
+
+3.24.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+3.24.36.1. Executed ABC.
+Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: empty
+ABC: abc 25> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 31> echo YOSYS_ABC_END
+
+3.24.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+3.24.36.1. Executed ABC.
+Extracted 5 gates and 13 wires to a netlist network with 8 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 37> empty
+ABC: abc 37> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 43> echo YOSYS_ABC_END
+
+3.24.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+3.24.36.1. Executed ABC.
+Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 31> empty
+ABC: abc 31> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 37> echo YOSYS_ABC_END
 
 3.24.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        2
@@ -2426,6 +2621,103 @@ Removing temp directory.
 3.24.36.1. Executed ABC.
 Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 43> empty
+ABC: abc 43> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 49> echo YOSYS_ABC_END
+
+3.24.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+3.24.36.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 49> empty
+ABC: abc 49> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 55> echo YOSYS_ABC_END
+
+3.24.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+3.24.36.1. Executed ABC.
+Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: empty
+ABC: abc 37> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 43> echo YOSYS_ABC_END
+
+3.24.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+3.24.36.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
 ABC: abc 07> empty
 ABC: abc 07> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
@@ -2447,38 +2739,6 @@ ABC: + write_blif <abc-temp-dir>/output.blif
 ABC: 
 ABC: YOSYS_ABC_DONE 
 ABC: abc 13> echo YOSYS_ABC_END
-
-3.24.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        2
-ABC RESULTS:        internal signals:        1
-ABC RESULTS:           input signals:        3
-ABC RESULTS:          output signals:        1
-Removing temp directory.
-
-3.24.36.1. Executed ABC.
-Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: empty
-ABC: abc 31> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 37> echo YOSYS_ABC_END
 
 3.24.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        2
@@ -2523,8 +2783,8 @@ Removing temp directory.
 3.24.36.1. Executed ABC.
 Extracted 5 gates and 13 wires to a netlist network with 8 inputs and 4 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 13> empty
-ABC: abc 13> source <abc-temp-dir>/abc.script
+ABC: abc 55> empty
+ABC: abc 55> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
 ABC: + strash 
@@ -2543,7 +2803,7 @@ ABC: + &put
 ABC: + write_blif <abc-temp-dir>/output.blif 
 ABC: 
 ABC: YOSYS_ABC_DONE 
-ABC: abc 19> echo YOSYS_ABC_END
+ABC: abc 61> echo YOSYS_ABC_END
 
 3.24.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        3
@@ -2551,71 +2811,6 @@ ABC RESULTS:               MUX cells:        2
 ABC RESULTS:        internal signals:        1
 ABC RESULTS:           input signals:        8
 ABC RESULTS:          output signals:        4
-Removing temp directory.
-
-3.24.36.1. Executed ABC.
-Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: empty
-ABC: abc 37> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 43> echo YOSYS_ABC_END
-
-3.24.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        2
-ABC RESULTS:        internal signals:        1
-ABC RESULTS:           input signals:        3
-ABC RESULTS:          output signals:        1
-Removing temp directory.
-
-3.24.36.1. Executed ABC.
-Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 13> empty
-ABC: abc 13> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 19> echo YOSYS_ABC_END
-
-3.24.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        2
-ABC RESULTS:               MUX cells:        2
-ABC RESULTS:        internal signals:        1
-ABC RESULTS:           input signals:        7
-ABC RESULTS:          output signals:        3
 Removing temp directory.
 
 3.24.36.1. Executed ABC.
@@ -2686,8 +2881,8 @@ Removing temp directory.
 3.24.36.1. Executed ABC.
 Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 19> empty
-ABC: abc 19> source <abc-temp-dir>/abc.script
+ABC: abc 13> empty
+ABC: abc 13> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
 ABC: + strash 
@@ -2706,7 +2901,7 @@ ABC: + &put
 ABC: + write_blif <abc-temp-dir>/output.blif 
 ABC: 
 ABC: YOSYS_ABC_DONE 
-ABC: abc 25> echo YOSYS_ABC_END
+ABC: abc 19> echo YOSYS_ABC_END
 
 3.24.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        2
@@ -2751,7 +2946,39 @@ Removing temp directory.
 3.24.36.1. Executed ABC.
 Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
-ABC: empty
+ABC: abc 61> empty
+ABC: abc 61> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 67> echo YOSYS_ABC_END
+
+3.24.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+3.24.36.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 25> empty
 ABC: abc 25> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
@@ -2775,13 +3002,14 @@ ABC: abc 31> echo YOSYS_ABC_END
 
 3.24.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
 ABC RESULTS:        internal signals:        1
-ABC RESULTS:           input signals:        3
-ABC RESULTS:          output signals:        1
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
 Removing temp directory.
 
 3.24.36.1. Executed ABC.
-Extracted 5 gates and 13 wires to a netlist network with 8 inputs and 4 outputs.
+Extracted 3 gates and 7 wires to a netlist network with 4 inputs and 2 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
 ABC: abc 49> empty
 ABC: abc 49> source <abc-temp-dir>/abc.script
@@ -2804,234 +3032,6 @@ ABC: + write_blif <abc-temp-dir>/output.blif
 ABC: 
 ABC: YOSYS_ABC_DONE 
 ABC: abc 55> echo YOSYS_ABC_END
-
-3.24.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        3
-ABC RESULTS:               MUX cells:        2
-ABC RESULTS:        internal signals:        1
-ABC RESULTS:           input signals:        8
-ABC RESULTS:          output signals:        4
-Removing temp directory.
-
-3.24.36.1. Executed ABC.
-Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 25> empty
-ABC: abc 25> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 31> echo YOSYS_ABC_END
-
-3.24.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        2
-ABC RESULTS:        internal signals:        1
-ABC RESULTS:           input signals:        3
-ABC RESULTS:          output signals:        1
-Removing temp directory.
-
-3.24.36.1. Executed ABC.
-Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 25> empty
-ABC: abc 25> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 31> echo YOSYS_ABC_END
-
-3.24.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        2
-ABC RESULTS:               MUX cells:        2
-ABC RESULTS:        internal signals:        1
-ABC RESULTS:           input signals:        7
-ABC RESULTS:          output signals:        3
-Removing temp directory.
-
-3.24.36.1. Executed ABC.
-Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 31> empty
-ABC: abc 31> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 37> echo YOSYS_ABC_END
-
-3.24.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        2
-ABC RESULTS:        internal signals:        1
-ABC RESULTS:           input signals:        3
-ABC RESULTS:          output signals:        1
-Removing temp directory.
-
-3.24.36.1. Executed ABC.
-Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 55> empty
-ABC: abc 55> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 61> echo YOSYS_ABC_END
-
-3.24.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        2
-ABC RESULTS:               MUX cells:        2
-ABC RESULTS:        internal signals:        1
-ABC RESULTS:           input signals:        7
-ABC RESULTS:          output signals:        3
-Removing temp directory.
-
-3.24.36.1. Executed ABC.
-Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: empty
-ABC: abc 31> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 37> echo YOSYS_ABC_END
-
-3.24.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        2
-ABC RESULTS:        internal signals:        1
-ABC RESULTS:           input signals:        3
-ABC RESULTS:          output signals:        1
-Removing temp directory.
-
-3.24.36.1. Executed ABC.
-Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 3 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 37> empty
-ABC: abc 37> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 43> echo YOSYS_ABC_END
-
-3.24.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        2
-ABC RESULTS:               MUX cells:        2
-ABC RESULTS:        internal signals:        1
-ABC RESULTS:           input signals:        7
-ABC RESULTS:          output signals:        3
-Removing temp directory.
-
-3.24.36.1. Executed ABC.
-Extracted 3 gates and 7 wires to a netlist network with 4 inputs and 2 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 31> empty
-ABC: abc 31> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 37> echo YOSYS_ABC_END
 
 3.24.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        3
@@ -3614,7 +3614,7 @@ Removing temp directory.
 4.36.1. Executed ABC.
 Extracted 3 gates and 9 wires to a netlist network with 6 inputs and 3 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
-ABC: empty
+ABC: abc 13> empty
 ABC: abc 13> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
@@ -3647,7 +3647,7 @@ Removing temp directory.
 4.36.1. Executed ABC.
 Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 19> empty
+ABC: empty
 ABC: abc 19> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
@@ -3712,8 +3712,8 @@ Removing temp directory.
 4.36.1. Executed ABC.
 Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 2 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 19> empty
-ABC: abc 19> source <abc-temp-dir>/abc.script
+ABC: abc 31> empty
+ABC: abc 31> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
 ABC: + strash 
@@ -3732,7 +3732,7 @@ ABC: + &put
 ABC: + write_blif <abc-temp-dir>/output.blif 
 ABC: 
 ABC: YOSYS_ABC_DONE 
-ABC: abc 25> echo YOSYS_ABC_END
+ABC: abc 37> echo YOSYS_ABC_END
 
 4.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        2
@@ -3743,169 +3743,6 @@ Removing temp directory.
 
 4.36.1. Executed ABC.
 Extracted 3 gates and 9 wires to a netlist network with 6 inputs and 3 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 31> empty
-ABC: abc 31> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 37> echo YOSYS_ABC_END
-
-4.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        1
-ABC RESULTS:               MUX cells:        2
-ABC RESULTS:        internal signals:        0
-ABC RESULTS:           input signals:        6
-ABC RESULTS:          output signals:        3
-Removing temp directory.
-
-4.36.1. Executed ABC.
-Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: empty
-ABC: abc 25> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 31> echo YOSYS_ABC_END
-
-4.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        1
-ABC RESULTS:        internal signals:        0
-ABC RESULTS:           input signals:        2
-ABC RESULTS:          output signals:        1
-Removing temp directory.
-
-4.36.1. Executed ABC.
-Extracted 3 gates and 9 wires to a netlist network with 6 inputs and 3 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: empty
-ABC: abc 37> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 43> echo YOSYS_ABC_END
-
-4.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        1
-ABC RESULTS:               MUX cells:        2
-ABC RESULTS:        internal signals:        0
-ABC RESULTS:           input signals:        6
-ABC RESULTS:          output signals:        3
-Removing temp directory.
-
-4.36.1. Executed ABC.
-Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 31> empty
-ABC: abc 31> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 37> echo YOSYS_ABC_END
-
-4.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        1
-ABC RESULTS:        internal signals:        0
-ABC RESULTS:           input signals:        2
-ABC RESULTS:          output signals:        1
-Removing temp directory.
-
-4.36.1. Executed ABC.
-Extracted 3 gates and 9 wires to a netlist network with 6 inputs and 3 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: empty
-ABC: abc 43> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 49> echo YOSYS_ABC_END
-
-4.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        1
-ABC RESULTS:               MUX cells:        2
-ABC RESULTS:        internal signals:        0
-ABC RESULTS:           input signals:        6
-ABC RESULTS:          output signals:        3
-Removing temp directory.
-
-4.36.1. Executed ABC.
-Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
 ABC: abc 37> empty
 ABC: abc 37> source <abc-temp-dir>/abc.script
@@ -3928,6 +3765,39 @@ ABC: + write_blif <abc-temp-dir>/output.blif
 ABC: 
 ABC: YOSYS_ABC_DONE 
 ABC: abc 43> echo YOSYS_ABC_END
+
+4.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        6
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+4.36.1. Executed ABC.
+Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 07> empty
+ABC: abc 07> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 13> echo YOSYS_ABC_END
 
 4.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        1
@@ -3960,71 +3830,6 @@ ABC: + write_blif <abc-temp-dir>/output.blif
 ABC: 
 ABC: YOSYS_ABC_DONE 
 ABC: abc 13> echo YOSYS_ABC_END
-
-4.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        1
-ABC RESULTS:               MUX cells:        2
-ABC RESULTS:        internal signals:        0
-ABC RESULTS:           input signals:        6
-ABC RESULTS:          output signals:        3
-Removing temp directory.
-
-4.36.1. Executed ABC.
-Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 2 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: empty
-ABC: abc 07> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 13> echo YOSYS_ABC_END
-
-4.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        2
-ABC RESULTS:        internal signals:        0
-ABC RESULTS:           input signals:        3
-ABC RESULTS:          output signals:        2
-Removing temp directory.
-
-4.36.1. Executed ABC.
-Extracted 3 gates and 9 wires to a netlist network with 6 inputs and 3 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 49> empty
-ABC: abc 49> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 55> echo YOSYS_ABC_END
 
 4.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        1
@@ -4069,39 +3874,6 @@ Removing temp directory.
 4.36.1. Executed ABC.
 Extracted 3 gates and 9 wires to a netlist network with 6 inputs and 3 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 55> empty
-ABC: abc 55> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 61> echo YOSYS_ABC_END
-
-4.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        1
-ABC RESULTS:               MUX cells:        2
-ABC RESULTS:        internal signals:        0
-ABC RESULTS:           input signals:        6
-ABC RESULTS:          output signals:        3
-Removing temp directory.
-
-4.36.1. Executed ABC.
-Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
 ABC: abc 13> empty
 ABC: abc 13> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
@@ -4126,38 +3898,6 @@ ABC: abc 19> echo YOSYS_ABC_END
 
 4.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        1
-ABC RESULTS:        internal signals:        0
-ABC RESULTS:           input signals:        2
-ABC RESULTS:          output signals:        1
-Removing temp directory.
-
-4.36.1. Executed ABC.
-Extracted 3 gates and 9 wires to a netlist network with 6 inputs and 3 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 07> empty
-ABC: abc 07> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 13> echo YOSYS_ABC_END
-
-4.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        1
 ABC RESULTS:               MUX cells:        2
 ABC RESULTS:        internal signals:        0
 ABC RESULTS:           input signals:        6
@@ -4167,7 +3907,7 @@ Removing temp directory.
 4.36.1. Executed ABC.
 Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 49> empty
+ABC: empty
 ABC: abc 49> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
@@ -4230,10 +3970,10 @@ ABC RESULTS:          output signals:        3
 Removing temp directory.
 
 4.36.1. Executed ABC.
-Extracted 3 gates and 7 wires to a netlist network with 4 inputs and 3 outputs.
+Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 2 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
-ABC: abc 61> empty
-ABC: abc 61> source <abc-temp-dir>/abc.script
+ABC: abc 07> empty
+ABC: abc 07> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
 ABC: + strash 
@@ -4252,50 +3992,17 @@ ABC: + &put
 ABC: + write_blif <abc-temp-dir>/output.blif 
 ABC: 
 ABC: YOSYS_ABC_DONE 
-ABC: abc 67> echo YOSYS_ABC_END
-
-4.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        3
-ABC RESULTS:        internal signals:        0
-ABC RESULTS:           input signals:        4
-ABC RESULTS:          output signals:        3
-Removing temp directory.
-
-4.36.1. Executed ABC.
-Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 4 outputs.
-Running ABC script: <abc-temp-dir>/abc.script
-ABC: empty
-ABC: abc 55> source <abc-temp-dir>/abc.script
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_library <abc-temp-dir>/stdcells.genlib 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &dch -f 
-ABC: + &nf 
-ABC: + &put 
-ABC: + write_blif <abc-temp-dir>/output.blif 
-ABC: 
-ABC: YOSYS_ABC_DONE 
-ABC: abc 61> echo YOSYS_ABC_END
+ABC: abc 13> echo YOSYS_ABC_END
 
 4.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        2
-ABC RESULTS:               MUX cells:        2
 ABC RESULTS:        internal signals:        0
-ABC RESULTS:           input signals:        7
-ABC RESULTS:          output signals:        4
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        2
 Removing temp directory.
 
 4.36.1. Executed ABC.
-Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 2 outputs.
+Extracted 3 gates and 9 wires to a netlist network with 6 inputs and 3 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
 ABC: abc 19> empty
 ABC: abc 19> source <abc-temp-dir>/abc.script
@@ -4320,14 +4027,47 @@ ABC: YOSYS_ABC_DONE
 ABC: abc 25> echo YOSYS_ABC_END
 
 4.36.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        2
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               MUX cells:        2
 ABC RESULTS:        internal signals:        0
-ABC RESULTS:           input signals:        3
-ABC RESULTS:          output signals:        2
+ABC RESULTS:           input signals:        6
+ABC RESULTS:          output signals:        3
 Removing temp directory.
 
 4.36.1. Executed ABC.
-Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 4 outputs.
+Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 55> empty
+ABC: abc 55> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 61> echo YOSYS_ABC_END
+
+4.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+4.36.1. Executed ABC.
+Extracted 3 gates and 9 wires to a netlist network with 6 inputs and 3 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
 ABC: abc 13> empty
 ABC: abc 13> source <abc-temp-dir>/abc.script
@@ -4350,6 +4090,266 @@ ABC: + write_blif <abc-temp-dir>/output.blif
 ABC: 
 ABC: YOSYS_ABC_DONE 
 ABC: abc 19> echo YOSYS_ABC_END
+
+4.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        6
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+4.36.1. Executed ABC.
+Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 19> empty
+ABC: abc 19> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 25> echo YOSYS_ABC_END
+
+4.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+4.36.1. Executed ABC.
+Extracted 3 gates and 9 wires to a netlist network with 6 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 61> empty
+ABC: abc 61> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 67> echo YOSYS_ABC_END
+
+4.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        6
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+4.36.1. Executed ABC.
+Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 25> empty
+ABC: abc 25> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 31> echo YOSYS_ABC_END
+
+4.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+4.36.1. Executed ABC.
+Extracted 3 gates and 9 wires to a netlist network with 6 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 19> empty
+ABC: abc 19> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 25> echo YOSYS_ABC_END
+
+4.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        6
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+4.36.1. Executed ABC.
+Extracted 3 gates and 7 wires to a netlist network with 4 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: empty
+ABC: abc 67> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 73> echo YOSYS_ABC_END
+
+4.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+4.36.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 25> empty
+ABC: abc 25> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 31> echo YOSYS_ABC_END
+
+4.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+4.36.1. Executed ABC.
+Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 31> empty
+ABC: abc 31> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 37> echo YOSYS_ABC_END
+
+4.36.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+4.36.1. Executed ABC.
+Extracted 4 gates and 11 wires to a netlist network with 7 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 73> empty
+ABC: abc 73> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 79> echo YOSYS_ABC_END
 
 4.36.2. Re-integrating ABC results.
 ABC RESULTS:               AND cells:        2
@@ -4438,6 +4438,6 @@ Found and reported 0 problems.
 8.2. Executing DEMUXMAP pass.
 Dumping module `\core'.
 
-End of script. Logfile hash: 246f997dea, time: 1.37s, user: 0.80s, system: 0.08s, MEM: 48.61 MB peak
+End of script. Logfile hash: 0f38f81b9e, time: 1.33s, user: 0.80s, system: 0.05s, MEM: 49.25 MB peak
 Yosys 0.71+4 (git sha1 02365349e, Release, GNU /usr/bin/c++ 13.3.0)
-Time spent: 76% 2x abc (2 sec), 5% 23x opt_clean (0 sec), ...
+Time spent: 77% 2x abc (2 sec), 5% 23x opt_clean (0 sec), ...
