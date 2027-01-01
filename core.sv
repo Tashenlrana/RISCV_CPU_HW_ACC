@@ -665,10 +665,10 @@ logic  fwd1_m , fwd1_w ,fwd2_m ,fwd2_w;
 logic [31:0] mem_fwd_val, ex_rs1_val, ex_rs2_val, alu_a, alu_b, alu_y;
 logic        take;
 
-
+//rf_we WB writes a register. Enable signal
 forward u_fwd (
     .w_we (rf_we),     // already includes exmem_valid. w_we is the instruction in WB writes a register.The valid bit matters: an empty pipeline slot (a bubble) never forwards, even if the leftover register contents look like a write.
-    .m_we (mem_we),
+    .m_we (mem_we), //The instruction in MEM writes a register. The valid bit matters: an empty pipeline slot (a bubble) never forwards, even if the leftover register contents look like a write.
     .w_rd (memwb_rd), // the register it writes. Output should be , the destination register held in the MEM/WB register 
     .m_rd (exmem_rd),
     .rs1  (dx_rs1),//the source fields of the instruction currently in EX.
@@ -730,7 +730,7 @@ forward u_fwd (
     // ================= MEM =================
     logic [31:0] load_data, mem_result;
 
-    assign mem_we    = exmem_valid && exmem_reg_write;
+    assign mem_we    = exmem_valid && exmem_reg_write;// instruction in MEM writes a register (Write enable)
     assign dmem_addr = exmem_alu_y;
     assign dmem_re   = exmem_valid && exmem_mem_read;
     assign dmem_we   = exmem_valid && exmem_mem_write;
@@ -758,8 +758,8 @@ forward u_fwd (
     // ---- MEM/WB register ----
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            memwb_wdata     <= 32'd0;
-            memwb_rd        <= 5'd0;
+            memwb_wdata     <= 32'd0;// write data (the final value)
+            memwb_rd        <= 5'd0; //Destintation register number for WB stage
             memwb_reg_write <= 1'b0;
             memwb_valid     <= 1'b0;
         end else begin
@@ -773,6 +773,7 @@ forward u_fwd (
     // ================= WB =================
     assign rf_we  = memwb_valid && memwb_reg_write;
     assign retire = memwb_valid;
+//rf_we WB writes a register. Enable signal
 
     logic unused_ok;
     assign unused_ok = &{1'b0, imem_ready, dmem_ready};
@@ -780,14 +781,6 @@ endmodule
 
 
 /*
-Structure
-Stage	     Contents
-F	    the pc module and fetch from imem. It fills the F/X register: fd_instr, fd_pc, dx_valid.
-X	    decode, immediate, register read, ALU, branch, and the redirect/target logic, all driven from the F/X register.
-W	    the LSU, dmem access, write-back mux and register write, all driven from the X/W register.
-
-
-The X/W register holds exmem_alu_y (also the data address), exmem_store_data, fd_pc4, wb_rd, exmem_funct3, exmem_wb_sel, exmem_reg_write, exmem_mem_read, exmem_mem_write and exmem_valid.
 
 Valid bits:
 
