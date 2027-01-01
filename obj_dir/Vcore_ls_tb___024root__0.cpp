@@ -116,7 +116,7 @@ bool Vcore_ls_tb___024root___eval_inact(Vcore_ls_tb___024root* vlSelf) {
     // Body
     __VinactExecute = vlSelfRef.__Vnontrivs.__VdlySched.awaitingZeroDelay();
     if (__VinactExecute) {
-        VL_FATAL_MT("core_ls_tb.sv", 6, "", "ZERODLY: Design Verilated with '--no-sched-zero-delay', but #0 delay executed at runtime");
+        VL_FATAL_MT("core_ls_tb.sv", 17, "", "ZERODLY: Design Verilated with '--no-sched-zero-delay', but #0 delay executed at runtime");
     }
     return (__VinactExecute);
 }
@@ -357,7 +357,7 @@ VlCoroutine Vcore_ls_tb___024root___eval_initial__TOP__Vtiming__0(Vcore_ls_tb___
                                                                          nullptr, 
                                                                          "@(posedge core_ls_tb.clk)", 
                                                                          "core_ls_tb.sv", 
-                                                                         158);
+                                                                         186);
         vlSelfRef.__VtraceActivity[3U] = 1U;
         core_ls_tb__DOT__unnamedblk1_1__DOT____Vrepeat0 
             = (core_ls_tb__DOT__unnamedblk1_1__DOT____Vrepeat0 
@@ -377,7 +377,7 @@ VlCoroutine Vcore_ls_tb___024root___eval_initial__TOP__Vtiming__1(Vcore_ls_tb___
         co_await vlSelfRef.__Vnontrivs.__VdlySched.delay(5ULL, 
                                                          nullptr, 
                                                          "core_ls_tb.sv", 
-                                                         8);
+                                                         19);
         vlSelfRef.core_ls_tb__DOT__clk = (1U & (~ (::IData)(vlSelfRef.core_ls_tb__DOT__clk)));
     }
     co_return;
@@ -577,7 +577,7 @@ void Vcore_ls_tb___024root___nba_sequent__TOP__0(Vcore_ls_tb___024root* vlSelf) 
             } else {
                 VL_WRITEF_NX(" FAIL (load/store)\n",0);
             }
-            VL_FINISH_MT("core_ls_tb.sv", 75, "");
+            VL_FINISH_MT("core_ls_tb.sv", 93, "");
         }
     }
     if ((((::IData)(vlSelfRef.core_ls_tb__DOT__rst_n) 
