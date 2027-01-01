@@ -7,6 +7,8 @@
 
 # RISC-V 32-bit Single cycle core
 
+• Core.sv file includes the all the top modules.
+  
 •Initially Completed the single-cycle core, operating at 69.5 MHz. Cycles per instruction is 1.
 
 •Implemented the ALU, instruction decoder, immediate generator (selects one of five immediate formats from the opcode), program counter, register file, and a load-store unit for memory access and Branch comparator for Branches and Jumps. 
