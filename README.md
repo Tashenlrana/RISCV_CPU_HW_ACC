@@ -20,11 +20,17 @@
 C programs that run on the core
 
 Hello program
+
 A greeting, 
+
 An array sum, 
+
 A memory copy, 
+
 A bubble sort, 
+
 A linked-list walk 
+
 A  CRC
 
 • Python scripts are written for  error checking.
