@@ -6,8 +6,7 @@ module pc #(
     input  logic        rst_n,      // active-low reset
     input  logic        redirect,   // 1: go to target next, 0: go to PC + 4
     input  logic [31:0] target,
-    output logic [31:0] pc,
-    input  logic        stall      // 1: hold the PC (load-use hazard)
+    output logic [31:0] pc
 
 );
 
@@ -18,7 +17,7 @@ always_ff@(posedge clk or negedge rst_n) begin
     end
     else if(redirect) 
          pc <=  target;
-   else if (!stall)
+   else 
       pc <= pc + 32'd4;
     end
     

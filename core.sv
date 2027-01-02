@@ -6,8 +6,7 @@ module pc #(
     input  logic        rst_n,      // active-low reset
     input  logic        redirect,   // 1: go to target next, 0: go to PC + 4
     input  logic [31:0] target,
-    output logic [31:0] pc,
-    input  logic        stall     // 1: hold the PC (load-use hazard)
+    output logic [31:0] pc
 
 );
 
@@ -21,7 +20,7 @@ always_ff@(posedge clk or negedge rst_n) begin
     end
     else if(redirect) 
          pc <=  target;
-   else if (!stall)
+   else 
       pc <= pc + 32'd4;
     end
     
@@ -305,7 +304,6 @@ endmodule
 
 
 
-
 //---------------Load store unit-----------------
 
 module lsu (
@@ -433,11 +431,13 @@ module forward (
 endmodule
 
 
-// ---------------- core: 3-stage pipeline  F | X | W ----------------
-//   F : PC, fetch from imem
-//   X : decode, register read, immediate, ALU, branch decision
-//   W : data memory access, register write-back
-// Pipeline registers: F/X (instr, pc, valid) and X/W (everything W needs + valid).
+// ---------------- core: 5-stage pipeline  F | X | W ----------------
+//   IF : PC, fetch from imem
+//   ID : decode, register read, immediate, ALU, branch decision
+//   EX : execute, memory access
+//   MEM : data memory access, register write-back
+//    WB: write-back to register file
+// Pipeline registers: IF/ID , ID/EX, EX/MEM, MEM/WB
 
 
 // ---------------- core ----------------
@@ -472,6 +472,7 @@ It is the reset value of fd_instr so that X sees a harmless, well-defined instru
 //IF/ID pipeline registers
 logic [31:0] fd_instr, fd_pc ;
 logic fd_valid;
+logic hold;
 
 // ID/EX pipeline registers. Check decode.sv and write all ports except instr(ALready declared in IF/ID)
 logic [31:0] dx_pc,dx_rs1_val, dx_rs2_val, dx_imm;   // the two register values
@@ -513,9 +514,8 @@ logic mem_we;    // instruction in MEM writes a register (Write enable)
     pc u_pc (
         .clk(clk), 
         .rst_n(rst_n),
-        .redirect(redirect),
-        .stall(stall), 
-        .target(target),
+        .redirect(hold || stall || redirect), //stall or hold or redirect 
+        .target((hold || stall)?imem_addr:target),// The pc instance = "redirect to itself" covers both waiting and load-use stalls.
         .pc(imem_addr) //PC sends current  instruction address to instruction memeory 
     );
 /*
@@ -525,20 +525,27 @@ fd_instr =	the 32-bit instruction fetched from memory.Used by decode, immediate,
 fd_pc =	the address that instruction was fetched from. Used by auipc, branch/jump targets, the link value
 dx_valid	1 = a real instruction, 0 = an empty slot (a bubble) Used by gates the redirect and everything X passes on
 */
+
+assign hold = !imem_ready || !dmem_ready; //hold IF/ID pipeline register when instruction or data memory is not ready. 
+//This is a stall for the whole pipeline, not just IF/ID. 
+//The rest of the pipeline will keep running, but it will be working on the same instruction in IF/ID until the memory is ready.
+
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         fd_instr <=NOP;
         fd_pc <= 32'd0;
         fd_valid <= 1'b0;
-    end else if (redirect) begin  // flush #1: instruction being fetched
-        fd_instr <= NOP;
-        fd_pc <= imem_addr;
-        fd_valid <= 1'b0; //FLUSH: the instruction decoded behind a taken branch/jump .Instruction in decode must not run, so it enters Execute and Memory, writeback stages as a bubble (valid = 0)
-    end else if (!stall) begin   // on a stall, hold IF/ID
-        fd_instr <= imem_rdata;
-        fd_pc <= imem_addr; //hold address
-        fd_valid <= 1'b1;
-    end
+    end else if (!hold) begin // flush #1: instruction being fetched
+        if (redirect) begin  // flush #2: instruction being fetched
+            fd_instr <= NOP;
+            fd_pc <= imem_addr;
+            fd_valid <= 1'b0; //FLUSH: the instruction decoded behind a taken branch/jump .Instruction in decode must not run, so it enters Execute and Memory, writeback stages as a bubble (valid = 0)
+        end else if (!stall) begin   // on a stall, hold IF/ID
+            fd_instr <= imem_rdata;
+            fd_pc <= imem_addr; //hold address
+            fd_valid <= 1'b1;
+        end
+    end 
 end
 
 
@@ -611,7 +618,10 @@ assign uses_rs2 =  fd_instr[6:0] == 7'b0110011 ||    // op
 
 assign stall = fd_valid && dx_valid && dx_mem_read && (dx_rd != 5'd0) &&
             ((uses_rs1 && rs1 == dx_rd) ||  (uses_rs2 && rs2 == dx_rd));
-
+// load-use hazard. 
+//The instruction in ID reads a register that the instruction in EX is loading. 
+//The instruction in EX is not done yet, so the instruction in ID must wait. 
+//This is the only case where the pipeline must stall.
 
 // ID/EX pipeline registers initiation
     always_ff @(posedge clk or negedge rst_n) begin
@@ -635,7 +645,7 @@ assign stall = fd_valid && dx_valid && dx_mem_read && (dx_rd != 5'd0) &&
             dx_is_jal    <= 1'b0;
             dx_is_jalr   <= 1'b0;
             dx_valid     <= 1'b0;
-        end else begin
+        end   else if (!hold) begin
             dx_pc        <= fd_pc;
             dx_rs1_val   <= id_rs1_val;
             dx_rs2_val   <= id_rs2_val;
@@ -713,7 +723,7 @@ forward u_fwd (
             exmem_mem_read   <= 1'b0;
             exmem_mem_write  <= 1'b0;
             exmem_valid      <= 1'b0;
-        end else begin
+        end  else if (!hold) begin
             exmem_alu_y      <= alu_y;
             exmem_store_data <= ex_rs2_val;          // forwarded value
             exmem_pc4        <= dx_pc + 32'd4;
@@ -724,7 +734,7 @@ forward u_fwd (
             exmem_mem_read   <= dx_mem_read;
             exmem_mem_write  <= dx_mem_write;
             exmem_valid      <= dx_valid;
-        end
+        end 
     end
 
     // ================= MEM =================
@@ -732,8 +742,8 @@ forward u_fwd (
 
     assign mem_we    = exmem_valid && exmem_reg_write;// instruction in MEM writes a register (Write enable)
     assign dmem_addr = exmem_alu_y;
-    assign dmem_re   = exmem_valid && exmem_mem_read;
-    assign dmem_we   = exmem_valid && exmem_mem_write;
+    assign dmem_re   =  exmem_valid && exmem_mem_read;
+    assign dmem_we   =  exmem_valid && exmem_mem_write;
 
 
 /*
@@ -778,7 +788,7 @@ dmem_we	"this is a real store"	memory is written at the clock edge, into the byt
             memwb_rd        <= 5'd0; //Destintation register number for WB stage
             memwb_reg_write <= 1'b0;
             memwb_valid     <= 1'b0;
-        end else begin
+        end else if (!hold) begin
             memwb_wdata     <= mem_result;
             memwb_rd        <= exmem_rd;
             memwb_reg_write <= exmem_reg_write;
@@ -787,12 +797,10 @@ dmem_we	"this is a real store"	memory is written at the clock edge, into the byt
     end
 
     // ================= WB =================
-    assign rf_we  = memwb_valid && memwb_reg_write;
-    assign retire = memwb_valid;
+    assign rf_we  = memwb_valid && memwb_reg_write && (!hold);
+    assign retire =  memwb_valid && (!hold);
 //rf_we WB writes a register. Enable signal
 
-    logic unused_ok;
-    assign unused_ok = &{1'b0, imem_ready, dmem_ready};
 endmodule
 
 

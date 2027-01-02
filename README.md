@@ -17,6 +17,16 @@
 
 •Runs 7 C programs, from 205 to 152,674 instructions has tested for finished single-cycle core. Each returns a result checked against the same C run on a Program  Counter.
 
+C programs that run on the core
+
+Hello program
+A greeting, 
+An array sum, 
+A memory copy, 
+A bubble sort, 
+A linked-list walk 
+A  CRC
+
 • Python scripts are written for  error checking.
 
 • Mutation testing measures a test suite by the deliberate mistakes it catches.
